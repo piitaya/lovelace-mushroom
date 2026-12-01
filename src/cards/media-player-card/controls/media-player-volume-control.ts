@@ -140,10 +140,14 @@ export class MediaPlayerVolumeControls extends LitElement {
 
   static get styles(): CSSResultGroup {
     return css`
+      :host {
+        --slider-color: rgb(var(--rgb-state-media-player));
+        --slider-bg-color: rgba(var(--rgb-state-media-player), 0.2);
+      }
       mushroom-slider {
         flex: 1;
-        --main-color: rgb(var(--rgb-state-media-player));
-        --bg-color: rgba(var(--rgb-state-media-player), 0.2);
+        --main-color: var(--slider-color);
+        --bg-color: var(--slider-bg-color);
       }
     `;
   }

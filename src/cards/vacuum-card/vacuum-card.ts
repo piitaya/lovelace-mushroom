@@ -23,6 +23,7 @@ import "../../shared/state-item";
 import { computeAppearance } from "../../utils/appearance";
 import { MushroomBaseCard } from "../../utils/base-card";
 import { cardStyle } from "../../utils/card-styles";
+import { computeRgbColor } from "../../utils/colors";
 import { computeEntityName } from "../../utils/compute-entity-name";
 import { registerCustomCard } from "../../utils/custom-cards";
 import { computeEntityPicture } from "../../utils/info";
@@ -141,6 +142,14 @@ export class VacuumCard
   }
 
   protected renderIcon(stateObj: HassEntity, icon?: string): TemplateResult {
+    const iconStyle = {};
+    const iconColor = this._config?.icon_color;
+    if (iconColor) {
+      const iconRgbColor = computeRgbColor(iconColor);
+      iconStyle["--icon-color"] = `rgb(${iconRgbColor})`;
+      iconStyle["--shape-color"] = `rgba(${iconRgbColor}, 0.2)`;
+    }
+
     return html`
       <mushroom-shape-icon
         slot="icon"
@@ -150,7 +159,7 @@ export class VacuumCard
           cleaning:
             isCleaning(stateObj) && Boolean(this._config?.icon_animation),
         })}
-        style=${styleMap({})}
+        style=${styleMap(iconStyle)}
         .disabled=${!isActive(stateObj)}
       >
         <ha-state-icon

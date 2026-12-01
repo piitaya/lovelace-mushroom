@@ -31,6 +31,7 @@ import "../../shared/state-item";
 import { computeAppearance } from "../../utils/appearance";
 import { MushroomBaseCard } from "../../utils/base-card";
 import { cardStyle } from "../../utils/card-styles";
+import { computeRgbColor } from "../../utils/colors";
 import { computeEntityName } from "../../utils/compute-entity-name";
 import { registerCustomCard } from "../../utils/custom-cards";
 import { computeEntityPicture } from "../../utils/info";
@@ -252,10 +253,19 @@ export class CoverCard
     `;
   }
 
+  private _computeColor(stateObj: CoverEntity): string {
+    const iconColor = this._config?.icon_color;
+    const open = stateObj.state === "open" || stateObj.state === "opening";
+    if (iconColor && open) {
+      return computeRgbColor(iconColor);
+    }
+    return getStateColor(stateObj);
+  }
+
   protected renderIcon(stateObj: CoverEntity, icon?: string): TemplateResult {
     const iconStyle = {};
     const available = isAvailable(stateObj);
-    const color = getStateColor(stateObj);
+    const color = this._computeColor(stateObj);
     iconStyle["--icon-color"] = `rgb(${color})`;
     iconStyle["--shape-color"] = `rgba(${color}, 0.2)`;
 
@@ -296,7 +306,7 @@ export class CoverCard
           ></mushroom-cover-buttons-control>
         `;
       case "position_control": {
-        const color = getStateColor(stateObj as CoverEntity);
+        const color = this._computeColor(stateObj);
         const sliderStyle = {};
         sliderStyle["--slider-color"] = `rgb(${color})`;
         sliderStyle["--slider-bg-color"] = `rgba(${color}, 0.2)`;
@@ -311,7 +321,7 @@ export class CoverCard
         `;
       }
       case "tilt_position_control": {
-        const color = getStateColor(stateObj as CoverEntity);
+        const color = this._computeColor(stateObj);
         const sliderStyle = {};
         sliderStyle["--slider-color"] = `rgb(${color})`;
         sliderStyle["--slider-bg-color"] = `rgba(${color}, 0.2)`;
