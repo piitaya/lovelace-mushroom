@@ -29,6 +29,7 @@ export type VacuumCardConfig = LovelaceCardConfig &
   EntitySharedConfig &
   AppearanceSharedConfig &
   ActionsSharedConfig & {
+    icon_color?: string;
     icon_animation?: boolean;
     commands?: VacuumCommand[];
   };
@@ -41,6 +42,7 @@ export const vacuumCardConfigStruct = assign(
     actionsSharedConfigStruct
   ),
   object({
+    icon_color: optional(string()),
     icon_animation: optional(boolean()),
     commands: optional(array(string())),
   })
