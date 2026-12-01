@@ -5,5 +5,5 @@ export function getCurrentOption(stateObj: HassEntity) {
 }
 
 export function getOptions(stateObj: HassEntity) {
-  return stateObj.attributes.options;
+  return stateObj.attributes.options ?? [];
 }
