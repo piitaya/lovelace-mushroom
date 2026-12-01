@@ -1,4 +1,4 @@
-import { assign, boolean, object, optional } from "superstruct";
+import { assign, boolean, object, optional, string } from "superstruct";
 import { LovelaceCardConfig } from "../../ha";
 import {
   ActionsSharedConfig,
@@ -18,6 +18,7 @@ export type HumidifierCardConfig = LovelaceCardConfig &
   EntitySharedConfig &
   AppearanceSharedConfig &
   ActionsSharedConfig & {
+    icon_color?: string;
     show_target_humidity_control?: boolean;
     collapsible_controls?: boolean;
   };
@@ -30,6 +31,7 @@ export const humidifierCardConfigStruct = assign(
     actionsSharedConfigStruct
   ),
   object({
+    icon_color: optional(string()),
     show_target_humidity_control: optional(boolean()),
     collapsible_controls: optional(boolean()),
   })

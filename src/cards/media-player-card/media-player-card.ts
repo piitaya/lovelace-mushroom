@@ -8,6 +8,7 @@ import {
 } from "lit";
 import { customElement, state } from "lit/decorators.js";
 import { classMap } from "lit/directives/class-map.js";
+import { styleMap } from "lit/directives/style-map.js";
 import {
   actionHandler,
   ActionHandlerEvent,
@@ -27,6 +28,7 @@ import "../../shared/shape-icon";
 import { computeAppearance } from "../../utils/appearance";
 import { MushroomBaseCard } from "../../utils/base-card";
 import { cardStyle } from "../../utils/card-styles";
+import { computeRgbColor } from "../../utils/colors";
 import { registerCustomCard } from "../../utils/custom-cards";
 import { computeEntityPicture } from "../../utils/info";
 import { Layout } from "../../utils/layout";
@@ -237,6 +239,33 @@ export class MediaPlayerCard
     `;
   }
 
+  protected renderIcon(
+    stateObj: MediaPlayerEntity,
+    icon?: string
+  ): TemplateResult {
+    const iconStyle = {};
+    const iconColor = this._config?.icon_color;
+    if (iconColor) {
+      const iconRgbColor = computeRgbColor(iconColor);
+      iconStyle["--icon-color"] = `rgb(${iconRgbColor})`;
+      iconStyle["--shape-color"] = `rgba(${iconRgbColor}, 0.2)`;
+    }
+
+    return html`
+      <mushroom-shape-icon
+        slot="icon"
+        .disabled=${!isActive(stateObj)}
+        style=${styleMap(iconStyle)}
+      >
+        <ha-state-icon
+          .hass=${this.hass}
+          .stateObj=${stateObj}
+          .icon=${icon}
+        ></ha-state-icon
+      ></mushroom-shape-icon>
+    `;
+  }
+
   private renderOtherControls(): TemplateResult | null {
     const otherControls = this._controls.filter(
       (control) => control != this._activeControl
@@ -268,16 +297,25 @@ export class MediaPlayerCard
           >
           </mushroom-media-player-media-control>
         `;
-      case "volume_control":
+      case "volume_control": {
+        const sliderStyle = {};
+        const iconColor = this._config?.icon_color;
+        if (iconColor) {
+          const iconRgbColor = computeRgbColor(iconColor);
+          sliderStyle["--slider-color"] = `rgb(${iconRgbColor})`;
+          sliderStyle["--slider-bg-color"] = `rgba(${iconRgbColor}, 0.2)`;
+        }
         return html`
           <mushroom-media-player-volume-control
             .hass=${this.hass}
             .entity=${entity}
             .controls=${volume_controls}
             .fill=${layout !== "horizontal"}
+            style=${styleMap(sliderStyle)}
             @current-change=${this.onCurrentVolumeChange}
           ></mushroom-media-player-volume-control>
         `;
+      }
       default:
         return nothing;
     }

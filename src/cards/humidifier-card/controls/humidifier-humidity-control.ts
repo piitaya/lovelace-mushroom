@@ -53,9 +53,13 @@ export class HumidifierHumidityControl extends LitElement {
 
   static get styles(): CSSResultGroup {
     return css`
+      :host {
+        --slider-color: rgb(var(--rgb-state-humidifier));
+        --slider-bg-color: rgba(var(--rgb-state-humidifier), 0.2);
+      }
       mushroom-slider {
-        --main-color: rgb(var(--rgb-state-humidifier));
-        --bg-color: rgba(var(--rgb-state-humidifier), 0.2);
+        --main-color: var(--slider-color);
+        --bg-color: var(--slider-bg-color);
       }
     `;
   }

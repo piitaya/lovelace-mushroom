@@ -1,4 +1,4 @@
-import { css, CSSResultGroup, html, nothing } from "lit";
+import { css, CSSResultGroup, html, nothing, TemplateResult } from "lit";
 import { customElement, state } from "lit/decorators.js";
 import { classMap } from "lit/directives/class-map.js";
 import { styleMap } from "lit/directives/style-map.js";
@@ -25,6 +25,7 @@ import "../../shared/state-item";
 import { computeAppearance } from "../../utils/appearance";
 import { MushroomBaseCard } from "../../utils/base-card";
 import { cardStyle } from "../../utils/card-styles";
+import { computeRgbColor } from "../../utils/colors";
 import { computeEntityName } from "../../utils/compute-entity-name";
 import { registerCustomCard } from "../../utils/custom-cards";
 import { computeEntityPicture } from "../../utils/info";
@@ -114,6 +115,14 @@ export class HumidifierCard
 
     const rtl = computeRTL(this.hass);
 
+    const sliderStyle = {};
+    const iconColor = this._config.icon_color;
+    if (iconColor) {
+      const iconRgbColor = computeRgbColor(iconColor);
+      sliderStyle["--slider-color"] = `rgb(${iconRgbColor})`;
+      sliderStyle["--slider-bg-color"] = `rgba(${iconRgbColor}, 0.2)`;
+    }
+
     const displayControls =
       (!this._config.collapsible_controls || isActive(stateObj)) &&
       this._config.show_target_humidity_control;
@@ -144,12 +153,40 @@ export class HumidifierCard
                   <mushroom-humidifier-humidity-control
                     .hass=${this.hass}
                     .entity=${stateObj}
+                    style=${styleMap(sliderStyle)}
                   ></mushroom-humidifier-humidity-control>
                 </div>
               `
             : nothing}
         </mushroom-card>
       </ha-card>
+    `;
+  }
+
+  protected renderIcon(
+    stateObj: HumidifierEntity,
+    icon?: string
+  ): TemplateResult {
+    const iconStyle = {};
+    const iconColor = this._config?.icon_color;
+    if (iconColor) {
+      const iconRgbColor = computeRgbColor(iconColor);
+      iconStyle["--icon-color"] = `rgb(${iconRgbColor})`;
+      iconStyle["--shape-color"] = `rgba(${iconRgbColor}, 0.2)`;
+    }
+
+    return html`
+      <mushroom-shape-icon
+        slot="icon"
+        .disabled=${!isActive(stateObj)}
+        style=${styleMap(iconStyle)}
+      >
+        <ha-state-icon
+          .hass=${this.hass}
+          .stateObj=${stateObj}
+          .icon=${icon}
+        ></ha-state-icon
+      ></mushroom-shape-icon>
     `;
   }
 

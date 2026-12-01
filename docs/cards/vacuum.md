@@ -15,6 +15,7 @@ All the options are available in the lovelace editor but you can use `yaml` if y
 | :----------------------- | :-------------------------------------------------- | :---------- | :---------------------------------------------------------------------------------- |
 | `entity`                 | string                                              | Required    | Vacuum entity                                                                       |
 | `icon`                   | string                                              | Optional    | Custom icon                                                                         |
+| `icon_color`             | string                                              | Optional    | Custom color for icon when the vacuum is active                                     |
 | `name`                   | string                                              | Optional    | Custom name                                                                         |
 | `layout`                 | string                                              | Optional    | Layout of the card. Vertical, horizontal and default layout are supported           |
 | `fill_container`         | boolean                                             | `false`     | Fill container or not. Useful when card is in a grid, vertical or horizontal layout |

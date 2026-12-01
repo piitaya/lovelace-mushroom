@@ -25,9 +25,16 @@ const computeSchema = memoizeOne(
     { name: "entity", selector: { entity: { domain: COVER_ENTITY_DOMAINS } } },
     computeNameSchema(version),
     {
-      name: "icon",
-      selector: { icon: {} },
-      context: { icon_entity: "entity" },
+      type: "grid",
+      name: "",
+      schema: [
+        {
+          name: "icon",
+          selector: { icon: {} },
+          context: { icon_entity: "entity" },
+        },
+        { name: "icon_color", selector: { ui_color: {} } },
+      ],
     },
     ...computeAppearanceFormSchema(localize),
     {
