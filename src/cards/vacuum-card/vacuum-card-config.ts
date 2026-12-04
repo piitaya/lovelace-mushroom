@@ -32,6 +32,11 @@ export type VacuumCardConfig = LovelaceCardConfig &
     icon_color?: string;
     icon_animation?: boolean;
     commands?: VacuumCommand[];
+    show_fan_speed_control?: boolean;
+    show_fan_speed_state?: boolean;
+    mode_entity?: string;
+    show_mode_control?: boolean;
+    show_mode_state?: boolean;
   };
 
 export const vacuumCardConfigStruct = assign(
@@ -45,5 +50,10 @@ export const vacuumCardConfigStruct = assign(
     icon_color: optional(string()),
     icon_animation: optional(boolean()),
     commands: optional(array(string())),
+    show_fan_speed_control: optional(boolean()),
+    show_fan_speed_state: optional(boolean()),
+    mode_entity: optional(string()),
+    show_mode_control: optional(boolean()),
+    show_mode_state: optional(boolean()),
   })
 );
