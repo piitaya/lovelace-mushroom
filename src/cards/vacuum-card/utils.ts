@@ -23,7 +23,6 @@ export function isStopped(stateObj: HassEntity): boolean {
     case STATE_DOCKED:
     case STATE_OFF:
     case STATE_IDLE:
-    case STATE_RETURNING:
       return true;
     default:
       return false;
