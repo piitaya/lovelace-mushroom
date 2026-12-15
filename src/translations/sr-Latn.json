@@ -20,7 +20,7 @@
         "show_temperature_control": "Kontrola temperature?"
       },
       "cover": {
-        "show_buttons_control": "Dugmad za kontrolu?",
+        "show_buttons_control": "Kontrolna dugmad?",
         "show_position_control": "Kontrola pozicije?",
         "show_tilt_position_control": "Kontrola nagiba?"
       },
@@ -34,12 +34,12 @@
       },
       "generic": {
         "area": "Prostorija",
-        "collapsible_controls": "Skupi kontrole kada je isključeno",
+        "collapsible_controls": "Skupi kontrole pri isključenju",
         "color": "Boja",
         "content_info": "Sadržaj",
         "entity": "Entitet",
         "fill_container": "Popuni prostor",
-        "icon_animation": "Animacija ikone kada je aktivna?",
+        "icon_animation": "Animiraj ikonu kada je aktivna?",
         "icon_color": "Boja ikone",
         "icon_type": "Tip ikone",
         "layout": "Raspored",
@@ -69,18 +69,18 @@
         "media_controls_list": {
           "next": "Sledeća numera",
           "on_off": "Uključi/isključi",
-          "play_pause_stop": "Pusti/pauziraj/zaustavi",
+          "play_pause_stop": "Reprodukuj/pauziraj/zaustavi",
           "previous": "Prethodna numera",
           "repeat": "Režim ponavljanja",
           "shuffle": "Nasumična reprodukcija"
         },
-        "show_volume_level": "Prikazi nivo jačine zvuka",
+        "show_volume_level": "Prikaži nivo jačine zvuka",
         "use_media_artwork": "Koristi omot albuma",
         "use_media_info": "Koristi informacije o mediju",
         "volume_controls": "Kontrola jačine zvuka",
         "volume_controls_list": {
           "volume_buttons": "Dugmad za jačinu zvuka",
-          "volume_mute": "Isključi zvuk",
+          "volume_mute": "Priguši zvuk",
           "volume_set": "Nivo jačine zvuka"
         }
       },
@@ -105,8 +105,8 @@
         "entity_helper_legacy": "Koristi se u šablonima i interakcijama",
         "label": "Oznaka",
         "layout": "Raspored",
-        "multiline_secondary": "Prikaz sekundarnih informacija u više redova",
-        "multiline_secondary_helper": "Kartica može biti viša kako bi tekst stao i neće se uvek poravnavati sa mrežnim sistemom.",
+        "multiline_secondary": "Dozvoli sekundarne informacije u više redova",
+        "multiline_secondary_helper": "Kartica može biti viša kako bi tekst stao i neće uvek biti poravnata sa mrežom.",
         "primary": "Primarne informacije",
         "secondary": "Sekundarne informacije"
       },
@@ -118,12 +118,12 @@
         "title_tap_action": "Akcija na dodir naslova"
       },
       "update": {
-        "show_buttons_control": "Dugmad za kontrolu?"
+        "show_buttons_control": "Kontrolna dugmad?"
       },
       "vacuum": {
         "commands": "Komande",
         "commands_list": {
-          "on_off": "Uključivanje/isključivanje"
+          "on_off": "Uključi/isključi"
         }
       },
       "weather": {
@@ -144,7 +144,7 @@
           "back": "Nazad",
           "conditional": "Uslovni element",
           "entity": "Entitet",
-          "light": "Osvetljenje",
+          "light": "Svetlo",
           "menu": "Meni",
           "quickbar": "Brza traka",
           "spacer": "Razmak",
@@ -166,7 +166,7 @@
           "default": "Podrazumevano poravnanje",
           "end": "Kraj",
           "justify": "Obostrano",
-          "start": "Početk"
+          "start": "Početak"
         }
       },
       "color_picker": {
