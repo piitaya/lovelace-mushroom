@@ -16,6 +16,22 @@
       }
     },
     "card": {
+      "alarm-control-panel": {
+        "data": {
+          "states": "Dostupna stanja"
+        },
+        "selector": {
+          "states": {
+            "options": {
+              "armed_home": "Kućni režim",
+              "armed_away": "Režim van kuće",
+              "armed_night": "Noćni režim",
+              "armed_vacation": "Režim odmora",
+              "armed_custom_bypass": "Prilagođeni režim"
+            }
+          }
+        }
+      },
       "chips": {
         "data": {
           "alignment": "Poravnanje"
@@ -25,6 +41,19 @@
         "data": {
           "hvac_modes": "HVAC režimi",
           "show_temperature_control": "Kontrola temperature?"
+        },
+        "selector": {
+          "hvac_modes": {
+            "options": {
+              "auto": "Automatski",
+              "heat_cool": "Grejanje/Hlađenje",
+              "heat": "Grejanje",
+              "cool": "Hlađanje",
+              "dry": "Odvlaživanje",
+              "fan_only": "Samo ventilator",
+              "off": "Isključeno"
+            }
+          }
         }
       },
       "cover": {
@@ -193,13 +222,36 @@
           "primary": "Primarne informacije",
           "secondary": "Sekundarne informacije",
           "multiline_secondary": "Dozvoli sekundarne informacije u više redova",
-          "content": "Sadržaj"
+          "content": "Sadržaj",
+          "content_layout": "Raspored",
+          "features_position": "Pozicija dodataka",
+          "icon_tap_action": "Jednostruki dodir ikone",
+          "icon_hold_action": "Dugi dodir ikone",
+          "icon_double_tap_action": "Dvostruki dodir ikone"
         },
         "data_description": {
           "area": "Koristi se u šablonima i funkcijama",
           "badge_text": "Ako je podešeno, zameniće ikonu.",
           "entity": "Koristi se u šablonima, interakcijama i funkcijama",
           "multiline_secondary": "Kartica može biti viša kako bi tekst stao i neće uvek biti poravnata sa mrežom."
+        },
+        "selector": {
+          "content_layout": {
+            "options": {
+              "horizontal": "Horizontalno",
+              "vertical": "Vertikalno"
+            }
+          },
+          "features_position": {
+            "options": {
+              "bottom": "Vertikalno",
+              "inline": "Horizontalno"
+            },
+            "options_description": {
+              "bottom": "Prikaz svih funkcija poređanih jedna ispod druge",
+              "inline": "Prikaz funkcija u dve kolone, počevši od naziva"
+            }
+          }
         }
       },
       "title": {
@@ -223,7 +275,12 @@
         "selector": {
           "commands": {
             "options": {
-              "on_off": "Uključi/isključi"
+              "on_off": "Uključi/isključi",
+              "start_pause": "Pokreni/Pauziraj",
+              "stop": "Zaustavi",
+              "locate": "Lociraj usisivač",
+              "clean_spot": "Lokalno usisavanje",
+              "return_home": "Povratak na bazu"
             }
           }
         }

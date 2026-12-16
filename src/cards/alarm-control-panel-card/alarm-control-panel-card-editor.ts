@@ -1,8 +1,7 @@
 import { html, nothing } from "lit";
 import { customElement, state } from "lit/decorators.js";
-import memoizeOne from "memoize-one";
 import { assert } from "superstruct";
-import { LocalizeFunc, LovelaceCardEditor, fireEvent } from "../../ha";
+import { LovelaceCardEditor, fireEvent } from "../../ha";
 import { computeActionsFormSchema } from "../../shared/config/actions-config";
 import { computeAppearanceFormSchema } from "../../shared/config/appearance-config";
 import { MushroomBaseElement } from "../../utils/base-element";
@@ -36,7 +35,7 @@ const states = [
   "armed_custom_bypass",
 ];
 
-const computeSchema = memoizeOne((localize: LocalizeFunc): HaFormSchema[] => [
+const SCHEMA: HaFormSchema[] = [
   {
     name: "entity",
     selector: { entity: { domain: ALARM_CONTROl_PANEL_ENTITY_DOMAINS } },
@@ -49,15 +48,18 @@ const computeSchema = memoizeOne((localize: LocalizeFunc): HaFormSchema[] => [
   },
   ...computeAppearanceFormSchema(),
   {
-    type: "multi_select",
     name: "states",
-    options: states.map((state) => [
-      state,
-      localize(`ui.card.alarm_control_panel.${state.replace("armed", "arm")}`),
-    ]) as [string, string][],
+    selector: {
+      select: {
+        mode: "list",
+        multiple: true,
+        options: states,
+        translation_key: "states",
+      },
+    },
   },
   ...computeActionsFormSchema(actions),
-]);
+];
 
 @customElement(ALARM_CONTROl_PANEL_CARD_EDITOR_NAME)
 export class SwitchCardEditor
@@ -76,28 +78,22 @@ export class SwitchCardEditor
       return nothing;
     }
 
-    const schema = computeSchema(this.hass!.localize);
-
     return html`
       <ha-form
         .hass=${this.hass}
         .data=${this._config}
-        .schema=${schema}
-        .computeLabel=${this._computeLabel}
+        .schema=${SCHEMA}
+        .computeLabel=${this._translations.computeLabel}
         .localizeValue=${this._translations.localizeValue}
         @value-changed=${this._valueChanged}
       ></ha-form>
     `;
   }
 
-  private _translations = editorTranslations(() => this.hass);
-
-  private _computeLabel = (schema: HaFormSchema) =>
-    schema.name === "states"
-      ? this.hass!.localize(
-          "ui.panel.lovelace.editor.card.alarm-panel.available_states"
-        )
-      : this._translations.computeLabel(schema);
+  private _translations = editorTranslations(
+    () => this.hass,
+    "card.alarm-control-panel"
+  );
 
   private _valueChanged(ev: CustomEvent): void {
     fireEvent(this, "config-changed", { config: ev.detail.value });

@@ -4,6 +4,22 @@
   },
   "editor": {
     "card": {
+      "alarm-control-panel": {
+        "data": {
+          "states": "Verfügbare Zustände"
+        },
+        "selector": {
+          "states": {
+            "options": {
+              "armed_home": "Aktivieren (Zuhause)",
+              "armed_away": "Aktivieren (Abwesend)",
+              "armed_night": "Aktivieren (Nacht)",
+              "armed_vacation": "Aktivieren (Urlaub)",
+              "armed_custom_bypass": "Aktivieren (Mit Bypass)"
+            }
+          }
+        }
+      },
       "chips": {
         "data": {
           "alignment": "Ausrichtung"
@@ -13,6 +29,19 @@
         "data": {
           "hvac_modes": "HVAC-Modi",
           "show_temperature_control": "Temperatursteuerung?"
+        },
+        "selector": {
+          "hvac_modes": {
+            "options": {
+              "auto": "Auto",
+              "heat_cool": "Heizen/Kühlen",
+              "heat": "Heizen",
+              "cool": "Kühlen",
+              "dry": "Entfeuchten",
+              "fan_only": "Nur Lüfter",
+              "off": "Aus"
+            }
+          }
         }
       },
       "cover": {
@@ -153,7 +182,30 @@
           "primary": "Primäre Information",
           "secondary": "Sekundäre Information",
           "multiline_secondary": "Mehrzeilig sekundär?",
-          "content": "Inhalt"
+          "content": "Inhalt",
+          "content_layout": "Anordnung des Inhalts",
+          "features_position": "Position der Funktionen",
+          "icon_tap_action": "Verhalten bei Antippen des Symbols",
+          "icon_hold_action": "Verhalten bei Festhalten des Symbols",
+          "icon_double_tap_action": "Verhalten bei Doppeltippen des Symbols"
+        },
+        "selector": {
+          "content_layout": {
+            "options": {
+              "horizontal": "Horizontal",
+              "vertical": "Vertikal"
+            }
+          },
+          "features_position": {
+            "options": {
+              "bottom": "Unterhalb",
+              "inline": "Seitlich"
+            },
+            "options_description": {
+              "bottom": "Zeigt alle Funktionen gestapelt an",
+              "inline": "Zeigt Funktionen in zwei Spalten an, beginnend neben dem Namen."
+            }
+          }
         }
       },
       "title": {
@@ -176,7 +228,12 @@
         "selector": {
           "commands": {
             "options": {
-              "on_off": "An/Ausschalten"
+              "on_off": "An/Ausschalten",
+              "start_pause": "Start/Pause",
+              "stop": "Stoppen",
+              "locate": "Lokalisieren",
+              "clean_spot": "Fleck reinigen",
+              "return_home": "Zur Basis zurückkehren"
             }
           }
         }

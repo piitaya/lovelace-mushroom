@@ -16,6 +16,22 @@
       }
     },
     "card": {
+      "alarm-control-panel": {
+        "data": {
+          "states": "Tillgängliga tillstånd"
+        },
+        "selector": {
+          "states": {
+            "options": {
+              "armed_home": "Larma hemmaläge",
+              "armed_away": "Larma bortaläge",
+              "armed_night": "Larma nattläge",
+              "armed_vacation": "Larma semesterläge",
+              "armed_custom_bypass": "Larm förbikopplat"
+            }
+          }
+        }
+      },
       "chips": {
         "data": {
           "alignment": "Justering"
@@ -25,6 +41,19 @@
         "data": {
           "hvac_modes": "HVAC-lägen",
           "show_temperature_control": "Temperaturkontroll?"
+        },
+        "selector": {
+          "hvac_modes": {
+            "options": {
+              "auto": "Auto",
+              "heat_cool": "Värme/Kyla",
+              "heat": "Värme",
+              "cool": "Kyla",
+              "dry": "Avfukta",
+              "fan_only": "Endast fläkt",
+              "off": "Av"
+            }
+          }
         }
       },
       "cover": {
@@ -195,13 +224,36 @@
           "primary": "Primär information",
           "secondary": "Sekundär information",
           "multiline_secondary": "Tillåt sekundär information över flera rader",
-          "content": "Innehåll"
+          "content": "Innehåll",
+          "content_layout": "Layout för innehåll",
+          "features_position": "Funktionsposition",
+          "icon_tap_action": "Beteende vid tryck på ikonen",
+          "icon_hold_action": "Beteende för hållning på ikonen",
+          "icon_double_tap_action": "Beteende för dubbeltryck på ikonen"
         },
         "data_description": {
           "area": "Används i mallar och funktioner",
           "badge_text": "Om det är inställt kommer den att ersätta ikonen.",
           "entity": "Används i mallar, interaktioner och funktioner",
           "multiline_secondary": "Kortet kan vara högre för att få plats med texten och kommer inte alltid att passa in i rutnätet."
+        },
+        "selector": {
+          "content_layout": {
+            "options": {
+              "horizontal": "Horisontell",
+              "vertical": "Vertikal"
+            }
+          },
+          "features_position": {
+            "options": {
+              "bottom": "Nederst",
+              "inline": "På rad"
+            },
+            "options_description": {
+              "bottom": "Visar alla funktioner staplade",
+              "inline": "Visar funktioner i två kolumner, med början bredvid namnet"
+            }
+          }
         }
       },
       "title": {
@@ -225,7 +277,12 @@
         "selector": {
           "commands": {
             "options": {
-              "on_off": "Slå av/på"
+              "on_off": "Slå av/på",
+              "start_pause": "Starta/pausa",
+              "stop": "Stoppa",
+              "locate": "Lokalisera",
+              "clean_spot": "Rengör punkt",
+              "return_home": "Återvänd hem"
             }
           }
         }

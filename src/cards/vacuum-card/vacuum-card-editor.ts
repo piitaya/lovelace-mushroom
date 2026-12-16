@@ -15,8 +15,6 @@ import {
   vacuumCardConfigStruct,
 } from "./vacuum-card-config";
 
-const COMMAND_OPTION_PREFIX = "commands.options.";
-
 const SCHEMA: HaFormSchema[] = [
   { name: "entity", selector: { entity: { domain: VACUUM_ENTITY_DOMAINS } } },
   NAME_SCHEMA,
@@ -62,17 +60,6 @@ export class VacuumCardEditor
 
   private _translations = editorTranslations(() => this.hass, "card.vacuum");
 
-  private _localizeValue = (key: string) => {
-    const translated = this._translations.localizeValue(key);
-    if (translated || !key.startsWith(COMMAND_OPTION_PREFIX)) {
-      return translated;
-    }
-    const command = key.slice(COMMAND_OPTION_PREFIX.length);
-    return this.hass!.localize(
-      `ui.dialogs.more_info_control.vacuum.${command}`
-    );
-  };
-
   protected render() {
     if (!this.hass || !this._config) {
       return nothing;
@@ -84,7 +71,7 @@ export class VacuumCardEditor
         .data=${this._config}
         .schema=${SCHEMA}
         .computeLabel=${this._translations.computeLabel}
-        .localizeValue=${this._localizeValue}
+        .localizeValue=${this._translations.localizeValue}
         @value-changed=${this._valueChanged}
       ></ha-form>
     `;

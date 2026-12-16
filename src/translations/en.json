@@ -4,6 +4,22 @@
   },
   "editor": {
     "card": {
+      "alarm-control-panel": {
+        "data": {
+          "states": "Available states"
+        },
+        "selector": {
+          "states": {
+            "options": {
+              "armed_home": "Arm home",
+              "armed_away": "Arm away",
+              "armed_night": "Arm night",
+              "armed_vacation": "Arm vacation",
+              "armed_custom_bypass": "Custom bypass"
+            }
+          }
+        }
+      },
       "chips": {
         "data": {
           "alignment": "Alignment"
@@ -13,6 +29,19 @@
         "data": {
           "hvac_modes": "HVAC Modes",
           "show_temperature_control": "Temperature control?"
+        },
+        "selector": {
+          "hvac_modes": {
+            "options": {
+              "auto": "Auto",
+              "heat_cool": "Heat/Cool",
+              "heat": "Heat",
+              "cool": "Cool",
+              "dry": "Dry",
+              "fan_only": "Fan only",
+              "off": "Off"
+            }
+          }
         }
       },
       "cover": {
@@ -181,13 +210,36 @@
           "primary": "Primary information",
           "secondary": "Secondary information",
           "multiline_secondary": "Allow multiline secondary information",
-          "content": "Content"
+          "content": "Content",
+          "content_layout": "Content layout",
+          "features_position": "Features position",
+          "icon_tap_action": "Icon tap behavior",
+          "icon_hold_action": "Icon hold behavior",
+          "icon_double_tap_action": "Icon double tap behavior"
         },
         "data_description": {
           "area": "Used in templates and features",
           "badge_text": "If set, it will replace the icon.",
           "entity": "Used in templates, interactions and features",
           "multiline_secondary": "The card may be taller to fit the text and will not always align with the grid system."
+        },
+        "selector": {
+          "content_layout": {
+            "options": {
+              "horizontal": "Horizontal",
+              "vertical": "Vertical"
+            }
+          },
+          "features_position": {
+            "options": {
+              "bottom": "Bottom",
+              "inline": "Inline"
+            },
+            "options_description": {
+              "bottom": "Displays all features stacked",
+              "inline": "Displays features in two columns, starting next to the name"
+            }
+          }
         }
       },
       "title": {
@@ -211,7 +263,12 @@
         "selector": {
           "commands": {
             "options": {
-              "on_off": "Turn on/off"
+              "on_off": "Turn on/off",
+              "start_pause": "Start/pause",
+              "stop": "Stop",
+              "locate": "Locate",
+              "clean_spot": "Clean spot",
+              "return_home": "Return home"
             }
           }
         }

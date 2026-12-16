@@ -1,6 +1,22 @@
 {
   "editor": {
     "card": {
+      "alarm-control-panel": {
+        "data": {
+          "states": "Statusuri disponibile"
+        },
+        "selector": {
+          "states": {
+            "options": {
+              "armed_home": "Armează (acasă)",
+              "armed_away": "Armează (plecat)",
+              "armed_night": "Armat (noapte)",
+              "armed_vacation": "Armează (vacanță)",
+              "armed_custom_bypass": "Bypass personalizat"
+            }
+          }
+        }
+      },
       "chips": {
         "data": {
           "alignment": "Aliniere"
@@ -10,6 +26,18 @@
         "data": {
           "hvac_modes": "Moduri HVAC",
           "show_temperature_control": "Comenzi temperatură?"
+        },
+        "selector": {
+          "hvac_modes": {
+            "options": {
+              "heat_cool": "Încălzire / Răcire",
+              "heat": "Încălzire",
+              "cool": "Răcire",
+              "dry": "Dezumidificare",
+              "fan_only": "Ventilare",
+              "off": "Oprit"
+            }
+          }
         }
       },
       "cover": {
@@ -131,7 +159,29 @@
           "primary": "Informație principală",
           "secondary": "Informație secundară",
           "multiline_secondary": "Informație secundară pe mai multe linii?",
-          "content": "Conținut"
+          "content": "Conținut",
+          "content_layout": "Dispunerea conținutului",
+          "features_position": "Poziția funcționalităților",
+          "icon_tap_action": "Acțiune la atingerea iconiței",
+          "icon_hold_action": "Comportament la menținere a pictogramei",
+          "icon_double_tap_action": "Comportament la dubla atingere a pictogramei"
+        },
+        "selector": {
+          "content_layout": {
+            "options": {
+              "horizontal": "Orizontală",
+              "vertical": "Verticală"
+            }
+          },
+          "features_position": {
+            "options": {
+              "bottom": "Jos",
+              "inline": "În linie"
+            },
+            "options_description": {
+              "bottom": "Afișează toate funcționalitățile una sub alta"
+            }
+          }
         }
       },
       "title": {
@@ -148,6 +198,17 @@
       "vacuum": {
         "data": {
           "commands": "Comenzi"
+        },
+        "selector": {
+          "commands": {
+            "options": {
+              "start_pause": "Start/pauză",
+              "stop": "Stop",
+              "locate": "Localizare",
+              "clean_spot": "Curățare loc",
+              "return_home": "Întoarcere acasă"
+            }
+          }
         }
       },
       "weather": {

@@ -1,6 +1,22 @@
 {
   "editor": {
     "card": {
+      "alarm-control-panel": {
+        "data": {
+          "states": "Διαθέσιμες καταστάσεις"
+        },
+        "selector": {
+          "states": {
+            "options": {
+              "armed_home": "Οπλισμός εντός",
+              "armed_away": "Οπλισμός ως Εκτός σπιτιού",
+              "armed_night": "Οπλισμός νυκτός",
+              "armed_vacation": "Οπλισμός διακοπών",
+              "armed_custom_bypass": "Προσαρμοσμένη παράκαμψη"
+            }
+          }
+        }
+      },
       "chips": {
         "data": {
           "alignment": "Ευθυγράμμιση"
@@ -99,7 +115,29 @@
           "primary": "Πρωτεύουσες πληροφορίες",
           "secondary": "Δευτερεύουσες πληροφορίες",
           "multiline_secondary": "Δευτερεύουσες πολλαπλών γραμμών;",
-          "content": "Περιεχόμενο"
+          "content": "Περιεχόμενο",
+          "content_layout": "Διάταξη περιεχομένου",
+          "features_position": "Θέση χαρακτηριστικών",
+          "icon_tap_action": "Συμπεριφορά πατήματος εικονιδίου",
+          "icon_hold_action": "Συμπεριφορά πατήματος και κρατήματος εικονιδίου",
+          "icon_double_tap_action": "Συμπεριφορά διπλού πατήματος εικονιδίου"
+        },
+        "selector": {
+          "content_layout": {
+            "options": {
+              "horizontal": "Οριζόντια",
+              "vertical": "Κάθετα"
+            }
+          },
+          "features_position": {
+            "options": {
+              "bottom": "Τέρμα κάτω",
+              "inline": "Σε γραμμή"
+            },
+            "options_description": {
+              "bottom": "Εμφανίζει όλα τα χαρακτηριστικά σε στοίβα"
+            }
+          }
         }
       },
       "title": {
@@ -116,6 +154,17 @@
       "vacuum": {
         "data": {
           "commands": "Εντολές"
+        },
+        "selector": {
+          "commands": {
+            "options": {
+              "start_pause": "Εναρξη/Παύση",
+              "stop": "Στοπ",
+              "locate": "Εντοπισμός",
+              "clean_spot": "Καθαρό σημείο",
+              "return_home": "Επιστροφή στη βάση"
+            }
+          }
         }
       },
       "weather": {
@@ -129,6 +178,21 @@
           "primary": "Πρωτεύουσες πληροφορίες",
           "secondary": "Δευτερεύουσες πληροφορίες",
           "multiline_secondary": "Δευτερεύουσες πολλαπλών γραμμών;"
+        }
+      },
+      "climate": {
+        "selector": {
+          "hvac_modes": {
+            "options": {
+              "auto": "Αυτόματο",
+              "heat_cool": "Θέρμανση/Ψύξη",
+              "heat": "Θέρμανση",
+              "cool": "Ψύξη",
+              "dry": "Ξηρός",
+              "fan_only": "Μόνο ανεμιστήρας",
+              "off": "Ανενεργό"
+            }
+          }
         }
       }
     },

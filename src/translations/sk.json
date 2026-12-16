@@ -16,6 +16,22 @@
       }
     },
     "card": {
+      "alarm-control-panel": {
+        "data": {
+          "states": "Dostupné stavy"
+        },
+        "selector": {
+          "states": {
+            "options": {
+              "armed_home": "Zaistiť doma",
+              "armed_away": "Zaistiť pri odchode",
+              "armed_night": "Zaistiť na noc",
+              "armed_vacation": "Zaistiť na dovolenku",
+              "armed_custom_bypass": "Prispôsobené vylúčenie"
+            }
+          }
+        }
+      },
       "chips": {
         "data": {
           "alignment": "Zarovnanie"
@@ -25,6 +41,19 @@
         "data": {
           "hvac_modes": "HVAC mód",
           "show_temperature_control": "Ovládanie teploty?"
+        },
+        "selector": {
+          "hvac_modes": {
+            "options": {
+              "auto": "Auto",
+              "heat_cool": "Vykurovanie / Chladenie",
+              "heat": "Kúrenie",
+              "cool": "Chladenie",
+              "dry": "Sušenie",
+              "fan_only": "Iba ventilátor",
+              "off": "Neaktívny"
+            }
+          }
         }
       },
       "cover": {
@@ -195,13 +224,36 @@
           "primary": "Základné info",
           "secondary": "Doplnkové info",
           "multiline_secondary": "Povoliť viacriadkové doplnkové informácie",
-          "content": "Obsah"
+          "content": "Obsah",
+          "content_layout": "Rozloženie obsahu",
+          "features_position": "Poloha funkcií",
+          "icon_tap_action": "Správanie klepnutia na ikonu",
+          "icon_hold_action": "Správanie pri podržaní ikony",
+          "icon_double_tap_action": "Správanie dvojitého klepnutia na ikonu"
         },
         "data_description": {
           "area": "Používa sa v šablónach a funkciách",
           "badge_text": "Ak je nastavené, nahradí ikonu.",
           "entity": "Používa sa v šablónach, interakciách a funkciách",
           "multiline_secondary": "Karta môže byť vyššia, aby sa do nej vošiel text, a nemusí byť vždy zarovnaná s mriežkovým systémom."
+        },
+        "selector": {
+          "content_layout": {
+            "options": {
+              "horizontal": "Horizontálny",
+              "vertical": "Vertikálny"
+            }
+          },
+          "features_position": {
+            "options": {
+              "bottom": "Spodné",
+              "inline": "Inline"
+            },
+            "options_description": {
+              "bottom": "Zobrazuje všetky funkcie na sebe",
+              "inline": "Zobrazuje prvky v dvoch stĺpcoch, počnúc stĺpcom vedľa názvu"
+            }
+          }
         }
       },
       "title": {
@@ -225,7 +277,12 @@
         "selector": {
           "commands": {
             "options": {
-              "on_off": "Zapnúť/Vypnúť"
+              "on_off": "Zapnúť/Vypnúť",
+              "start_pause": "Štart/pauza",
+              "stop": "Zastaviť",
+              "locate": "Lokalizovať",
+              "clean_spot": "Vyčistiť miesto",
+              "return_home": "Návrat domov"
             }
           }
         }

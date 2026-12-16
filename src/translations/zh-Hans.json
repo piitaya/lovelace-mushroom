@@ -16,6 +16,22 @@
       }
     },
     "card": {
+      "alarm-control-panel": {
+        "data": {
+          "states": "可用状态"
+        },
+        "selector": {
+          "states": {
+            "options": {
+              "armed_home": "在家警戒",
+              "armed_away": "离家警戒",
+              "armed_night": "夜间警戒",
+              "armed_vacation": "度假警戒",
+              "armed_custom_bypass": "自定义旁路"
+            }
+          }
+        }
+      },
       "chips": {
         "data": {
           "alignment": "对齐"
@@ -25,6 +41,19 @@
         "data": {
           "hvac_modes": "空调模式",
           "show_temperature_control": "温度控制?"
+        },
+        "selector": {
+          "hvac_modes": {
+            "options": {
+              "auto": "自动",
+              "heat_cool": "制热/制冷",
+              "heat": "制热",
+              "cool": "制冷",
+              "dry": "除湿",
+              "fan_only": "仅送风",
+              "off": "关闭"
+            }
+          }
         }
       },
       "cover": {
@@ -195,13 +224,36 @@
           "primary": "首要信息",
           "secondary": "次要信息",
           "multiline_secondary": "支持多行次要信息",
-          "content": "内容"
+          "content": "内容",
+          "content_layout": "内容布局",
+          "features_position": "功能位置",
+          "icon_tap_action": "图标点击行为",
+          "icon_hold_action": "图标按住行为",
+          "icon_double_tap_action": "图标双击行为"
         },
         "data_description": {
           "area": "用于模板和功能中",
           "badge_text": "如果设置了，它将替换图标。",
           "entity": "适用于模板与功能模块",
           "multiline_secondary": "为适应文本内容，卡片可能会变高，因此可能无法始终与网格系统保持对齐。"
+        },
+        "selector": {
+          "content_layout": {
+            "options": {
+              "horizontal": "水平",
+              "vertical": "垂直"
+            }
+          },
+          "features_position": {
+            "options": {
+              "bottom": "底部",
+              "inline": "内联"
+            },
+            "options_description": {
+              "bottom": "堆叠显示所有功能",
+              "inline": "以两列形式显示功能，从名称旁边开始"
+            }
+          }
         }
       },
       "title": {
@@ -225,7 +277,12 @@
         "selector": {
           "commands": {
             "options": {
-              "on_off": "开/关"
+              "on_off": "开/关",
+              "start_pause": "启动/暂停",
+              "stop": "停止",
+              "locate": "定位",
+              "clean_spot": "清理污渍",
+              "return_home": "返回基站"
             }
           }
         }

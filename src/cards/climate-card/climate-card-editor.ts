@@ -15,8 +15,6 @@ import {
 } from "./climate-card-config";
 import { CLIMATE_CARD_EDITOR_NAME, CLIMATE_ENTITY_DOMAINS } from "./const";
 
-const HVAC_MODE_OPTION_PREFIX = "hvac_modes.options.";
-
 const SCHEMA: HaFormSchema[] = [
   {
     name: "entity",
@@ -65,17 +63,6 @@ export class ClimateCardEditor
 
   private _translations = editorTranslations(() => this.hass, "card.climate");
 
-  private _localizeValue = (key: string) => {
-    const translated = this._translations.localizeValue(key);
-    if (translated || !key.startsWith(HVAC_MODE_OPTION_PREFIX)) {
-      return translated;
-    }
-    const mode = key.slice(HVAC_MODE_OPTION_PREFIX.length);
-    return this.hass!.localize(
-      `component.climate.entity_component._.state.${mode}`
-    );
-  };
-
   protected render() {
     if (!this.hass || !this._config) {
       return nothing;
@@ -87,7 +74,7 @@ export class ClimateCardEditor
         .data=${this._config}
         .schema=${SCHEMA}
         .computeLabel=${this._translations.computeLabel}
-        .localizeValue=${this._localizeValue}
+        .localizeValue=${this._translations.localizeValue}
         @value-changed=${this._valueChanged}
       ></ha-form>
     `;

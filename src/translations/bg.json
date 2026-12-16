@@ -1,6 +1,22 @@
 {
   "editor": {
     "card": {
+      "alarm-control-panel": {
+        "data": {
+          "states": "Налични състояния"
+        },
+        "selector": {
+          "states": {
+            "options": {
+              "armed_home": "Под охрана - вкъщи",
+              "armed_away": "Под охрана",
+              "armed_night": "Под охрана - нощ",
+              "armed_vacation": "Под охрана - ваканция",
+              "armed_custom_bypass": "Потребителски байпас"
+            }
+          }
+        }
+      },
       "chips": {
         "data": {
           "alignment": "Подравняване"
@@ -10,6 +26,18 @@
         "data": {
           "hvac_modes": "HVAC Режими",
           "show_temperature_control": "Контрол на температурата?"
+        },
+        "selector": {
+          "hvac_modes": {
+            "options": {
+              "heat_cool": "Отопление / Охлаждане",
+              "heat": "Отопление",
+              "cool": "Охлаждане",
+              "dry": "Изсушаване",
+              "fan_only": "Вентилация",
+              "off": "Изключено"
+            }
+          }
         }
       },
       "cover": {
@@ -131,7 +159,29 @@
           "primary": "Първостепенна информация",
           "secondary": "Второстепенна информация",
           "multiline_secondary": "Много-редова второстепенна информация?",
-          "content": "Съдържание"
+          "content": "Съдържание",
+          "content_layout": "Оформление на съдържанието",
+          "features_position": "Позиция на функциите",
+          "icon_tap_action": "Поведение на докосване на иконата",
+          "icon_hold_action": "Поведение при задържане на икона",
+          "icon_double_tap_action": "Поведение при двойно докосване на иконата"
+        },
+        "selector": {
+          "content_layout": {
+            "options": {
+              "horizontal": "Хоризонтално",
+              "vertical": "Вертикално"
+            }
+          },
+          "features_position": {
+            "options": {
+              "bottom": "Долу",
+              "inline": "Вградени"
+            },
+            "options_description": {
+              "bottom": "Показва всички функции подредени"
+            }
+          }
         }
       },
       "title": {
@@ -152,7 +202,12 @@
         "selector": {
           "commands": {
             "options": {
-              "on_off": "Вкл./Изкл."
+              "on_off": "Вкл./Изкл.",
+              "start_pause": "Старт/Пауза",
+              "stop": "Стоп",
+              "locate": "Намерете",
+              "clean_spot": "Чисто място",
+              "return_home": "Връщане вкъщи"
             }
           }
         }

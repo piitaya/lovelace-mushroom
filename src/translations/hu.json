@@ -4,6 +4,22 @@
   },
   "editor": {
     "card": {
+      "alarm-control-panel": {
+        "data": {
+          "states": "Elérhető állapotok"
+        },
+        "selector": {
+          "states": {
+            "options": {
+              "armed_home": "Élesít (otthon)",
+              "armed_away": "Élesít távol",
+              "armed_night": "Élesít (éjszakai)",
+              "armed_vacation": "Élesít (vakáció)",
+              "armed_custom_bypass": "Élesít áthidalással"
+            }
+          }
+        }
+      },
       "chips": {
         "data": {
           "alignment": "Rendezés"
@@ -13,6 +29,19 @@
         "data": {
           "hvac_modes": "HVAC mód",
           "show_temperature_control": "Hőmérséklet vezérlő"
+        },
+        "selector": {
+          "hvac_modes": {
+            "options": {
+              "auto": "Automatikus",
+              "heat_cool": "Fűtés/Hűtés",
+              "heat": "Fűtés",
+              "cool": "Hűtés",
+              "dry": "Párátlanítás",
+              "fan_only": "Csak ventilátor",
+              "off": "Ki"
+            }
+          }
         }
       },
       "cover": {
@@ -148,7 +177,30 @@
           "primary": "Elsődleges információ",
           "secondary": "Másodlagos információ",
           "multiline_secondary": "Másodlagost több sorba?",
-          "content": "Tartalom"
+          "content": "Tartalom",
+          "content_layout": "Tartalom elrendezése",
+          "features_position": "Funkciók pozíciója",
+          "icon_tap_action": "Ikonérintési viselkedés",
+          "icon_hold_action": "Ikon hosszan nyomásának viselkedése",
+          "icon_double_tap_action": "Ikon dupla koppintásának viselkedése"
+        },
+        "selector": {
+          "content_layout": {
+            "options": {
+              "horizontal": "Vízszintes",
+              "vertical": "Függőleges"
+            }
+          },
+          "features_position": {
+            "options": {
+              "bottom": "Alul",
+              "inline": "Beágyazott"
+            },
+            "options_description": {
+              "bottom": "Az összes funkciót egymás alatt jeleníti meg",
+              "inline": "A funkciókat két oszlopban jeleníti meg, a név mellett kezdve"
+            }
+          }
         }
       },
       "title": {
@@ -171,7 +223,12 @@
         "selector": {
           "commands": {
             "options": {
-              "on_off": "Ki/Bekapcsolás"
+              "on_off": "Ki/Bekapcsolás",
+              "start_pause": "Indítás/szünet",
+              "stop": "Leállítás",
+              "locate": "Keresés",
+              "clean_spot": "Pozíció takarítása",
+              "return_home": "Hazatérés"
             }
           }
         }

@@ -4,6 +4,22 @@
   },
   "editor": {
     "card": {
+      "alarm-control-panel": {
+        "data": {
+          "states": "Stati disponibili"
+        },
+        "selector": {
+          "states": {
+            "options": {
+              "armed_home": "Attiva in casa",
+              "armed_away": "Attiva fuori casa",
+              "armed_night": "Attiva notte",
+              "armed_vacation": "Attiva in vacanza",
+              "armed_custom_bypass": "Esclusione personalizzata"
+            }
+          }
+        }
+      },
       "chips": {
         "data": {
           "alignment": "Allineamento"
@@ -13,6 +29,19 @@
         "data": {
           "hvac_modes": "Modalità del termostato",
           "show_temperature_control": "Controllo della temperatura?"
+        },
+        "selector": {
+          "hvac_modes": {
+            "options": {
+              "auto": "Automatico",
+              "heat_cool": "Caldo/Freddo",
+              "heat": "Riscaldamento",
+              "cool": "Freddo",
+              "dry": "Deumidificazione",
+              "fan_only": "Ventilazione",
+              "off": "Spento"
+            }
+          }
         }
       },
       "cover": {
@@ -149,7 +178,30 @@
           "primary": "Informazione primaria",
           "secondary": "Informazione secondaria",
           "multiline_secondary": "Abilita frasi multilinea",
-          "content": "Contenuto"
+          "content": "Contenuto",
+          "content_layout": "Disposizione del contenuto",
+          "features_position": "Posizione delle funzionalità",
+          "icon_tap_action": "Al tocco dell'icona",
+          "icon_hold_action": "Alla pressione prolungata dell'icona",
+          "icon_double_tap_action": "Al doppio tocco sull'icona"
+        },
+        "selector": {
+          "content_layout": {
+            "options": {
+              "horizontal": "Orizzontale",
+              "vertical": "Verticale"
+            }
+          },
+          "features_position": {
+            "options": {
+              "bottom": "In basso",
+              "inline": "In linea"
+            },
+            "options_description": {
+              "bottom": "Mostra tutte le funzionalità sovrapposte",
+              "inline": "Mostra le caratteristiche in due colonne, a partire da accanto al nome"
+            }
+          }
         }
       },
       "title": {
@@ -172,7 +224,12 @@
         "selector": {
           "commands": {
             "options": {
-              "on_off": "Accendi/Spegni"
+              "on_off": "Accendi/Spegni",
+              "start_pause": "Avvio/Pausa",
+              "stop": "Arresta",
+              "locate": "Individua",
+              "clean_spot": "Pulizia localizzata",
+              "return_home": "Ritorna alla base"
             }
           }
         }

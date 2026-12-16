@@ -4,6 +4,22 @@
   },
   "editor": {
     "card": {
+      "alarm-control-panel": {
+        "data": {
+          "states": "Käytettävissä olevat tilat"
+        },
+        "selector": {
+          "states": {
+            "options": {
+              "armed_home": "Viritä (kotona)",
+              "armed_away": "Viritä (poissa)",
+              "armed_night": "Viritä yöksi",
+              "armed_vacation": "Aktivoi lomatila",
+              "armed_custom_bypass": "Mukautettu ohitus"
+            }
+          }
+        }
+      },
       "chips": {
         "data": {
           "alignment": "Asettelu"
@@ -13,6 +29,18 @@
         "data": {
           "hvac_modes": "HVAC-tilat",
           "show_temperature_control": "Lämpötilan säätö?"
+        },
+        "selector": {
+          "hvac_modes": {
+            "options": {
+              "heat_cool": "Lämmitys/jäähdytys",
+              "heat": "Lämmitys",
+              "cool": "Jäähdytys",
+              "dry": "Kuivaus",
+              "fan_only": "Vain tuuletin",
+              "off": "Pois"
+            }
+          }
         }
       },
       "cover": {
@@ -149,7 +177,30 @@
           "primary": "Ensisijaiset tiedot",
           "secondary": "Toissijaiset tiedot",
           "multiline_secondary": "Monirivinen toissijainen tieto?",
-          "content": "Sisältö"
+          "content": "Sisältö",
+          "content_layout": "Sisällön asettelu",
+          "features_position": "Ominaisuuksien sijainti",
+          "icon_tap_action": "Kuvakkeen napauttamisen käyttäytyminen",
+          "icon_hold_action": "Kuvakkeen pito käyttäytyminen",
+          "icon_double_tap_action": "Kuvakkeen kaksoisnapautus käyttäytyminen"
+        },
+        "selector": {
+          "content_layout": {
+            "options": {
+              "horizontal": "Vaakasuora",
+              "vertical": "Pystysuora"
+            }
+          },
+          "features_position": {
+            "options": {
+              "bottom": "Alaosa",
+              "inline": "Sisäpuoli"
+            },
+            "options_description": {
+              "bottom": "Näyttää kaikki ominaisuudet pinottuna",
+              "inline": "Näyttää ominaisuudet kahdessa sarakkeessa, alkaa nimen vierestä"
+            }
+          }
         }
       },
       "title": {
@@ -172,7 +223,12 @@
         "selector": {
           "commands": {
             "options": {
-              "on_off": "Kytke päälle/pois"
+              "on_off": "Kytke päälle/pois",
+              "start_pause": "Käynnistys / Tauko",
+              "stop": "Pysäytä",
+              "locate": "Paikanna",
+              "clean_spot": "Puhdista paikka",
+              "return_home": "Palaa kotiin"
             }
           }
         }

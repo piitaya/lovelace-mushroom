@@ -16,6 +16,22 @@
       }
     },
     "card": {
+      "alarm-control-panel": {
+        "data": {
+          "states": "États disponibles"
+        },
+        "selector": {
+          "states": {
+            "options": {
+              "armed_home": "Activer (présence)",
+              "armed_away": "Activer (absence)",
+              "armed_night": "Activer (nuit)",
+              "armed_vacation": "Activer (vacances)",
+              "armed_custom_bypass": "Contournement personnalisé"
+            }
+          }
+        }
+      },
       "chips": {
         "data": {
           "alignment": "Alignement"
@@ -25,6 +41,19 @@
         "data": {
           "hvac_modes": "Modes du thermostat",
           "show_temperature_control": "Contrôle de la température ?"
+        },
+        "selector": {
+          "hvac_modes": {
+            "options": {
+              "auto": "Auto",
+              "heat_cool": "Chauffage/Climatisation",
+              "heat": "Chauffage",
+              "cool": "Climatisation",
+              "dry": "Déshumidification",
+              "fan_only": "Ventilation uniquement",
+              "off": "Éteint"
+            }
+          }
         }
       },
       "cover": {
@@ -195,13 +224,36 @@
           "primary": "Information principale",
           "secondary": "Information secondaire",
           "multiline_secondary": "Autoriser les informations secondaires sur plusieurs lignes",
-          "content": "Contenu"
+          "content": "Contenu",
+          "content_layout": "Disposition du contenu",
+          "features_position": "Position des fonctionnalités",
+          "icon_tap_action": "Action à l'appui sur l'icône",
+          "icon_hold_action": "Action à l'appui long sur l'icône",
+          "icon_double_tap_action": "Action au double appui sur l'icône"
         },
         "data_description": {
           "area": "Utilisée dans les modèles et les fonctionnalités",
           "badge_text": "Si définie, elle remplacera l'icône.",
           "entity": "Utilisée dans les modèles, les interactions et les fonctionnalités",
           "multiline_secondary": "La carte peut être plus haute pour s'adapter au texte et ne s'alignera pas toujours avec le système de grille."
+        },
+        "selector": {
+          "content_layout": {
+            "options": {
+              "horizontal": "Horizontale",
+              "vertical": "Verticale"
+            }
+          },
+          "features_position": {
+            "options": {
+              "bottom": "En bas",
+              "inline": "En ligne"
+            },
+            "options_description": {
+              "bottom": "Affiche toutes les fonctionnalités empilées",
+              "inline": "Affiche les fonctionnalités sur deux colonnes, en commençant juste à côté du nom"
+            }
+          }
         }
       },
       "title": {
@@ -225,7 +277,12 @@
         "selector": {
           "commands": {
             "options": {
-              "on_off": "Allumer/Éteindre"
+              "on_off": "Allumer/Éteindre",
+              "start_pause": "Démarrer/Interrompre",
+              "stop": "Arrêter",
+              "locate": "Localiser",
+              "clean_spot": "Nettoyer un point spécifique",
+              "return_home": "Retourner à la base"
             }
           }
         }

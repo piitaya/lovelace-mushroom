@@ -4,6 +4,22 @@
   },
   "editor": {
     "card": {
+      "alarm-control-panel": {
+        "data": {
+          "states": "Mevcut durumlar"
+        },
+        "selector": {
+          "states": {
+            "options": {
+              "armed_home": "Evde",
+              "armed_away": "Dışarıda",
+              "armed_night": "Geceyi etkinleştir",
+              "armed_vacation": "Dışarıda",
+              "armed_custom_bypass": "Özel atlatma"
+            }
+          }
+        }
+      },
       "chips": {
         "data": {
           "alignment": "Hizalama"
@@ -13,6 +29,19 @@
         "data": {
           "hvac_modes": "HVAC Modları",
           "show_temperature_control": "Sıcaklık kontrolü?"
+        },
+        "selector": {
+          "hvac_modes": {
+            "options": {
+              "auto": "Otomatik",
+              "heat_cool": "Isıtma / Soğutma",
+              "heat": "Isıtma",
+              "cool": "Soğutma",
+              "dry": "Kuru",
+              "fan_only": "Sadece fan",
+              "off": "Kapalı"
+            }
+          }
         }
       },
       "cover": {
@@ -153,7 +182,30 @@
           "primary": "Birinci bilgi",
           "secondary": "İkinci bilgi",
           "multiline_secondary": "İkinci bilgi çok satır olsun?",
-          "content": "İçerik"
+          "content": "İçerik",
+          "content_layout": "İçerik düzeni",
+          "features_position": "Özellikler pozisyonu",
+          "icon_tap_action": "Simgeye dokunma davranışı",
+          "icon_hold_action": "Simge tutma davranışı",
+          "icon_double_tap_action": "Simge çift dokunma davranışı"
+        },
+        "selector": {
+          "content_layout": {
+            "options": {
+              "horizontal": "Yatay",
+              "vertical": "Dikey"
+            }
+          },
+          "features_position": {
+            "options": {
+              "bottom": "Alt",
+              "inline": "Satır içi"
+            },
+            "options_description": {
+              "bottom": "Tüm özellikleri yığılmış olarak görüntüler",
+              "inline": "Özellikleri, adın yanından başlayarak iki sütun halinde gösterir"
+            }
+          }
         }
       },
       "title": {
@@ -176,7 +228,12 @@
         "selector": {
           "commands": {
             "options": {
-              "on_off": "Aç/Kapat"
+              "on_off": "Aç/Kapat",
+              "start_pause": "Başlat/duraklat",
+              "stop": "Durdur",
+              "locate": "Yeri tespit et",
+              "clean_spot": "Noktayı temizle",
+              "return_home": "Eve dön"
             }
           }
         }

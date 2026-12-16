@@ -1,6 +1,22 @@
 {
   "editor": {
     "card": {
+      "alarm-control-panel": {
+        "data": {
+          "states": "사용 가능한 상태"
+        },
+        "selector": {
+          "states": {
+            "options": {
+              "armed_home": "재실 모드",
+              "armed_away": "외출 모드",
+              "armed_night": "야간 모드",
+              "armed_vacation": "휴가 모드",
+              "armed_custom_bypass": "사용자 지정 우회"
+            }
+          }
+        }
+      },
       "chips": {
         "data": {
           "alignment": "정렬"
@@ -10,6 +26,19 @@
         "data": {
           "hvac_modes": "HVAC 모드",
           "show_temperature_control": "온도 조절 표시"
+        },
+        "selector": {
+          "hvac_modes": {
+            "options": {
+              "auto": "자동",
+              "heat_cool": "냉난방",
+              "heat": "난방",
+              "cool": "냉방",
+              "dry": "제습",
+              "fan_only": "송풍",
+              "off": "꺼짐"
+            }
+          }
         }
       },
       "cover": {
@@ -131,7 +160,30 @@
           "primary": "기본 정보",
           "secondary": "보조 정보",
           "multiline_secondary": "Multiline secondary?",
-          "content": "내용"
+          "content": "내용",
+          "content_layout": "콘텐츠 레이아웃",
+          "features_position": "기능 위치",
+          "icon_tap_action": "아이콘 탭 동작",
+          "icon_hold_action": "아이콘 길게 누르기 동작",
+          "icon_double_tap_action": "아이콘 두 번 탭 동작"
+        },
+        "selector": {
+          "content_layout": {
+            "options": {
+              "horizontal": "수평",
+              "vertical": "수직"
+            }
+          },
+          "features_position": {
+            "options": {
+              "bottom": "하단",
+              "inline": "인라인"
+            },
+            "options_description": {
+              "bottom": "모든 기능을 세로로 배치합니다",
+              "inline": "이름 옆부터 기능을 두 열로 표시합니다"
+            }
+          }
         }
       },
       "title": {
@@ -154,7 +206,12 @@
         "selector": {
           "commands": {
             "options": {
-              "on_off": "켜기/끄기"
+              "on_off": "켜기/끄기",
+              "start_pause": "시작/일시 정지",
+              "stop": "중지",
+              "locate": "위치 찾기",
+              "clean_spot": "부분 청소",
+              "return_home": "충전대로 복귀"
             }
           }
         }

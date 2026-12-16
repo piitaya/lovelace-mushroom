@@ -16,6 +16,22 @@
       }
     },
     "card": {
+      "alarm-control-panel": {
+        "data": {
+          "states": "Estados disponíveis"
+        },
+        "selector": {
+          "states": {
+            "options": {
+              "armed_home": "Armar em casa",
+              "armed_away": "Armar ausente",
+              "armed_night": "Armar noite",
+              "armed_vacation": "Armar férias",
+              "armed_custom_bypass": "Bypass personalizado"
+            }
+          }
+        }
+      },
       "chips": {
         "data": {
           "alignment": "Alinhamento"
@@ -25,6 +41,18 @@
         "data": {
           "hvac_modes": "Modos do HVAC",
           "show_temperature_control": "Controle de temperatura?"
+        },
+        "selector": {
+          "hvac_modes": {
+            "options": {
+              "heat_cool": "Aquecer/Resfriar",
+              "heat": "Aquecer",
+              "cool": "Resfriar",
+              "dry": "Secar",
+              "fan_only": "Apenas ventilar",
+              "off": "Desligado"
+            }
+          }
         }
       },
       "cover": {
@@ -195,13 +223,36 @@
           "primary": "Informação primária",
           "secondary": "Informação secundária",
           "multiline_secondary": "Permitir informação secundária em várias linhas",
-          "content": "Conteúdo"
+          "content": "Conteúdo",
+          "content_layout": "Layout do conteúdo",
+          "features_position": "Posição dos recursos",
+          "icon_tap_action": "Comportamento ao tocar no ícone",
+          "icon_hold_action": "Comportamento ao manter o ícone pressionado",
+          "icon_double_tap_action": "Comportamento ao tocar duas vezes no ícone"
         },
         "data_description": {
           "area": "Usada em modelos e recursos",
           "badge_text": "Se definido, irá substituir o ícone.",
           "entity": "Usada em modelos, interações e recursos",
           "multiline_secondary": "O card pode ficar mais alto para acomodar o texto e nem sempre irá se alinhar ao sistema de grade."
+        },
+        "selector": {
+          "content_layout": {
+            "options": {
+              "horizontal": "Horizontal",
+              "vertical": "Vertical"
+            }
+          },
+          "features_position": {
+            "options": {
+              "bottom": "Inferior",
+              "inline": "Em linha"
+            },
+            "options_description": {
+              "bottom": "Exibe todos os recursos empilhados",
+              "inline": "Exibe os recursos em duas colunas, começando ao lado do nome"
+            }
+          }
         }
       },
       "title": {
@@ -225,7 +276,12 @@
         "selector": {
           "commands": {
             "options": {
-              "on_off": "Ligar/Desligar"
+              "on_off": "Ligar/Desligar",
+              "start_pause": "Iniciar/pausar",
+              "stop": "Parar",
+              "locate": "Localizar",
+              "clean_spot": "Limpar local",
+              "return_home": "Voltar para a base"
             }
           }
         }

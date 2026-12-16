@@ -4,6 +4,22 @@
   },
   "editor": {
     "card": {
+      "alarm-control-panel": {
+        "data": {
+          "states": "מצבים זמינים"
+        },
+        "selector": {
+          "states": {
+            "options": {
+              "armed_home": "דרוך בבית",
+              "armed_away": "דרוך לא בבית",
+              "armed_night": "דריכה לילית",
+              "armed_vacation": "דריכה - חופשה",
+              "armed_custom_bypass": "מעקף מותאם אישית"
+            }
+          }
+        }
+      },
       "chips": {
         "data": {
           "alignment": "יישור"
@@ -13,6 +29,19 @@
         "data": {
           "hvac_modes": "מצבי שואב אבק",
           "show_temperature_control": "בקרת טמפרטורה?"
+        },
+        "selector": {
+          "hvac_modes": {
+            "options": {
+              "auto": "אוטומטי",
+              "heat_cool": "חימום/קירור",
+              "heat": "חימום",
+              "cool": "קירור",
+              "dry": "יבש",
+              "fan_only": "מאוורר בלבד",
+              "off": "כבוי"
+            }
+          }
         }
       },
       "cover": {
@@ -153,7 +182,30 @@
           "primary": "מידע ראשי",
           "secondary": "מידע מישני",
           "multiline_secondary": "מידע משני בשורות?",
-          "content": "תוכן"
+          "content": "תוכן",
+          "content_layout": "פריסת תוכן",
+          "features_position": "מיקום תכונות",
+          "icon_tap_action": "התנהגות בהקשה על סמליל",
+          "icon_hold_action": "התנהגות בהחזקת סמליל",
+          "icon_double_tap_action": "התנהגות בהקשה כפולה על סמליל"
+        },
+        "selector": {
+          "content_layout": {
+            "options": {
+              "horizontal": "אופקי",
+              "vertical": "אנכי"
+            }
+          },
+          "features_position": {
+            "options": {
+              "bottom": "תחתית",
+              "inline": "מוטבע"
+            },
+            "options_description": {
+              "bottom": "מציג את כל התכונות בערימה",
+              "inline": "מציג מאפיינים בשתי עמודות, מתחיל ליד השם"
+            }
+          }
         }
       },
       "title": {
@@ -177,7 +229,12 @@
         "selector": {
           "commands": {
             "options": {
-              "on_off": "כיבוי/הדלקה"
+              "on_off": "כיבוי/הדלקה",
+              "start_pause": "התחלה/השהיה",
+              "stop": "עצירה",
+              "locate": "איתור",
+              "clean_spot": "ניקוי נקודתי",
+              "return_home": "חוזר הביתה"
             }
           }
         }

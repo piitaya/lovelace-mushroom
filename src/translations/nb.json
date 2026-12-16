@@ -4,6 +4,22 @@
   },
   "editor": {
     "card": {
+      "alarm-control-panel": {
+        "data": {
+          "states": "Tilgjengelige tilstander"
+        },
+        "selector": {
+          "states": {
+            "options": {
+              "armed_home": "Aktiver hjemme",
+              "armed_away": "Aktiver borte",
+              "armed_night": "Aktiver natt",
+              "armed_vacation": "Aktiver ferie",
+              "armed_custom_bypass": "Tilpasset bypass"
+            }
+          }
+        }
+      },
       "chips": {
         "data": {
           "alignment": "Justering"
@@ -13,6 +29,18 @@
         "data": {
           "hvac_modes": "HVAC-moduser",
           "show_temperature_control": "Temperaturkontroll?"
+        },
+        "selector": {
+          "hvac_modes": {
+            "options": {
+              "heat_cool": "Varme/kjøling",
+              "heat": "Varme",
+              "cool": "Kjøle",
+              "dry": "Tørr",
+              "fan_only": "Kun vifte",
+              "off": "Av"
+            }
+          }
         }
       },
       "cover": {
@@ -149,7 +177,30 @@
           "primary": "Primærinformasjon",
           "secondary": "Sekundærinformasjon",
           "multiline_secondary": "Multilinje sekundær?",
-          "content": "Innhold"
+          "content": "Innhold",
+          "content_layout": "Innholdslayout",
+          "features_position": "Funksjoner posisjon",
+          "icon_tap_action": "Atferd ved trykk på ikonet",
+          "icon_hold_action": "Holdeatferd for ikon",
+          "icon_double_tap_action": "Dobbelttrykkatferd for ikon"
+        },
+        "selector": {
+          "content_layout": {
+            "options": {
+              "horizontal": "Horisontal",
+              "vertical": "Vertikal"
+            }
+          },
+          "features_position": {
+            "options": {
+              "bottom": "Bunn",
+              "inline": "Innebygd"
+            },
+            "options_description": {
+              "bottom": "Viser alle funksjoner stablet",
+              "inline": "Viser funksjonene i to kolonner, med start ved siden av navnet"
+            }
+          }
         }
       },
       "title": {
@@ -172,7 +223,12 @@
         "selector": {
           "commands": {
             "options": {
-              "on_off": "Slå på/av"
+              "on_off": "Slå på/av",
+              "start_pause": "Start / Pause",
+              "stop": "Stopp",
+              "locate": "Lokaliser",
+              "clean_spot": "Rengjør flekk",
+              "return_home": "Returner hjem"
             }
           }
         }

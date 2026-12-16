@@ -4,6 +4,22 @@
   },
   "editor": {
     "card": {
+      "alarm-control-panel": {
+        "data": {
+          "states": "Доступні стани"
+        },
+        "selector": {
+          "states": {
+            "options": {
+              "armed_home": "Охорона (вдома)",
+              "armed_away": "Охорона (не вдома)",
+              "armed_night": "Охорона (ніч)",
+              "armed_vacation": "Охорона (відпустка)",
+              "armed_custom_bypass": "Охорона з винятками"
+            }
+          }
+        }
+      },
       "chips": {
         "data": {
           "alignment": "Вирівнювання"
@@ -13,6 +29,18 @@
         "data": {
           "hvac_modes": "Режими",
           "show_temperature_control": "Керування температурою?"
+        },
+        "selector": {
+          "hvac_modes": {
+            "options": {
+              "heat_cool": "Обігрів/Охолодження",
+              "heat": "Обігрів",
+              "cool": "Охолодження",
+              "dry": "Осушення",
+              "fan_only": "Тільки вентилятор",
+              "off": "Вимкнено"
+            }
+          }
         }
       },
       "cover": {
@@ -148,7 +176,30 @@
           "primary": "Головна інформація",
           "secondary": "Додаткова інформація",
           "multiline_secondary": "Багаторядкова додаткова інформація?",
-          "content": "Вміст"
+          "content": "Вміст",
+          "content_layout": "Макет вмісту",
+          "features_position": "Позиція функцій",
+          "icon_tap_action": "Поведінка при натисканні на значок",
+          "icon_hold_action": "Поведінка при утримуванні значка",
+          "icon_double_tap_action": "Поведінка при подвійному натисканні на значок"
+        },
+        "selector": {
+          "content_layout": {
+            "options": {
+              "horizontal": "Горизонтально",
+              "vertical": "Вертикально"
+            }
+          },
+          "features_position": {
+            "options": {
+              "bottom": "Знизу",
+              "inline": "В лінію"
+            },
+            "options_description": {
+              "bottom": "Відображає всі функції, складені в стовпчик",
+              "inline": "Відображає особливості у двох стовпцях, починаючи з назви"
+            }
+          }
         }
       },
       "title": {
@@ -171,7 +222,12 @@
         "selector": {
           "commands": {
             "options": {
-              "on_off": "Увімкнути/Вимкнути"
+              "on_off": "Увімкнути/Вимкнути",
+              "start_pause": "Старт/пауза",
+              "stop": "Зупинити",
+              "locate": "Знайти",
+              "clean_spot": "Очищення зони",
+              "return_home": "Повернутись на док-станцію"
             }
           }
         }

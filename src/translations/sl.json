@@ -4,6 +4,21 @@
   },
   "editor": {
     "card": {
+      "alarm-control-panel": {
+        "data": {
+          "states": "Stanja na voljo"
+        },
+        "selector": {
+          "states": {
+            "options": {
+              "armed_home": "Vklopi doma",
+              "armed_away": "Vklopi odsoten",
+              "armed_night": "Vklopi nočni način",
+              "armed_custom_bypass": "Izjeme po meri"
+            }
+          }
+        }
+      },
       "chips": {
         "data": {
           "alignment": "Poravnava"
@@ -13,6 +28,19 @@
         "data": {
           "hvac_modes": "HVAC načini",
           "show_temperature_control": "Nadzor temperature?"
+        },
+        "selector": {
+          "hvac_modes": {
+            "options": {
+              "auto": "Samodejno",
+              "heat_cool": "Ogrevanje/Hlajenje",
+              "heat": "Ogrevanje",
+              "cool": "Mrzlo",
+              "dry": "Suho",
+              "fan_only": "Samo ventilacija",
+              "off": "Izklopljeno"
+            }
+          }
         }
       },
       "cover": {
@@ -148,7 +176,29 @@
           "primary": "Primarna informacija",
           "secondary": "Sekundarna informacija",
           "multiline_secondary": "Večvrstični sekundarni?",
-          "content": "Vsebina"
+          "content": "Vsebina",
+          "content_layout": "Postavitev vsebine",
+          "features_position": "Položaj značilnosti",
+          "icon_tap_action": "Obnašanje ob dotiku ikone",
+          "icon_hold_action": "Obnašanje pri držanju ikone",
+          "icon_double_tap_action": "Obnašanje ob dvojnemu dotiku ikone"
+        },
+        "selector": {
+          "content_layout": {
+            "options": {
+              "horizontal": "Vodoravno",
+              "vertical": "Navpično"
+            }
+          },
+          "features_position": {
+            "options": {
+              "bottom": "Na dnu",
+              "inline": "V vrstici"
+            },
+            "options_description": {
+              "bottom": "Prikaže vse značilnosti zložene"
+            }
+          }
         }
       },
       "title": {
@@ -171,7 +221,12 @@
         "selector": {
           "commands": {
             "options": {
-              "on_off": "Vklop/izklop"
+              "on_off": "Vklop/izklop",
+              "start_pause": "Začetek/Premor",
+              "stop": "Ustavi",
+              "locate": "Poiščite",
+              "clean_spot": "Očisti točko",
+              "return_home": "Vrni se domov"
             }
           }
         }

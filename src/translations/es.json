@@ -4,6 +4,22 @@
   },
   "editor": {
     "card": {
+      "alarm-control-panel": {
+        "data": {
+          "states": "Estados disponibles"
+        },
+        "selector": {
+          "states": {
+            "options": {
+              "armed_home": "Armar en casa",
+              "armed_away": "Armar ausente",
+              "armed_night": "Armar noche",
+              "armed_vacation": "Armar por vacaciones",
+              "armed_custom_bypass": "Bypass personalizada"
+            }
+          }
+        }
+      },
       "chips": {
         "data": {
           "alignment": "Alineación"
@@ -13,6 +29,19 @@
         "data": {
           "hvac_modes": "Modos de climatización",
           "show_temperature_control": "¿Control de temperatura?"
+        },
+        "selector": {
+          "hvac_modes": {
+            "options": {
+              "auto": "Auto",
+              "heat_cool": "Calor/Frío",
+              "heat": "Calor",
+              "cool": "Frío",
+              "dry": "Deshumidificar",
+              "fan_only": "Solo ventilador",
+              "off": "Apagado"
+            }
+          }
         }
       },
       "cover": {
@@ -153,7 +182,30 @@
           "primary": "Información primaria",
           "secondary": "Información secundaria",
           "multiline_secondary": "¿Secundaria multilínea?",
-          "content": "Contenido"
+          "content": "Contenido",
+          "content_layout": "Diseño del contenido",
+          "features_position": "Posición de las características",
+          "icon_tap_action": "Comportamiento del toque del icono",
+          "icon_hold_action": "Comportamiento del icono al mantener pulsado",
+          "icon_double_tap_action": "Comportamiento del icono al tocar dos veces"
+        },
+        "selector": {
+          "content_layout": {
+            "options": {
+              "horizontal": "Horizontal",
+              "vertical": "Vertical"
+            }
+          },
+          "features_position": {
+            "options": {
+              "bottom": "Abajo",
+              "inline": "En línea"
+            },
+            "options_description": {
+              "bottom": "Muestra todas las características apiladas",
+              "inline": "Muestra las funciones en dos columnas, empezando junto al nombre"
+            }
+          }
         }
       },
       "title": {
@@ -176,7 +228,12 @@
         "selector": {
           "commands": {
             "options": {
-              "on_off": "Activar/desactivar"
+              "on_off": "Activar/desactivar",
+              "start_pause": "Iniciar/Pausar",
+              "stop": "Detener",
+              "locate": "Localizar",
+              "clean_spot": "Limpiar punto",
+              "return_home": "Volver a la base"
             }
           }
         }

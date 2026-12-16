@@ -6,7 +6,6 @@ import {
   atLeastHaVersion,
   fireEvent,
   HASSDomEvent,
-  LocalizeFunc,
   LovelaceCardEditor,
   type HomeAssistant,
 } from "../../ha";
@@ -29,15 +28,6 @@ import {
   templateCardConfigStruct,
   templateCardNeedsMigration,
 } from "./template-card-config";
-
-const TILE_LABELS = [
-  "content_layout",
-  "vertical",
-  "features_position",
-  "icon_tap_action",
-  "icon_hold_action",
-  "icon_double_tap_action",
-];
 
 @customElement("mushroom-template-card-editor")
 export class MushroomTemplateCardEditor
@@ -82,7 +72,7 @@ export class MushroomTemplateCardEditor
   );
 
   private _schema = memoizeOne(
-    (localize: LocalizeFunc, entityId: string | undefined) =>
+    (entityId: string | undefined) =>
       [
         {
           name: "context",
@@ -131,10 +121,8 @@ export class MushroomTemplateCardEditor
               selector: {
                 select: {
                   mode: "box",
+                  translation_key: "content_layout",
                   options: ["horizontal", "vertical"].map((value) => ({
-                    label: localize(
-                      `ui.panel.lovelace.editor.card.tile.content_layout_options.${value}`
-                    ),
                     value,
                     image: {
                       src: `/static/images/form/tile_content_layout_${value}.svg`,
@@ -202,11 +190,7 @@ export class MushroomTemplateCardEditor
   );
 
   private _featuresSchema = memoizeOne(
-    (
-      localize: LocalizeFunc,
-      vertical: boolean,
-      supportsFeaturesSelector: boolean
-    ) =>
+    (vertical: boolean, supportsFeaturesSelector: boolean) =>
       [
         {
           name: "features_position",
@@ -214,14 +198,13 @@ export class MushroomTemplateCardEditor
           selector: {
             select: {
               mode: "box",
+              translation_key: "features_position",
               options: ["bottom", "inline"].map((value) => ({
-                label: localize(
-                  `ui.panel.lovelace.editor.card.tile.features_position_options.${value}`
-                ),
-                description: localize(
-                  `ui.panel.lovelace.editor.card.tile.features_position_options.${value}_description`
-                ),
                 value,
+                // The select selector only translates descriptions from Home Assistant 2027.1
+                description: this._translations.localizeValue(
+                  `features_position.options_description.${value}`
+                ),
                 image: {
                   src: `/static/images/form/tile_features_position_${value}.svg`,
                   src_dark: `/static/images/form/tile_features_position_${value}_dark.svg`,
@@ -250,11 +233,6 @@ export class MushroomTemplateCardEditor
     if (schema.name === "features") {
       return "";
     }
-    if (TILE_LABELS.includes(schema.name)) {
-      return this.hass!.localize(
-        `ui.panel.lovelace.editor.card.tile.${schema.name}`
-      );
-    }
     return this._translations.computeLabel(schema);
   };
 
@@ -274,7 +252,7 @@ export class MushroomTemplateCardEditor
       return nothing;
     }
 
-    const schema = this._schema(this.hass.localize, this._config.entity);
+    const schema = this._schema(this._config.entity);
     const customLocalize = setupCustomlocalize(this.hass!);
 
     const data = {
@@ -290,7 +268,6 @@ export class MushroomTemplateCardEditor
     const supportsFeaturesSelector = this._supportsFeaturesSelector;
 
     const featuresSchema = this._featuresSchema(
-      this.hass.localize,
       data.content_layout === "vertical",
       supportsFeaturesSelector
     );
@@ -337,6 +314,7 @@ export class MushroomTemplateCardEditor
         .schema=${schema}
         .computeLabel=${this._computeLabel}
         .computeHelper=${this._translations.computeHelper}
+        .localizeValue=${this._translations.localizeValue}
         @value-changed=${this._valueChanged}
       ></ha-form>
       <ha-expansion-panel outlined>
@@ -354,6 +332,7 @@ export class MushroomTemplateCardEditor
             .schema=${featuresSchema}
             .computeLabel=${this._computeLabel}
             .computeHelper=${this._translations.computeHelper}
+            .localizeValue=${this._translations.localizeValue}
             @value-changed=${this._valueChanged}
           ></ha-form>
           ${supportsFeaturesSelector

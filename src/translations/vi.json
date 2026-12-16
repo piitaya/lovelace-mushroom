@@ -4,6 +4,22 @@
   },
   "editor": {
     "card": {
+      "alarm-control-panel": {
+        "data": {
+          "states": "Các trạng thái khả dụng"
+        },
+        "selector": {
+          "states": {
+            "options": {
+              "armed_home": "Bảo vệ ở nhà",
+              "armed_away": "Bảo vệ đi vắng",
+              "armed_night": "Bảo vệ ban đêm",
+              "armed_vacation": "Bật báo động vắng nhà lâu ngày",
+              "armed_custom_bypass": "Bỏ qua tùy chỉnh"
+            }
+          }
+        }
+      },
       "chips": {
         "data": {
           "alignment": "Căn chỉnh"
@@ -13,6 +29,19 @@
         "data": {
           "hvac_modes": "Chế độ điều hòa",
           "show_temperature_control": "Điều khiển nhiệt độ?"
+        },
+        "selector": {
+          "hvac_modes": {
+            "options": {
+              "auto": "Tự động",
+              "heat_cool": "Ấm/Mát",
+              "heat": "Ấm",
+              "cool": "Mát",
+              "dry": "Khô",
+              "fan_only": "Chỉ quạt",
+              "off": "Tắt"
+            }
+          }
         }
       },
       "cover": {
@@ -181,13 +210,36 @@
           "primary": "Thông tin chính",
           "secondary": "Thông tin phụ",
           "multiline_secondary": "Cho phép nhiều dòng thông tin phụ",
-          "content": "Nội dung"
+          "content": "Nội dung",
+          "content_layout": "Bố cục nội dung",
+          "features_position": "Vị trí tính năng",
+          "icon_tap_action": "Hành vi nhấn vào biểu tượng",
+          "icon_hold_action": "Hành vi giữ biểu tượng",
+          "icon_double_tap_action": "Hành vi nhấn đúp biểu tượng"
         },
         "data_description": {
           "area": "Dùng trong bản mẫu và tính năng",
           "badge_text": "Nếu đặt, nó sẽ thay thế biểu tượng.",
           "entity": "Dùng trong bản mẫu, tương tác và tính năng",
           "multiline_secondary": "Thẻ có thể được kéo cao lên để vừa với văn bản và không phải lúc nào cũng vừa vặn với hệ thống lưới."
+        },
+        "selector": {
+          "content_layout": {
+            "options": {
+              "horizontal": "Ngang",
+              "vertical": "Dọc"
+            }
+          },
+          "features_position": {
+            "options": {
+              "bottom": "Đáy",
+              "inline": "Xen dòng"
+            },
+            "options_description": {
+              "bottom": "Hiển thị tất cả các tính năng được xếp chồng",
+              "inline": "Hiển thị các tính năng theo hai cột, bắt đầu bên cạnh tên"
+            }
+          }
         }
       },
       "title": {
@@ -210,7 +262,12 @@
         "selector": {
           "commands": {
             "options": {
-              "on_off": "Bật/tắt"
+              "on_off": "Bật/tắt",
+              "start_pause": "Bắt đầu/tạm dừng",
+              "stop": "Dừng",
+              "locate": "Định vị",
+              "clean_spot": "Làm sạch một vùng nhỏ",
+              "return_home": "Trở về nhà"
             }
           }
         }

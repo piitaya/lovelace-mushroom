@@ -4,6 +4,22 @@
   },
   "editor": {
     "card": {
+      "alarm-control-panel": {
+        "data": {
+          "states": "可用狀態"
+        },
+        "selector": {
+          "states": {
+            "options": {
+              "armed_home": "在家警戒",
+              "armed_away": "離家警戒",
+              "armed_night": "夜間警戒",
+              "armed_vacation": "度假警戒",
+              "armed_custom_bypass": "警戒模式狀態"
+            }
+          }
+        }
+      },
       "chips": {
         "data": {
           "alignment": "對齊"
@@ -13,6 +29,19 @@
         "data": {
           "hvac_modes": "空調模式",
           "show_temperature_control": "溫度控制?"
+        },
+        "selector": {
+          "hvac_modes": {
+            "options": {
+              "auto": "自動",
+              "heat_cool": "暖氣/冷氣",
+              "heat": "暖氣",
+              "cool": "冷氣",
+              "dry": "除濕",
+              "fan_only": "僅送風",
+              "off": "關閉"
+            }
+          }
         }
       },
       "cover": {
@@ -149,7 +178,30 @@
           "primary": "主要訊息",
           "secondary": "次要訊息",
           "multiline_secondary": "多行次要訊息?",
-          "content": "內容"
+          "content": "內容",
+          "content_layout": "內容佈局",
+          "features_position": "特色位置",
+          "icon_tap_action": "點擊圖示作用",
+          "icon_hold_action": "按住圖示作用",
+          "icon_double_tap_action": "雙擊圖示作用"
+        },
+        "selector": {
+          "content_layout": {
+            "options": {
+              "horizontal": "水平",
+              "vertical": "垂直"
+            }
+          },
+          "features_position": {
+            "options": {
+              "bottom": "底部",
+              "inline": "對齊"
+            },
+            "options_description": {
+              "bottom": "顯示所有堆疊功能",
+              "inline": "以兩欄方式顯示功能，從名稱旁邊開始排列"
+            }
+          }
         }
       },
       "title": {
@@ -172,7 +224,12 @@
         "selector": {
           "commands": {
             "options": {
-              "on_off": "開啟、關閉"
+              "on_off": "開啟、關閉",
+              "start_pause": "開始/暫停",
+              "stop": "停止清掃",
+              "locate": "尋找",
+              "clean_spot": "局部清掃",
+              "return_home": "回充"
             }
           }
         }

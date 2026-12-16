@@ -4,6 +4,22 @@
   },
   "editor": {
     "card": {
+      "alarm-control-panel": {
+        "data": {
+          "states": "Dostępne stany"
+        },
+        "selector": {
+          "states": {
+            "options": {
+              "armed_home": "Uzbrój (w domu)",
+              "armed_away": "Uzbrój (poza domem)",
+              "armed_night": "Uzbrój (noc)",
+              "armed_vacation": "Uzbrój (tryb wakacyjny)",
+              "armed_custom_bypass": "Niestandardowy bypass"
+            }
+          }
+        }
+      },
       "chips": {
         "data": {
           "alignment": "Wyrównanie"
@@ -13,6 +29,19 @@
         "data": {
           "hvac_modes": "Tryby urządzenia",
           "show_temperature_control": "Sterowanie temperaturą?"
+        },
+        "selector": {
+          "hvac_modes": {
+            "options": {
+              "auto": "auto",
+              "heat_cool": "grzanie/chłodzenie",
+              "heat": "grzanie",
+              "cool": "chłodzenie",
+              "dry": "osuszanie",
+              "fan_only": "tylko wentylator",
+              "off": "wyłączono"
+            }
+          }
         }
       },
       "cover": {
@@ -150,7 +179,30 @@
           "primary": "Informacje główne",
           "secondary": "Informacje drugorzędne",
           "multiline_secondary": "Drugorzędne wielowierszowe?",
-          "content": "Zawartość"
+          "content": "Zawartość",
+          "content_layout": "Układ treści",
+          "features_position": "Pozycja funkcji",
+          "icon_tap_action": "Zachowanie po kliknięciu ikony",
+          "icon_hold_action": "Zachowanie po przytrzymaniu ikony",
+          "icon_double_tap_action": "Zachowanie po dwukrotnym kliknięciu ikony"
+        },
+        "selector": {
+          "content_layout": {
+            "options": {
+              "horizontal": "Poziomo",
+              "vertical": "Pionowo"
+            }
+          },
+          "features_position": {
+            "options": {
+              "bottom": "Na dole",
+              "inline": "W linii"
+            },
+            "options_description": {
+              "bottom": "Wyświetla wszystkie funkcje w stosie",
+              "inline": "Wyświetla funkcje w dwóch kolumnach, zaczynając obok nazwy"
+            }
+          }
         }
       },
       "title": {
@@ -173,7 +225,12 @@
         "selector": {
           "commands": {
             "options": {
-              "on_off": "Włącz/Wyłącz"
+              "on_off": "Włącz/Wyłącz",
+              "start_pause": "Start/Wstrzymaj",
+              "stop": "Zatrzymaj",
+              "locate": "Zlokalizuj",
+              "clean_spot": "Wyczyść miejsce",
+              "return_home": "Powrót do bazy"
             }
           }
         }

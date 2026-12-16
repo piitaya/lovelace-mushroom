@@ -4,6 +4,22 @@
   },
   "editor": {
     "card": {
+      "alarm-control-panel": {
+        "data": {
+          "states": "الحالات المتاحة"
+        },
+        "selector": {
+          "states": {
+            "options": {
+              "armed_home": "تفعيل (وضع المنزل)",
+              "armed_away": "تفعيل (وضع المغادرة)",
+              "armed_night": "تفعيل بالليل",
+              "armed_vacation": "Arm vacation",
+              "armed_custom_bypass": "تجاوز مخصص"
+            }
+          }
+        }
+      },
       "chips": {
         "data": {
           "alignment": "محاذاة"
@@ -153,7 +169,30 @@
           "primary": "المعلومات الأساسية",
           "secondary": "المعلومات الثانوية",
           "multiline_secondary": "متعدد الأسطر الثانوية؟",
-          "content": "المحتوى"
+          "content": "المحتوى",
+          "content_layout": "تخطيط المحتوى",
+          "features_position": "موضع الميزات",
+          "icon_tap_action": "سلوك النقر على الأيقونة",
+          "icon_hold_action": "سلوك النقر المطول للأيقونة",
+          "icon_double_tap_action": "سلوك النقر المزدوج للأيقونة"
+        },
+        "selector": {
+          "content_layout": {
+            "options": {
+              "horizontal": "أفقي",
+              "vertical": "عمودي"
+            }
+          },
+          "features_position": {
+            "options": {
+              "bottom": "اسفل",
+              "inline": "مضمن"
+            },
+            "options_description": {
+              "bottom": "يعرض جميع الميزات المكدسة",
+              "inline": "يعرض الميزة الأولى فقط"
+            }
+          }
         }
       },
       "title": {
@@ -176,7 +215,12 @@
         "selector": {
           "commands": {
             "options": {
-              "on_off": "تشغيل/إيقاف"
+              "on_off": "تشغيل/إيقاف",
+              "start_pause": "بدء/إيقاف مؤقت",
+              "stop": "إيقاف",
+              "locate": "تحديد الموقع",
+              "clean_spot": "بقعة نظيفة",
+              "return_home": "العودة للرئيسية"
             }
           }
         }

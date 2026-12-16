@@ -4,6 +4,22 @@
   },
   "editor": {
     "card": {
+      "alarm-control-panel": {
+        "data": {
+          "states": "Status yang tersedia"
+        },
+        "selector": {
+          "states": {
+            "options": {
+              "armed_home": "Aktifkan utk di rumah",
+              "armed_away": "Aktifkan utk keluar",
+              "armed_night": "Aktifkan utk malam",
+              "armed_vacation": "Aktifkan utk liburan",
+              "armed_custom_bypass": "Diaktifkan khusus"
+            }
+          }
+        }
+      },
       "chips": {
         "data": {
           "alignment": "Perataan"
@@ -13,6 +29,19 @@
         "data": {
           "hvac_modes": "Mode HVAC",
           "show_temperature_control": "Kontrol suhu?"
+        },
+        "selector": {
+          "hvac_modes": {
+            "options": {
+              "auto": "Otomatis",
+              "heat_cool": "Panas/Dingin",
+              "heat": "Panas",
+              "cool": "Dingin",
+              "dry": "Kering",
+              "fan_only": "Hanya kipas",
+              "off": "Mati"
+            }
+          }
         }
       },
       "cover": {
@@ -149,7 +178,30 @@
           "primary": "Informasi primer",
           "secondary": "Informasi sekunder",
           "multiline_secondary": "Info sekunder multibaris?",
-          "content": "Konten"
+          "content": "Konten",
+          "content_layout": "Tata letak konten",
+          "features_position": "Fitur posisi",
+          "icon_tap_action": "Perilaku ketuk ikon",
+          "icon_hold_action": "Perilaku ketuk-tahan ikon",
+          "icon_double_tap_action": "Perilaku ketuk ganda ikon"
+        },
+        "selector": {
+          "content_layout": {
+            "options": {
+              "horizontal": "Horizontal",
+              "vertical": "Vertikal"
+            }
+          },
+          "features_position": {
+            "options": {
+              "bottom": "Bawah",
+              "inline": "Sebaris"
+            },
+            "options_description": {
+              "bottom": "Tampilkan semua fitur ditumpuk",
+              "inline": "Menampilkan fitur dalam dua kolom, dimulai dari di samping nama."
+            }
+          }
         }
       },
       "title": {
@@ -172,7 +224,12 @@
         "selector": {
           "commands": {
             "options": {
-              "on_off": "Nyalakan/Matikan"
+              "on_off": "Nyalakan/Matikan",
+              "start_pause": "Mulai/jeda",
+              "stop": "Hentikan",
+              "locate": "Temukan",
+              "clean_spot": "Bersihkan area tertentu",
+              "return_home": "Kembali ke dok"
             }
           }
         }

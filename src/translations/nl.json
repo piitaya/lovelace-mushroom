@@ -4,6 +4,22 @@
   },
   "editor": {
     "card": {
+      "alarm-control-panel": {
+        "data": {
+          "states": "Beschikbare statussen"
+        },
+        "selector": {
+          "states": {
+            "options": {
+              "armed_home": "Schakel in op thuis",
+              "armed_away": "Schakel in op afwezig",
+              "armed_night": "Schakel in op nacht",
+              "armed_vacation": "Schakel in op vakantie",
+              "armed_custom_bypass": "Aangepaste overbrugging"
+            }
+          }
+        }
+      },
       "chips": {
         "data": {
           "alignment": "Uitlijning"
@@ -13,6 +29,19 @@
         "data": {
           "hvac_modes": "HVAC-Modi",
           "show_temperature_control": "Temperatuur bediening?"
+        },
+        "selector": {
+          "hvac_modes": {
+            "options": {
+              "auto": "Automatisch",
+              "heat_cool": "Verwarmen/koelen",
+              "heat": "Verwarmen",
+              "cool": "Koelen",
+              "dry": "Drogen",
+              "fan_only": "Alleen ventilator",
+              "off": "Uit"
+            }
+          }
         }
       },
       "cover": {
@@ -153,7 +182,30 @@
           "primary": "Primaire informatie",
           "secondary": "Secundaire informatie",
           "multiline_secondary": "Secundaire informatie op meerdere regels tonen?",
-          "content": "Inhoud"
+          "content": "Inhoud",
+          "content_layout": "Inhoudsindeling",
+          "features_position": "Positie van functies",
+          "icon_tap_action": "Tikgedrag icoon",
+          "icon_hold_action": "Vasthoudgedrag icoon",
+          "icon_double_tap_action": "Dubbeltikgedrag icoon"
+        },
+        "selector": {
+          "content_layout": {
+            "options": {
+              "horizontal": "Horizontaal",
+              "vertical": "Verticaal"
+            }
+          },
+          "features_position": {
+            "options": {
+              "bottom": "Onderkant",
+              "inline": "Inline"
+            },
+            "options_description": {
+              "bottom": "Toon alle functies gestapeld",
+              "inline": "Toont functies in twee kolommen, beginnend naast de naam."
+            }
+          }
         }
       },
       "title": {
@@ -176,7 +228,12 @@
         "selector": {
           "commands": {
             "options": {
-              "on_off": "Zet aan/uit"
+              "on_off": "Zet aan/uit",
+              "start_pause": "Start/Pauze",
+              "stop": "Stop",
+              "locate": "Zoek",
+              "clean_spot": "Maak plek schoon",
+              "return_home": "Terugkeren"
             }
           }
         }

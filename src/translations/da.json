@@ -4,6 +4,22 @@
   },
   "editor": {
     "card": {
+      "alarm-control-panel": {
+        "data": {
+          "states": "Tilgængelige tilstande"
+        },
+        "selector": {
+          "states": {
+            "options": {
+              "armed_home": "Tilkobl hjemme",
+              "armed_away": "Tilkobl ude",
+              "armed_night": "Tilkoblet nat",
+              "armed_vacation": "Tilkobl ferie",
+              "armed_custom_bypass": "Brugerdefineret bypass"
+            }
+          }
+        }
+      },
       "chips": {
         "data": {
           "alignment": "Justering"
@@ -13,6 +29,19 @@
         "data": {
           "hvac_modes": "HVAC-tilstande",
           "show_temperature_control": "Temperaturkontrol?"
+        },
+        "selector": {
+          "hvac_modes": {
+            "options": {
+              "auto": "Auto",
+              "heat_cool": "Opvarm/køl",
+              "heat": "Opvarmning",
+              "cool": "Afkøling",
+              "dry": "Tørring",
+              "fan_only": "Kun blæser",
+              "off": "Fra"
+            }
+          }
         }
       },
       "cover": {
@@ -149,7 +178,30 @@
           "primary": "Primær information",
           "secondary": "Sekundær information",
           "multiline_secondary": "Multi-linje sekundær?",
-          "content": "Indhold"
+          "content": "Indhold",
+          "content_layout": "Indholdslayout",
+          "features_position": "Placering af funktioner",
+          "icon_tap_action": "Adfærd for tryk på ikon",
+          "icon_hold_action": "Ikonets adfærd ved konstant tryk",
+          "icon_double_tap_action": "Ikonets adfærd ved dobbelttryk"
+        },
+        "selector": {
+          "content_layout": {
+            "options": {
+              "horizontal": "Vandret",
+              "vertical": "Lodret"
+            }
+          },
+          "features_position": {
+            "options": {
+              "bottom": "Bund",
+              "inline": "Indlejret"
+            },
+            "options_description": {
+              "bottom": "Viser alle egenskaber stablet",
+              "inline": "Viser funktioner i to kolonner, startende ved siden af navnet"
+            }
+          }
         }
       },
       "title": {
@@ -172,7 +224,12 @@
         "selector": {
           "commands": {
             "options": {
-              "on_off": "Slå til/fra"
+              "on_off": "Slå til/fra",
+              "start_pause": "Start/pause",
+              "stop": "Stop",
+              "locate": "Lokalisér",
+              "clean_spot": "Rengør område",
+              "return_home": "Retur til ladestation"
             }
           }
         }

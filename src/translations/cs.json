@@ -4,6 +4,22 @@
   },
   "editor": {
     "card": {
+      "alarm-control-panel": {
+        "data": {
+          "states": "Dostupné režimy"
+        },
+        "selector": {
+          "states": {
+            "options": {
+              "armed_home": "Zapnout Doma",
+              "armed_away": "Zapnout Pryč",
+              "armed_night": "Zapnout Noc",
+              "armed_vacation": "Zapnout Dovolená",
+              "armed_custom_bypass": "Vlastní překlenutí"
+            }
+          }
+        }
+      },
       "chips": {
         "data": {
           "alignment": "Zarovnání"
@@ -13,6 +29,19 @@
         "data": {
           "hvac_modes": "Režimy HVAC",
           "show_temperature_control": "Ovládání teploty?"
+        },
+        "selector": {
+          "hvac_modes": {
+            "options": {
+              "auto": "Automaticky",
+              "heat_cool": "Vytápění/Chlazení",
+              "heat": "Vytápění",
+              "cool": "Chlazení",
+              "dry": "Vysoušení",
+              "fan_only": "Jen ventilátor",
+              "off": "Vypnuto"
+            }
+          }
         }
       },
       "cover": {
@@ -148,7 +177,30 @@
           "primary": "Primární informace",
           "secondary": "Sekundární informace",
           "multiline_secondary": "Víceřádková sekundární informace?",
-          "content": "Obsah"
+          "content": "Obsah",
+          "content_layout": "Rozložení obsahu",
+          "features_position": "Pozice funkcí",
+          "icon_tap_action": "Chování při klepnutí na ikonu",
+          "icon_hold_action": "Chování při podržení ikony",
+          "icon_double_tap_action": "Chování při dvojitém poklepání na ikonu"
+        },
+        "selector": {
+          "content_layout": {
+            "options": {
+              "horizontal": "Horizontálně",
+              "vertical": "Vertikálně"
+            }
+          },
+          "features_position": {
+            "options": {
+              "bottom": "Dole",
+              "inline": "Vložené"
+            },
+            "options_description": {
+              "bottom": "Zobrazí všechny prvky naskládané",
+              "inline": "Zobrazuje vlastnosti ve dvou sloupcích, počínaje vedle názvu"
+            }
+          }
         }
       },
       "title": {
@@ -171,7 +223,12 @@
         "selector": {
           "commands": {
             "options": {
-              "on_off": "Zapnout/Vypnout"
+              "on_off": "Zapnout/Vypnout",
+              "start_pause": "Spustit/Pozastavit",
+              "stop": "Zastavit",
+              "locate": "Lokalizovat",
+              "clean_spot": "Uklidit místo",
+              "return_home": "Návrat domů"
             }
           }
         }

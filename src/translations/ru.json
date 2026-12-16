@@ -4,6 +4,22 @@
   },
   "editor": {
     "card": {
+      "alarm-control-panel": {
+        "data": {
+          "states": "Доступные состояния"
+        },
+        "selector": {
+          "states": {
+            "options": {
+              "armed_home": "Охрана (дома)",
+              "armed_away": "Охрана (не дома)",
+              "armed_night": "Охрана (ночь)",
+              "armed_vacation": "Охрана (отпуск)",
+              "armed_custom_bypass": "Охрана с исключениями"
+            }
+          }
+        }
+      },
       "chips": {
         "data": {
           "alignment": "Выравнивание"
@@ -13,6 +29,19 @@
         "data": {
           "hvac_modes": "Режимы работы",
           "show_temperature_control": "Управлять целевой температурой?"
+        },
+        "selector": {
+          "hvac_modes": {
+            "options": {
+              "auto": "Автоматический",
+              "heat_cool": "Обогрев / Охлаждение",
+              "heat": "Обогрев",
+              "cool": "Охлаждение",
+              "dry": "Осушение",
+              "fan_only": "Вентиляция",
+              "off": "Выключено"
+            }
+          }
         }
       },
       "cover": {
@@ -154,7 +183,30 @@
           "primary": "Основная информация",
           "secondary": "Второстепенная информация",
           "multiline_secondary": "Многострочная Второстепенная информация?",
-          "content": "Содержимое"
+          "content": "Содержимое",
+          "content_layout": "Макет содержимого",
+          "features_position": "Расположение функций",
+          "icon_tap_action": "При нажатии на иконку",
+          "icon_hold_action": "При длительном нажатии на иконку",
+          "icon_double_tap_action": "При двойном нажатии на иконку"
+        },
+        "selector": {
+          "content_layout": {
+            "options": {
+              "horizontal": "Горизонтальный",
+              "vertical": "Вертикальный"
+            }
+          },
+          "features_position": {
+            "options": {
+              "bottom": "Снизу",
+              "inline": "В ряд"
+            },
+            "options_description": {
+              "bottom": "Все функции отображаются в стопку",
+              "inline": "Функции отображаются в два столбца, начиная рядом с названием"
+            }
+          }
         }
       },
       "title": {
@@ -177,7 +229,12 @@
         "selector": {
           "commands": {
             "options": {
-              "on_off": "Включить/выключить"
+              "on_off": "Включить/выключить",
+              "start_pause": "Запуск/Пауза",
+              "stop": "Остановить",
+              "locate": "Найти",
+              "clean_spot": "Местная уборка",
+              "return_home": "Вернуть к док-станции"
             }
           }
         }
