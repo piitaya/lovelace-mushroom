@@ -83,6 +83,20 @@
           "secondary_info": "Información secundaria",
           "use_entity_picture": "¿Usar imagen de entidad?"
         },
+        "sections": {
+          "content": {
+            "name": "Contenido"
+          },
+          "context": {
+            "name": "Contexto"
+          },
+          "features": {
+            "name": "Funciones"
+          },
+          "interactions": {
+            "name": "Interacciones"
+          }
+        },
         "selector": {
           "alignment": {
             "options": {
@@ -274,6 +288,7 @@
           "entity": "Entidad",
           "light": "Luz",
           "menu": "Menú",
+          "quickbar": "Barra rápida",
           "spacer": "Espaciador",
           "template": "Plantilla",
           "weather": "Clima"
@@ -286,5 +301,12 @@
         "title": "Editor de chip"
       }
     }
+  },
+  "migration": {
+    "description": "La configuración de tu tarjeta se ha migrado a la nueva versión. Puedes encontrar más información sobre los cambios en {link}.",
+    "ok": "Aceptar",
+    "post": "la publicación de GitHub",
+    "revert": "Revertir",
+    "title": "Tarjeta actualizada"
   }
 }
