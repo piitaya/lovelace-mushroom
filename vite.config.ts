@@ -1,31 +1,10 @@
 import browserslistToEsbuild from "browserslist-to-esbuild";
-import { defineConfig, Plugin } from "vite";
-
-const startupModules = new Set<string>();
-
-const collectStartupModules = (): Plugin => ({
-  name: "collect-startup-modules",
-  buildEnd() {
-    const visit = (id: string) => {
-      if (startupModules.has(id)) {
-        return;
-      }
-      startupModules.add(id);
-      this.getModuleInfo(id)?.importedIds.forEach(visit);
-    };
-    for (const id of this.getModuleIds()) {
-      if (this.getModuleInfo(id)?.isEntry) {
-        visit(id);
-      }
-    }
-  },
-});
+import { defineConfig } from "vite";
 
 export default defineConfig(({ mode }) => {
   const split = mode === "split";
 
   return {
-    plugins: split ? [collectStartupModules()] : [],
     build: {
       target: browserslistToEsbuild(),
       minify: "terser",
@@ -40,17 +19,7 @@ export default defineConfig(({ mode }) => {
           ? {
               chunkFileNames: "chunks/[name]-[hash].js",
               codeSplitting: {
-                groups: [
-                  {
-                    name: "mushroom",
-                    test: (id) => startupModules.has(id),
-                  },
-                  {
-                    name: "editor",
-                    test: (id) => !startupModules.has(id),
-                    minShareCount: 2,
-                  },
-                ],
+                groups: [{ name: "shared", minShareCount: 2 }],
               },
             }
           : { codeSplitting: false },
