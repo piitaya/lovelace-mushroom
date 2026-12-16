@@ -16,11 +16,11 @@
         "alignment": "Поравнање"
       },
       "climate": {
-        "hvac_modes": "HVAC режими",
+        "hvac_modes": "„HVAC“ режими",
         "show_temperature_control": "Контрола температуре?"
       },
       "cover": {
-        "show_buttons_control": "Дугмад за контролу?",
+        "show_buttons_control": "Контролна дугмад?",
         "show_position_control": "Контрола позиције?",
         "show_tilt_position_control": "Контрола нагиба?"
       },
@@ -34,19 +34,19 @@
       },
       "generic": {
         "area": "Просторија",
-        "collapsible_controls": "Скупи контроле када је искључено",
+        "collapsible_controls": "Скупи контроле при искључењу",
         "color": "Боја",
         "content_info": "Садржај",
         "entity": "Ентитет",
         "fill_container": "Попуни простор",
-        "icon_animation": "Анимација иконе када је активна?",
+        "icon_animation": "Анимирај икону када је активна?",
         "icon_color": "Боја иконе",
         "icon_type": "Тип иконе",
         "layout": "Распоред",
         "picture": "Слика",
         "picture_helper": "Ако је подешено, замениће икону.",
-        "primary_info": "Примарне информације",
-        "secondary_info": "Секундарне информације",
+        "primary_info": "Оснивне информације",
+        "secondary_info": "Додатне информације",
         "use_entity_picture": "Користи слику ентитета?"
       },
       "humidifier": {
@@ -65,22 +65,22 @@
         "unlock": "Откључај"
       },
       "media-player": {
-        "media_controls": "Kontrole medija",
+        "media_controls": "Контроле медија",
         "media_controls_list": {
           "next": "Следећа нумера",
           "on_off": "Укључи/искључи",
-          "play_pause_stop": "Пусти/паузирај/заустави",
+          "play_pause_stop": "Репродукуј/паузирај/заустави",
           "previous": "Претходна нумера",
           "repeat": "Режим понављања",
           "shuffle": "Насумична репродукција"
         },
-        "show_volume_level": "Прижи ниво јачине звука",
+        "show_volume_level": "Прикажи ниво јачине звука",
         "use_media_artwork": "Користи омот албума",
         "use_media_info": "Користи информације о медију",
         "volume_controls": "Контрола јачине звука",
         "volume_controls_list": {
           "volume_buttons": "Дугмад за јачину звука",
-          "volume_mute": "Искључи звук",
+          "volume_mute": "Пригуши звук",
           "volume_set": "Ниво јачине звука"
         }
       },
@@ -105,10 +105,10 @@
         "entity_helper_legacy": "Користи се у шаблонима и интеракцијама",
         "label": "Ознака",
         "layout": "Распоред",
-        "multiline_secondary": "Приказ секундарних информација у више редова",
-        "multiline_secondary_helper": "Картица може бити виша како би текст стао и неће се увек поравнавати са мрежним системом.",
-        "primary": "Primarne информације",
-        "secondary": "Секундарне инфомације"
+        "multiline_secondary": "Дозволи секундарне информације у више редова",
+        "multiline_secondary_helper": "Картица може бити виша како би текст стао и неће увек бити поравната са мрежом.",
+        "primary": "Примарне информације",
+        "secondary": "Секундарне информације"
       },
       "title": {
         "alignment": "Поравнање",
@@ -118,12 +118,12 @@
         "title_tap_action": "Акција на додир наслова"
       },
       "update": {
-        "show_buttons_control": "Дугмад за контролу?"
+        "show_buttons_control": "Контролна дугмад?"
       },
       "vacuum": {
         "commands": "Команде",
         "commands_list": {
-          "on_off": "Укључивање/искључивање"
+          "on_off": "Укључи/искључи"
         }
       },
       "weather": {
@@ -144,7 +144,7 @@
           "back": "Назад",
           "conditional": "Условни елемент",
           "entity": "Ентитет",
-          "light": "Осветљење",
+          "light": "Светло",
           "menu": "Мени",
           "quickbar": "Брза трака",
           "spacer": "Размак",
@@ -166,7 +166,7 @@
           "default": "Подразумевано поравнање",
           "end": "Крај",
           "justify": "Обострано",
-          "start": "Почетк"
+          "start": "Почетак"
         }
       },
       "color_picker": {
@@ -212,7 +212,7 @@
   "migration": {
     "description": "Конфигурација ваше картице је мигрирана на нову верзију. Више информација о изменама можете пронаћи на {link}.",
     "ok": "У реду",
-    "post": "GitHub објави",
+    "post": "„GitHub“ објави",
     "revert": "Врати претходно",
     "title": "Картица је ажурирана"
   }
