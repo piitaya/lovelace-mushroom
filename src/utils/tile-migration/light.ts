@@ -10,8 +10,7 @@ import { migrateCommonConfig, TileCardConfig, wrapInCombine } from "./common";
  *   use_light_color           → omit color (tile auto-derives from entity state)
  *   show_brightness_control   → feature: light-brightness
  *   show_color_temp_control   → feature: light-color-temp
- *   show_color_control        → features: mushroom-light-hue-card-feature
- *                               + mushroom-light-saturation-card-feature
+ *   show_color_control        → feature: light-color
  *
  * Not mapped (no tile equivalent):
  *   collapsible_controls      - not supported by tile card
@@ -34,12 +33,7 @@ export function migrateLightCard(config: LovelaceCardConfig): TileCardConfig {
     features.push({ type: "light-color-temp" });
   }
   if (config.show_color_control) {
-    features.push({
-      type: "custom:mushroom-light-hue-card-feature",
-    });
-    features.push({
-      type: "custom:mushroom-light-saturation-card-feature",
-    });
+    features.push({ type: "light-color" });
   }
 
   if (features.length > 0) result.features = wrapInCombine(features);
