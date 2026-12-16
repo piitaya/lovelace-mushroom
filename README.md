@@ -1,6 +1,5 @@
 # 🍄 Mushroom
 
-[![hacs][hacs-badge]][hacs-url]
 [![release][release-badge]][release-url]
 ![downloads][downloads-badge]
 ![build][build-badge]
@@ -33,7 +32,7 @@ Mushroom requires Home Assistant 2026.9 or later.
 
 ### Marketplace
 
-From Home Assistant 2026.11, Mushroom is available in the [Marketplace][marketplace], which replaces HACS.
+From Home Assistant 2026.11, Mushroom is available in the [Marketplace][marketplace].
 
 Use this link to directly go to the repository in the Marketplace
 
@@ -45,23 +44,6 @@ _or_
 2. Search for "Mushroom"
 3. Open it and select _Install_
 4. Reload your browser
-
-If you installed Mushroom with HACS, the Marketplace takes it over when you update Home Assistant. There is nothing to do.
-
-### HACS
-
-On Home Assistant 2026.9 and 2026.10, Mushroom is available in [HACS][hacs] (Home Assistant Community Store).
-
-Use this link to directly go to the repository in HACS
-
-[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=piitaya&repository=lovelace-mushroom)
-
-_or_
-
-1. Install HACS if you don't have it already
-2. Open HACS in Home Assistant
-3. Search for "Mushroom"
-4. Click the download button. ⬇️
 
 ### Manual
 
@@ -178,12 +160,12 @@ If you want to help translating Mushroom, you can translate it directly from you
 ### I don't see the latest changes
 
 1. Check that your Home Assistant version is the latest. Some new Mushroom features are only visible with the latest Home Assistant version.
-2. Check that you have the latest Mushroom version in the Marketplace (or HACS).
+2. Check that you have the latest Mushroom version in the Marketplace.
 3. Check that you have the latest Mushroom version by checking the browser console.
 4. Clear your cache:
    - delete Mushroom resources (https://my.home-assistant.io/redirect/lovelace_resources/)
-   - uninstall Mushroom from the Marketplace (or HACS)
-   - reinstall Mushroom from the Marketplace (or HACS)
+   - uninstall Mushroom from the Marketplace
+   - reinstall Mushroom from the Marketplace
 
 ### My card mod configuration doesn't work.
 
@@ -195,8 +177,6 @@ The design is inspired by [7ahang’s work][7ahang] on Behance and [Ui Lovelace 
 
 <!-- Badges -->
 
-[hacs-url]: https://github.com/hacs/integration
-[hacs-badge]: https://img.shields.io/badge/hacs-default-orange.svg?style=flat-square
 [release-badge]: https://img.shields.io/github/v/release/piitaya/lovelace-mushroom?style=flat-square
 [downloads-badge]: https://img.shields.io/github/downloads/piitaya/lovelace-mushroom/total?style=flat-square
 [build-badge]: https://img.shields.io/github/actions/workflow/status/piitaya/lovelace-mushroom/build.yml?branch=main&style=flat-square
@@ -207,7 +187,6 @@ The design is inspired by [7ahang’s work][7ahang] on Behance and [Ui Lovelace 
 [home-assistant]: https://www.home-assistant.io/
 [home-assitant-theme-docs]: https://www.home-assistant.io/integrations/frontend/#defining-themes
 [marketplace]: https://www.home-assistant.io/integrations/marketplace/
-[hacs]: https://hacs.xyz
 [ui-lovelace-minimalist]: https://ui-lovelace-minimalist.github.io/UI/
 [button-card]: https://github.com/custom-cards/button-card
 [7ahang]: https://www.behance.net/gallery/88433905/Redesign-Smart-Home
