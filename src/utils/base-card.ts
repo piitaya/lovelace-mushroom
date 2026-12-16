@@ -10,7 +10,7 @@ import {
   LovelaceGridOptions,
   LovelaceLayoutOptions,
 } from "../ha";
-import setupCustomlocalize from "../localize";
+import { TranslationsController } from "../localize";
 import "../shared/badge-icon";
 import "../shared/card";
 import {
@@ -37,6 +37,8 @@ export class MushroomBaseCard<
   E extends HassEntity = HassEntity,
 > extends MushroomBaseElement {
   @state() protected _config?: T;
+
+  private _translations = new TranslationsController(this);
 
   @property({ reflect: true, type: String })
   public layout: string | undefined;
@@ -233,7 +235,7 @@ export class MushroomBaseCard<
     const appearance = computeAppearance(config);
     const rtl = computeRTL(this.hass);
 
-    const customLocalize = setupCustomlocalize(this.hass);
+    const customLocalize = this._translations.localize;
 
     return html`
       <ha-card

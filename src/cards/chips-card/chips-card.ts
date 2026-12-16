@@ -7,6 +7,7 @@ import {
   LovelaceCardConfig,
   LovelaceCardEditor,
 } from "../../ha";
+import { loadTranslations } from "../../localize";
 import "../../shared/chip";
 import { computeDarkMode, MushroomBaseElement } from "../../utils/base-element";
 import { registerCustomCard } from "../../utils/custom-cards";
@@ -34,7 +35,7 @@ registerCustomCard({
 @customElement(CHIPS_CARD_NAME)
 export class ChipsCard extends LitElement implements LovelaceCard {
   public static async getConfigElement(): Promise<LovelaceCardEditor> {
-    await import("./chips-card-editor");
+    await Promise.all([import("./chips-card-editor"), loadTranslations()]);
     return document.createElement(CHIPS_CARD_EDITOR_NAME) as LovelaceCardEditor;
   }
 

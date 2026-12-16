@@ -15,6 +15,7 @@ import {
   LovelaceCardEditor,
   VacuumEntity,
 } from "../../ha";
+import { loadTranslations } from "../../localize";
 import "../../shared/badge-icon";
 import "../../shared/card";
 import "../../shared/shape-icon";
@@ -52,7 +53,7 @@ export class VacuumCard
   implements LovelaceCard
 {
   public static async getConfigElement(): Promise<LovelaceCardEditor> {
-    await import("./vacuum-card-editor");
+    await Promise.all([import("./vacuum-card-editor"), loadTranslations()]);
     return document.createElement(
       VACUUM_CARD_EDITOR_NAME
     ) as LovelaceCardEditor;

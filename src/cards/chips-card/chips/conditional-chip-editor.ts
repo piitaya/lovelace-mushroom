@@ -7,7 +7,7 @@ import {
   HomeAssistant,
   LovelaceConfig,
 } from "../../../ha";
-import setupCustomlocalize from "../../../localize";
+import { TranslationsController } from "../../../localize";
 import { UiConditionSelector } from "../../../utils/form/ha-selector";
 import { getChipElementClass } from "../../../utils/lovelace/chip-element-editor";
 import { computeChipEditorComponentName } from "../../../utils/lovelace/chip/chip-element";
@@ -39,6 +39,8 @@ export class ConditionalChipEditor
 
   @state() private _cardTab = false;
 
+  private _translations = new TranslationsController(this);
+
   @query("mushroom-chip-element-editor")
   private _cardEditorEl?: any;
 
@@ -55,7 +57,7 @@ export class ConditionalChipEditor
       return nothing;
     }
 
-    const customLocalize = setupCustomlocalize(this.hass);
+    const customLocalize = this._translations.localize;
 
     return html`
       <ha-tab-group @wa-tab-show=${this._selectTab}>

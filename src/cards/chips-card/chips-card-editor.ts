@@ -20,12 +20,11 @@ import {
   HASSDomEvent,
   LovelaceCardEditor,
 } from "../../ha";
-import setupCustomlocalize from "../../localize";
 import { entityNameStruct } from "../../shared/config/entity-config";
 import { lovelaceCardConfigStruct } from "../../shared/config/lovelace-card-config";
 import { ALIGNMENTS } from "../../shared/config/appearance-config";
 import { MushroomBaseElement } from "../../utils/base-element";
-import { editorTranslations } from "../../utils/form/editor-translations";
+import { EditorTranslationsController } from "../../utils/form/editor-translations";
 import { LovelaceChipConfig } from "../../utils/lovelace/chip/types";
 import {
   EditDetailElementEvent,
@@ -167,7 +166,7 @@ export class ChipsCardEditor
 
   @state() private _subElementEditorConfig?: SubElementEditorConfig;
 
-  private _translations = editorTranslations(() => this.hass);
+  private _translations = new EditorTranslationsController(this);
 
   public setConfig(config: ChipsCardConfig): void {
     assert(config, cardConfigStruct);
@@ -199,7 +198,7 @@ export class ChipsCardEditor
       `;
     }
 
-    const customLocalize = setupCustomlocalize(this.hass);
+    const customLocalize = this._translations.localize;
 
     return html`
       <div class="card-config">

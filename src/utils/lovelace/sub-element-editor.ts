@@ -1,7 +1,7 @@
 import { css, CSSResultGroup, html, LitElement, TemplateResult } from "lit";
 import { customElement, property, query, state } from "lit/decorators.js";
 import { fireEvent, HASSDomEvent, HomeAssistant } from "../../ha";
-import setupCustomlocalize from "../../localize";
+import { TranslationsController } from "../../localize";
 import "./chip-element-editor";
 import { LovelaceChipConfig } from "./chip/types";
 import { GUIModeChangedEvent, SubElementEditorConfig } from "./editor/types";
@@ -23,11 +23,13 @@ export class MushroomSubElementEditor extends LitElement {
 
   @state() private _guiMode = true;
 
+  private _translations = new TranslationsController(this);
+
   @query(".editor")
   private _editorElement?: MushroomElementEditor<LovelaceChipConfig>;
 
   protected render(): TemplateResult {
-    const customLocalize = setupCustomlocalize(this.hass);
+    const customLocalize = this._translations.localize;
 
     return html`
       <div class="header">

@@ -13,8 +13,7 @@ import {
   LovelaceCardFeatureConfig,
   LovelaceCardFeatureContext,
 } from "../../ha/panels/lovelace/card-features/types";
-import setupCustomlocalize from "../../localize";
-import { editorTranslations } from "../../utils/form/editor-translations";
+import { EditorTranslationsController } from "../../utils/form/editor-translations";
 import { HaFormSchema } from "../../utils/form/ha-form";
 import { loadCardFeaturesEditor } from "../../utils/loader";
 import {
@@ -190,7 +189,11 @@ export class MushroomTemplateCardEditor
   );
 
   private _featuresSchema = memoizeOne(
-    (vertical: boolean, supportsFeaturesSelector: boolean) =>
+    (
+      vertical: boolean,
+      supportsFeaturesSelector: boolean,
+      localizeValue: (key: string) => string
+    ) =>
       [
         {
           name: "features_position",
@@ -202,7 +205,7 @@ export class MushroomTemplateCardEditor
               options: ["bottom", "inline"].map((value) => ({
                 value,
                 // The select selector only translates descriptions from Home Assistant 2027.1
-                description: this._translations.localizeValue(
+                description: localizeValue(
                   `features_position.options_description.${value}`
                 ),
                 image: {
@@ -227,14 +230,16 @@ export class MushroomTemplateCardEditor
       ] as const satisfies readonly HaFormSchema[]
   );
 
-  private _translations = editorTranslations(() => this.hass, "card.template");
+  private _translations = new EditorTranslationsController(
+    this,
+    "card.template"
+  );
 
-  private _computeLabel = (schema: HaFormSchema) => {
-    if (schema.name === "features") {
-      return "";
-    }
-    return this._translations.computeLabel(schema);
-  };
+  private get _computeLabel() {
+    const { computeLabel } = this._translations;
+    return (schema: HaFormSchema) =>
+      schema.name === "features" ? "" : computeLabel(schema);
+  }
 
   private _done = () => {
     this._legacyConfig = undefined;
@@ -253,7 +258,7 @@ export class MushroomTemplateCardEditor
     }
 
     const schema = this._schema(this._config.entity);
-    const customLocalize = setupCustomlocalize(this.hass!);
+    const customLocalize = this._translations.localize;
 
     const data = {
       ...this._config,
@@ -269,7 +274,8 @@ export class MushroomTemplateCardEditor
 
     const featuresSchema = this._featuresSchema(
       data.content_layout === "vertical",
-      supportsFeaturesSelector
+      supportsFeaturesSelector,
+      this._translations.localizeValue
     );
 
     const featureContext = this._featureContext(this._config);

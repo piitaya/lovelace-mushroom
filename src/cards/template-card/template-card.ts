@@ -26,6 +26,7 @@ import { isTemplate } from "../../ha/common/string/has-template";
 import { CacheManager } from "../../utils/cache-manager";
 import { registerCustomCard } from "../../utils/custom-cards";
 import { LovelaceCardFeatureConfig } from "../../ha/panels/lovelace/card-features/types";
+import { loadTranslations } from "../../localize";
 import {
   migrateTemplateCardConfig,
   TemplateCardConfig,
@@ -75,7 +76,7 @@ export interface LovelaceCardFeatureContext {
 @customElement("mushroom-template-card")
 export class MushroomTemplateCard extends LitElement implements LovelaceCard {
   public static async getConfigElement(): Promise<LovelaceCardEditor> {
-    await import("./template-card-editor");
+    await Promise.all([import("./template-card-editor"), loadTranslations()]);
     return document.createElement(
       "mushroom-template-card-editor"
     ) as LovelaceCardEditor;

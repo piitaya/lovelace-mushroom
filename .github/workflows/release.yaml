@@ -13,10 +13,17 @@ jobs:
               run: npm ci
             - name: Build
               run: npm run build
+            - name: Build ZIP
+              run: |
+                  npm run build:split
+                  cd dist/split
+                  zip -r ../mushroom.zip .
             - name: Release
               uses: softprops/action-gh-release@v1
               if: startsWith(github.ref, 'refs/tags/')
               with:
                   draft: true
                   generate_release_notes: true
-                  files: dist/*.js
+                  files: |
+                      dist/mushroom.js
+                      dist/mushroom.zip

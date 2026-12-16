@@ -2,7 +2,7 @@ import { html, LitElement, nothing } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import { fireEvent, HomeAssistant } from "../../../ha";
 import { computeActionsFormSchema } from "../../../shared/config/actions-config";
-import { editorTranslations } from "../../../utils/form/editor-translations";
+import { EditorTranslationsController } from "../../../utils/form/editor-translations";
 import { HaFormSchema } from "../../../utils/form/ha-form";
 import { computeChipEditorComponentName } from "../../../utils/lovelace/chip/chip-element";
 import { TemplateChipConfig } from "../../../utils/lovelace/chip/types";
@@ -39,15 +39,21 @@ export class EntityChipEditor extends LitElement implements LovelaceChipEditor {
     this._config = config;
   }
 
-  private _translations = editorTranslations(() => this.hass, "card.template");
+  private _translations = new EditorTranslationsController(
+    this,
+    "card.template"
+  );
 
-  private _computeLabel = (schema: HaFormSchema) => {
-    const label = this._translations.computeLabel(schema);
-    if (schema.name === "entity") {
-      return `${label} (${this._translations.computeHelper(schema)})`;
-    }
-    return label;
-  };
+  private get _computeLabel() {
+    const { computeLabel, computeHelper } = this._translations;
+    return (schema: HaFormSchema) => {
+      const label = computeLabel(schema);
+      if (schema.name === "entity") {
+        return `${label} (${computeHelper(schema)})`;
+      }
+      return label;
+    };
+  }
 
   protected render() {
     if (!this.hass || !this._config) {

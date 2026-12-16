@@ -24,6 +24,7 @@ import {
   subscribeRenderTemplate,
 } from "../../ha";
 import { computeCssColor } from "../../ha/common/color/compute-color";
+import { loadTranslations } from "../../localize";
 import { registerCustomBadge } from "../../utils/custom-badges";
 import { getWeatherSvgIcon } from "../../utils/icons/weather-icon";
 import { weatherSVGStyles } from "../../utils/weather";
@@ -48,7 +49,7 @@ type TemplateKey = (typeof TEMPLATE_KEYS)[number];
 @customElement("mushroom-template-badge")
 export class MushroomTemplateBadge extends LitElement implements LovelaceBadge {
   public static async getConfigElement(): Promise<LovelaceBadgeEditor> {
-    await import("./template-badge-editor");
+    await Promise.all([import("./template-badge-editor"), loadTranslations()]);
     return document.createElement(
       "mushroom-template-badge-editor"
     ) as LovelaceBadgeEditor;

@@ -24,6 +24,7 @@ import {
   LovelaceCard,
   LovelaceCardEditor,
 } from "../../ha";
+import { loadTranslations } from "../../localize";
 import "../../shared/badge-icon";
 import "../../shared/card";
 import "../../shared/shape-avatar";
@@ -71,7 +72,7 @@ export class ClimateCard
   implements LovelaceCard
 {
   public static async getConfigElement(): Promise<LovelaceCardEditor> {
-    await import("./climate-card-editor");
+    await Promise.all([import("./climate-card-editor"), loadTranslations()]);
     return document.createElement(
       CLIMATE_CARD_EDITOR_NAME
     ) as LovelaceCardEditor;

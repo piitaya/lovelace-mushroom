@@ -5,7 +5,7 @@ import { LovelaceCardEditor, fireEvent } from "../../ha";
 import { computeActionsFormSchema } from "../../shared/config/actions-config";
 import { computeAppearanceFormSchema } from "../../shared/config/appearance-config";
 import { MushroomBaseElement } from "../../utils/base-element";
-import { editorTranslations } from "../../utils/form/editor-translations";
+import { EditorTranslationsController } from "../../utils/form/editor-translations";
 import { HaFormSchema } from "../../utils/form/ha-form";
 import { NAME_SCHEMA } from "../../utils/form/name-schema";
 import {
@@ -59,8 +59,8 @@ export class HumidifierCardEditor
     this._config = config;
   }
 
-  private _translations = editorTranslations(
-    () => this.hass,
+  private _translations = new EditorTranslationsController(
+    this,
     "card.humidifier"
   );
 
