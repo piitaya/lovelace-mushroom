@@ -85,6 +85,22 @@ function getTranslatedString(key: string, lang: string): string | undefined {
   }
 }
 
+export function findTranslation(
+  keys: string[],
+  hass?: HomeAssistant
+): string | undefined {
+  const lang = hass?.locale.language ?? DEFAULT_LANG;
+  for (const language of new Set([lang, DEFAULT_LANG])) {
+    for (const key of keys) {
+      const translated = getTranslatedString(key, language);
+      if (translated && typeof translated === "string") {
+        return translated;
+      }
+    }
+  }
+  return undefined;
+}
+
 export default function setupCustomlocalize(hass?: HomeAssistant) {
   return function (key: string, argObject: Record<string, any> = {}) {
     const lang = hass?.locale.language ?? DEFAULT_LANG;

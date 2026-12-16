@@ -1,26 +1,17 @@
 import { html, nothing } from "lit";
 import { customElement, state } from "lit/decorators.js";
-import memoizeOne from "memoize-one";
 import { assert } from "superstruct";
-import { LocalizeFunc, LovelaceCardEditor, fireEvent } from "../../ha";
-import setupCustomlocalize from "../../localize";
-import { computeAlignmentOptions } from "../../shared/config/appearance-config";
+import { LovelaceCardEditor, fireEvent } from "../../ha";
+import { ALIGNMENTS } from "../../shared/config/appearance-config";
 import { MushroomBaseElement } from "../../utils/base-element";
+import { editorTranslations } from "../../utils/form/editor-translations";
 import { HaFormSchema } from "../../utils/form/ha-form";
 import { UiAction } from "../../utils/form/ha-selector";
 import { TITLE_CARD_EDITOR_NAME } from "./const";
 import { TitleCardConfig, titleCardConfigStruct } from "./title-card-config";
 
 const actions: UiAction[] = ["navigate", "url", "perform-action", "none"];
-const TITLE_LABELS = [
-  "title",
-  "subtitle",
-  "alignment",
-  "title_tap_action",
-  "subtitle_tap_action",
-];
-
-const computeSchema = memoizeOne((localize: LocalizeFunc): HaFormSchema[] => [
+const SCHEMA: HaFormSchema[] = [
   {
     name: "title",
     selector: { template: {} },
@@ -33,8 +24,9 @@ const computeSchema = memoizeOne((localize: LocalizeFunc): HaFormSchema[] => [
     name: "alignment",
     selector: {
       select: {
-        options: computeAlignmentOptions(localize),
+        options: ALIGNMENTS,
         mode: "dropdown",
+        translation_key: "alignment",
       },
     },
   },
@@ -46,7 +38,7 @@ const computeSchema = memoizeOne((localize: LocalizeFunc): HaFormSchema[] => [
     name: "subtitle_tap_action",
     selector: { ui_action: { actions } },
   },
-]);
+];
 
 @customElement(TITLE_CARD_EDITOR_NAME)
 export class TitleCardEditor
@@ -60,31 +52,20 @@ export class TitleCardEditor
     this._config = config;
   }
 
-  private _computeLabel = (schema: HaFormSchema) => {
-    const customLocalize = setupCustomlocalize(this.hass!);
-
-    if (TITLE_LABELS.includes(schema.name)) {
-      return customLocalize(`editor.card.title.${schema.name}`);
-    }
-    return this.hass!.localize(
-      `ui.panel.lovelace.editor.card.generic.${schema.name}`
-    );
-  };
+  private _translations = editorTranslations(() => this.hass, "card.title");
 
   protected render() {
     if (!this.hass || !this._config) {
       return nothing;
     }
 
-    const customLocalize = setupCustomlocalize(this.hass);
-    const schema = computeSchema(customLocalize);
-
     return html`
       <ha-form
         .hass=${this.hass}
         .data=${this._config}
-        .schema=${schema}
-        .computeLabel=${this._computeLabel}
+        .schema=${SCHEMA}
+        .computeLabel=${this._translations.computeLabel}
+        .localizeValue=${this._translations.localizeValue}
         @value-changed=${this._valueChanged}
       ></ha-form>
     `;

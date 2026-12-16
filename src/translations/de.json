@@ -4,48 +4,126 @@
   },
   "editor": {
     "card": {
+      "alarm-control-panel": {
+        "data": {
+          "states": "Verfügbare Zustände"
+        },
+        "selector": {
+          "states": {
+            "options": {
+              "armed_home": "Aktivieren (Zuhause)",
+              "armed_away": "Aktivieren (Abwesend)",
+              "armed_night": "Aktivieren (Nacht)",
+              "armed_vacation": "Aktivieren (Urlaub)",
+              "armed_custom_bypass": "Aktivieren (Mit Bypass)"
+            }
+          }
+        }
+      },
       "chips": {
-        "alignment": "Ausrichtung"
+        "data": {
+          "alignment": "Ausrichtung"
+        }
       },
       "climate": {
-        "hvac_modes": "HVAC-Modi",
-        "show_temperature_control": "Temperatursteuerung?"
+        "data": {
+          "hvac_modes": "HVAC-Modi",
+          "show_temperature_control": "Temperatursteuerung?"
+        },
+        "selector": {
+          "hvac_modes": {
+            "options": {
+              "auto": "Auto",
+              "heat_cool": "Heizen/Kühlen",
+              "heat": "Heizen",
+              "cool": "Kühlen",
+              "dry": "Entfeuchten",
+              "fan_only": "Nur Lüfter",
+              "off": "Aus"
+            }
+          }
+        }
       },
       "cover": {
-        "show_buttons_control": "Schaltflächensteuerung?",
-        "show_position_control": "Positionssteuerung?",
-        "show_tilt_position_control": "Winkelsteuerung?"
+        "data": {
+          "show_buttons_control": "Schaltflächensteuerung?",
+          "show_position_control": "Positionssteuerung?",
+          "show_tilt_position_control": "Winkelsteuerung?"
+        }
       },
       "empty": {
         "no_config_options": "Diese Karte hat keine Optionen."
       },
       "fan": {
-        "show_direction_control": "Richtungssteuerung?",
-        "show_oscillate_control": "Oszillationssteuerung?",
-        "show_percentage_control": "Prozentuale Kontrolle?"
+        "data": {
+          "show_direction_control": "Richtungssteuerung?",
+          "show_oscillate_control": "Oszillationssteuerung?",
+          "show_percentage_control": "Prozentuale Kontrolle?"
+        }
       },
       "generic": {
-        "collapsible_controls": "Schieberegler einklappen, wenn aus",
-        "color": "Farbe",
-        "content_info": "Inhalt",
-        "fill_container": "Container ausfüllen",
-        "icon_animation": "Icon animieren, wenn aktiv?",
-        "icon_color": "Icon-Farbe",
-        "icon_type": "Icon-Typ",
-        "layout": "Layout",
-        "primary_info": "Primäre Information",
-        "secondary_info": "Sekundäre Information",
-        "use_entity_picture": "Entitätsbild verwenden?"
+        "data": {
+          "color": "Farbe",
+          "icon_color": "Icon-Farbe",
+          "layout": "Layout",
+          "fill_container": "Container ausfüllen",
+          "primary_info": "Primäre Information",
+          "secondary_info": "Sekundäre Information",
+          "icon_type": "Icon-Typ",
+          "content_info": "Inhalt",
+          "use_entity_picture": "Entitätsbild verwenden?",
+          "collapsible_controls": "Schieberegler einklappen, wenn aus",
+          "icon_animation": "Icon animieren, wenn aktiv?"
+        },
+        "selector": {
+          "layout": {
+            "options": {
+              "default": "Standard-Layout",
+              "horizontal": "Horizontales Layout",
+              "vertical": "Vertikales Layout"
+            }
+          },
+          "info": {
+            "options": {
+              "default": "Standard-Information",
+              "last-changed": "Letzte Änderung",
+              "last-updated": "Letzte Aktualisierung",
+              "name": "Name",
+              "none": "Keine",
+              "state": "Zustand"
+            }
+          },
+          "icon_type": {
+            "options": {
+              "default": "Standard-Typ",
+              "entity-picture": "Entitätsbild",
+              "icon": "Icon",
+              "none": "Keines"
+            }
+          },
+          "alignment": {
+            "options": {
+              "center": "Mitte",
+              "default": "Standard",
+              "end": "Ende",
+              "justify": "Ausrichten",
+              "start": "Anfang"
+            }
+          }
+        }
       },
       "humidifier": {
-        "show_target_humidity_control": "Luftfeuchtigkeitssteuerung?"
+        "data": {
+          "show_target_humidity_control": "Luftfeuchtigkeitssteuerung?"
+        }
       },
       "light": {
-        "incompatible_controls": "Einige Steuerelemente werden möglicherweise nicht angezeigt, wenn Ihr Licht diese Funktion nicht unterstützt.",
-        "show_brightness_control": "Helligkeitsregelung?",
-        "show_color_control": "Farbsteuerung?",
-        "show_color_temp_control": "Farbtemperatursteuerung?",
-        "use_light_color": "Farbsteuerung verwenden"
+        "data": {
+          "show_brightness_control": "Helligkeitsregelung?",
+          "show_color_control": "Farbsteuerung?",
+          "show_color_temp_control": "Farbtemperatursteuerung?",
+          "use_light_color": "Farbsteuerung verwenden"
+        }
       },
       "lock": {
         "lock": "Verriegeln",
@@ -53,62 +131,132 @@
         "unlock": "Entriegeln"
       },
       "media-player": {
-        "media_controls": "Mediensteuerung",
-        "media_controls_list": {
-          "next": "Nächster Titel",
-          "on_off": "Ein/Aus",
-          "play_pause_stop": "Play/Pause/Stop",
-          "previous": "Vorheriger Titel",
-          "repeat": "Wiederholen",
-          "shuffle": "Zufällige Wiedergabe"
+        "data": {
+          "media_controls": "Mediensteuerung",
+          "show_volume_level": "Lautstärke-Level anzeigen",
+          "use_media_artwork": "Mediengrafik verwenden",
+          "use_media_info": "Medieninfos verwenden",
+          "volume_controls": "Lautstärkesteuerung"
         },
-        "show_volume_level": "Lautstärke-Level anzeigen",
-        "use_media_artwork": "Mediengrafik verwenden",
-        "use_media_info": "Medieninfos verwenden",
-        "volume_controls": "Lautstärkesteuerung",
-        "volume_controls_list": {
-          "volume_buttons": "Lautstärke-Buttons",
-          "volume_mute": "Stumm",
-          "volume_set": "Lautstärke-Level"
+        "selector": {
+          "media_controls": {
+            "options": {
+              "next": "Nächster Titel",
+              "on_off": "Ein/Aus",
+              "play_pause_stop": "Play/Pause/Stop",
+              "previous": "Vorheriger Titel",
+              "repeat": "Wiederholen",
+              "shuffle": "Zufällige Wiedergabe"
+            }
+          },
+          "volume_controls": {
+            "options": {
+              "volume_buttons": "Lautstärke-Buttons",
+              "volume_mute": "Stumm",
+              "volume_set": "Lautstärke-Level"
+            }
+          }
         }
       },
       "number": {
-        "display_mode": "Anzeigemodus",
-        "display_mode_list": {
-          "buttons": "Buttons",
-          "default": "Standard (Schieberegler)",
-          "slider": "Schieberegler"
+        "data": {
+          "display_mode": "Anzeigemodus"
+        },
+        "selector": {
+          "display_mode": {
+            "options": {
+              "buttons": "Buttons",
+              "default": "Standard (Schieberegler)",
+              "slider": "Schieberegler"
+            }
+          }
         }
       },
       "template": {
-        "badge_color": "Badge-Farbe",
-        "badge_icon": "Badge-Icon",
-        "content": "Inhalt",
-        "entity_extra": "Wird in Vorlagen und Aktionen verwendet",
-        "label": "Beschriftung",
-        "multiline_secondary": "Mehrzeilig sekundär?",
-        "picture": "Bild (ersetzt das Icon)",
-        "primary": "Primäre Information",
-        "secondary": "Sekundäre Information"
+        "data": {
+          "badge_color": "Badge-Farbe",
+          "badge_icon": "Badge-Icon",
+          "primary": "Primäre Information",
+          "secondary": "Sekundäre Information",
+          "multiline_secondary": "Mehrzeilig sekundär?",
+          "content": "Inhalt",
+          "content_layout": "Anordnung des Inhalts",
+          "features_position": "Position der Funktionen",
+          "icon_tap_action": "Verhalten bei Antippen des Symbols",
+          "icon_hold_action": "Verhalten bei Festhalten des Symbols",
+          "icon_double_tap_action": "Verhalten bei Doppeltippen des Symbols"
+        },
+        "selector": {
+          "content_layout": {
+            "options": {
+              "horizontal": "Horizontal",
+              "vertical": "Vertikal"
+            }
+          },
+          "features_position": {
+            "options": {
+              "bottom": "Unterhalb",
+              "inline": "Seitlich"
+            },
+            "options_description": {
+              "bottom": "Zeigt alle Funktionen gestapelt an",
+              "inline": "Zeigt Funktionen in zwei Spalten an, beginnend neben dem Namen."
+            }
+          }
+        }
       },
       "title": {
-        "subtitle": "Untertitel",
-        "subtitle_tap_action": "Untertitel Tipp-Aktion",
-        "title": "Titel",
-        "title_tap_action": "Titel Tipp-Aktion"
+        "data": {
+          "title": "Titel",
+          "subtitle": "Untertitel",
+          "title_tap_action": "Titel Tipp-Aktion",
+          "subtitle_tap_action": "Untertitel Tipp-Aktion"
+        }
       },
       "update": {
-        "show_buttons_control": "Schaltflächensteuerung?"
+        "data": {
+          "show_buttons_control": "Schaltflächensteuerung?"
+        }
       },
       "vacuum": {
-        "commands": "Befehle",
-        "commands_list": {
-          "on_off": "An/Ausschalten"
+        "data": {
+          "commands": "Befehle"
+        },
+        "selector": {
+          "commands": {
+            "options": {
+              "on_off": "An/Ausschalten",
+              "start_pause": "Start/Pause",
+              "stop": "Stoppen",
+              "locate": "Lokalisieren",
+              "clean_spot": "Fleck reinigen",
+              "return_home": "Zur Basis zurückkehren"
+            }
+          }
         }
       },
       "weather": {
-        "show_conditions": "Bedingungen?",
-        "show_temperature": "Temperatur?"
+        "data": {
+          "show_conditions": "Bedingungen?",
+          "show_temperature": "Temperatur?"
+        }
+      },
+      "legacy-template": {
+        "data": {
+          "primary": "Primäre Information",
+          "secondary": "Sekundäre Information",
+          "badge_icon": "Badge-Icon",
+          "badge_color": "Badge-Farbe",
+          "multiline_secondary": "Mehrzeilig sekundär?"
+        }
+      }
+    },
+    "badge": {
+      "template": {
+        "data": {
+          "label": "Beschriftung",
+          "content": "Inhalt"
+        }
       }
     },
     "chip": {
@@ -137,47 +285,6 @@
       },
       "sub_element_editor": {
         "title": "Chip Editor"
-      }
-    },
-    "form": {
-      "alignment_picker": {
-        "values": {
-          "center": "Mitte",
-          "default": "Standard",
-          "end": "Ende",
-          "justify": "Ausrichten",
-          "start": "Anfang"
-        }
-      },
-      "color_picker": {
-        "values": {
-          "default": "Standardfarbe"
-        }
-      },
-      "icon_type_picker": {
-        "values": {
-          "default": "Standard-Typ",
-          "entity-picture": "Entitätsbild",
-          "icon": "Icon",
-          "none": "Keines"
-        }
-      },
-      "info_picker": {
-        "values": {
-          "default": "Standard-Information",
-          "last-changed": "Letzte Änderung",
-          "last-updated": "Letzte Aktualisierung",
-          "name": "Name",
-          "none": "Keine",
-          "state": "Zustand"
-        }
-      },
-      "layout_picker": {
-        "values": {
-          "default": "Standard-Layout",
-          "horizontal": "Horizontales Layout",
-          "vertical": "Vertikales Layout"
-        }
       }
     }
   }

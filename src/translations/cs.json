@@ -4,43 +4,121 @@
   },
   "editor": {
     "card": {
+      "alarm-control-panel": {
+        "data": {
+          "states": "Dostupné režimy"
+        },
+        "selector": {
+          "states": {
+            "options": {
+              "armed_home": "Zapnout Doma",
+              "armed_away": "Zapnout Pryč",
+              "armed_night": "Zapnout Noc",
+              "armed_vacation": "Zapnout Dovolená",
+              "armed_custom_bypass": "Vlastní překlenutí"
+            }
+          }
+        }
+      },
       "chips": {
-        "alignment": "Zarovnání"
+        "data": {
+          "alignment": "Zarovnání"
+        }
       },
       "climate": {
-        "hvac_modes": "Režimy HVAC",
-        "show_temperature_control": "Ovládání teploty?"
+        "data": {
+          "hvac_modes": "Režimy HVAC",
+          "show_temperature_control": "Ovládání teploty?"
+        },
+        "selector": {
+          "hvac_modes": {
+            "options": {
+              "auto": "Automaticky",
+              "heat_cool": "Vytápění/Chlazení",
+              "heat": "Vytápění",
+              "cool": "Chlazení",
+              "dry": "Vysoušení",
+              "fan_only": "Jen ventilátor",
+              "off": "Vypnuto"
+            }
+          }
+        }
       },
       "cover": {
-        "show_buttons_control": "Zobrazit ovládací tlačítka?",
-        "show_position_control": "Zobrazit ovládání polohy?",
-        "show_tilt_position_control": "Zobrazit ovládání náklonu?"
+        "data": {
+          "show_buttons_control": "Zobrazit ovládací tlačítka?",
+          "show_position_control": "Zobrazit ovládání polohy?",
+          "show_tilt_position_control": "Zobrazit ovládání náklonu?"
+        }
       },
       "fan": {
-        "show_oscillate_control": "Ovládání oscilaceM",
-        "show_percentage_control": "Ovládání v procentech?"
+        "data": {
+          "show_oscillate_control": "Ovládání oscilaceM",
+          "show_percentage_control": "Ovládání v procentech?"
+        }
       },
       "generic": {
-        "collapsible_controls": "Pokud je vypnuto, skrýt ovládací prvky",
-        "content_info": "Obsah",
-        "fill_container": "Vyplnit prostor",
-        "icon_animation": "Pokud je aktivní, animovat ikonu?",
-        "icon_color": "Barva ikony",
-        "icon_type": "Typ ikony",
-        "layout": "Rozložení",
-        "primary_info": "Primární informace",
-        "secondary_info": "Sekundární informace",
-        "use_entity_picture": "Použít ikonu entity?"
+        "data": {
+          "icon_color": "Barva ikony",
+          "layout": "Rozložení",
+          "fill_container": "Vyplnit prostor",
+          "primary_info": "Primární informace",
+          "secondary_info": "Sekundární informace",
+          "icon_type": "Typ ikony",
+          "content_info": "Obsah",
+          "use_entity_picture": "Použít ikonu entity?",
+          "collapsible_controls": "Pokud je vypnuto, skrýt ovládací prvky",
+          "icon_animation": "Pokud je aktivní, animovat ikonu?"
+        },
+        "selector": {
+          "layout": {
+            "options": {
+              "default": "Výchozí rozložení",
+              "horizontal": "Vodorovné rozložení",
+              "vertical": "Svislé rozložení"
+            }
+          },
+          "info": {
+            "options": {
+              "default": "Výchozí informace",
+              "last-changed": "Poslední změna",
+              "last-updated": "Poslední aktualizace",
+              "name": "Název",
+              "none": "Nic",
+              "state": "Stav"
+            }
+          },
+          "icon_type": {
+            "options": {
+              "default": "Výchozí typ",
+              "entity-picture": "Ikona entity",
+              "icon": "Ikona",
+              "none": "Nic"
+            }
+          },
+          "alignment": {
+            "options": {
+              "center": "Na střed",
+              "default": "Výchozí zarovnání",
+              "end": "Na konec",
+              "justify": "Do bloku",
+              "start": "Na začátek"
+            }
+          }
+        }
       },
       "humidifier": {
-        "show_target_humidity_control": "Ovládání vlhkosti?"
+        "data": {
+          "show_target_humidity_control": "Ovládání vlhkosti?"
+        }
       },
       "light": {
-        "incompatible_controls": "Některé ovládací prvky se nemusí zobrazit, pokud vaše světlo tuto funkci nepodporuje.",
-        "show_brightness_control": "Ovládání jasu?",
-        "show_color_control": "Ovládání barvy světla?",
-        "show_color_temp_control": "Ovládání teploty světla?",
-        "use_light_color": "Ikona podle barvy světla?"
+        "data": {
+          "show_brightness_control": "Ovládání jasu?",
+          "show_color_control": "Ovládání barvy světla?",
+          "show_color_temp_control": "Ovládání teploty světla?",
+          "use_light_color": "Ikona podle barvy světla?"
+        }
       },
       "lock": {
         "lock": "Zamčeno",
@@ -48,61 +126,131 @@
         "unlock": "Odemčeno"
       },
       "media-player": {
-        "media_controls": "Ovládání médií",
-        "media_controls_list": {
-          "next": "Další stopa",
-          "on_off": "Zapnout/Vypnout",
-          "play_pause_stop": "Přehrát/Pauza/Zastavit",
-          "previous": "Předchozí stopa",
-          "repeat": "Režim opakování",
-          "shuffle": "Zamíchat"
+        "data": {
+          "media_controls": "Ovládání médií",
+          "show_volume_level": "Zobrazit úroveň hlasitosti",
+          "use_media_artwork": "Použít artwork z média",
+          "use_media_info": "Použít informace z média",
+          "volume_controls": "Ovládání hlasitosti"
         },
-        "show_volume_level": "Zobrazit úroveň hlasitosti",
-        "use_media_artwork": "Použít artwork z média",
-        "use_media_info": "Použít informace z média",
-        "volume_controls": "Ovládání hlasitosti",
-        "volume_controls_list": {
-          "volume_buttons": "Tlačítka hlasitosti",
-          "volume_mute": "Ztlumit",
-          "volume_set": "Úroveň hlasitosti"
+        "selector": {
+          "media_controls": {
+            "options": {
+              "next": "Další stopa",
+              "on_off": "Zapnout/Vypnout",
+              "play_pause_stop": "Přehrát/Pauza/Zastavit",
+              "previous": "Předchozí stopa",
+              "repeat": "Režim opakování",
+              "shuffle": "Zamíchat"
+            }
+          },
+          "volume_controls": {
+            "options": {
+              "volume_buttons": "Tlačítka hlasitosti",
+              "volume_mute": "Ztlumit",
+              "volume_set": "Úroveň hlasitosti"
+            }
+          }
         }
       },
       "number": {
-        "display_mode": "Režim zobrazení",
-        "display_mode_list": {
-          "buttons": "Tlačítka",
-          "default": "Výchozí (posuvník)",
-          "slider": "Posuvník"
+        "data": {
+          "display_mode": "Režim zobrazení"
+        },
+        "selector": {
+          "display_mode": {
+            "options": {
+              "buttons": "Tlačítka",
+              "default": "Výchozí (posuvník)",
+              "slider": "Posuvník"
+            }
+          }
         }
       },
       "template": {
-        "badge_color": "Barva odznaku",
-        "badge_icon": "Ikona odznaku",
-        "content": "Obsah",
-        "entity_extra": "Použito v šablonách a akcích",
-        "multiline_secondary": "Víceřádková sekundární informace?",
-        "picture": "Obrázek (nahradí ikonu)",
-        "primary": "Primární informace",
-        "secondary": "Sekundární informace"
+        "data": {
+          "badge_color": "Barva odznaku",
+          "badge_icon": "Ikona odznaku",
+          "primary": "Primární informace",
+          "secondary": "Sekundární informace",
+          "multiline_secondary": "Víceřádková sekundární informace?",
+          "content": "Obsah",
+          "content_layout": "Rozložení obsahu",
+          "features_position": "Pozice funkcí",
+          "icon_tap_action": "Chování při klepnutí na ikonu",
+          "icon_hold_action": "Chování při podržení ikony",
+          "icon_double_tap_action": "Chování při dvojitém poklepání na ikonu"
+        },
+        "selector": {
+          "content_layout": {
+            "options": {
+              "horizontal": "Horizontálně",
+              "vertical": "Vertikálně"
+            }
+          },
+          "features_position": {
+            "options": {
+              "bottom": "Dole",
+              "inline": "Vložené"
+            },
+            "options_description": {
+              "bottom": "Zobrazí všechny prvky naskládané",
+              "inline": "Zobrazuje vlastnosti ve dvou sloupcích, počínaje vedle názvu"
+            }
+          }
+        }
       },
       "title": {
-        "subtitle": "Popis",
-        "subtitle_tap_action": "Akce při klepnutí na popis",
-        "title": "Nadpis",
-        "title_tap_action": "Akce při klepnutí na nadpis"
+        "data": {
+          "title": "Nadpis",
+          "subtitle": "Popis",
+          "title_tap_action": "Akce při klepnutí na nadpis",
+          "subtitle_tap_action": "Akce při klepnutí na popis"
+        }
       },
       "update": {
-        "show_buttons_control": "Zobrazit ovládací tlačítka?"
+        "data": {
+          "show_buttons_control": "Zobrazit ovládací tlačítka?"
+        }
       },
       "vacuum": {
-        "commands": "Příkazy",
-        "commands_list": {
-          "on_off": "Zapnout/Vypnout"
+        "data": {
+          "commands": "Příkazy"
+        },
+        "selector": {
+          "commands": {
+            "options": {
+              "on_off": "Zapnout/Vypnout",
+              "start_pause": "Spustit/Pozastavit",
+              "stop": "Zastavit",
+              "locate": "Lokalizovat",
+              "clean_spot": "Uklidit místo",
+              "return_home": "Návrat domů"
+            }
+          }
         }
       },
       "weather": {
-        "show_conditions": "Zobrazit podmínky?",
-        "show_temperature": "Zobrazit teplotu?"
+        "data": {
+          "show_conditions": "Zobrazit podmínky?",
+          "show_temperature": "Zobrazit teplotu?"
+        }
+      },
+      "legacy-template": {
+        "data": {
+          "primary": "Primární informace",
+          "secondary": "Sekundární informace",
+          "badge_icon": "Ikona odznaku",
+          "badge_color": "Barva odznaku",
+          "multiline_secondary": "Víceřádková sekundární informace?"
+        }
+      }
+    },
+    "badge": {
+      "template": {
+        "data": {
+          "content": "Obsah"
+        }
       }
     },
     "chip": {
@@ -130,47 +278,6 @@
       },
       "sub_element_editor": {
         "title": "Editor tlačítek"
-      }
-    },
-    "form": {
-      "alignment_picker": {
-        "values": {
-          "center": "Na střed",
-          "default": "Výchozí zarovnání",
-          "end": "Na konec",
-          "justify": "Do bloku",
-          "start": "Na začátek"
-        }
-      },
-      "color_picker": {
-        "values": {
-          "default": "Výchozí barva"
-        }
-      },
-      "icon_type_picker": {
-        "values": {
-          "default": "Výchozí typ",
-          "entity-picture": "Ikona entity",
-          "icon": "Ikona",
-          "none": "Nic"
-        }
-      },
-      "info_picker": {
-        "values": {
-          "default": "Výchozí informace",
-          "last-changed": "Poslední změna",
-          "last-updated": "Poslední aktualizace",
-          "name": "Název",
-          "none": "Nic",
-          "state": "Stav"
-        }
-      },
-      "layout_picker": {
-        "values": {
-          "default": "Výchozí rozložení",
-          "horizontal": "Vodorovné rozložení",
-          "vertical": "Svislé rozložení"
-        }
       }
     }
   }

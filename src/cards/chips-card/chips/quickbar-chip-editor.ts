@@ -1,6 +1,7 @@
 import { html, LitElement, nothing } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import { fireEvent, HomeAssistant } from "../../../ha";
+import { editorTranslations } from "../../../utils/form/editor-translations";
 import { HaFormSchema } from "../../../utils/form/ha-form";
 import { computeChipEditorComponentName } from "../../../utils/lovelace/chip/chip-element";
 import {
@@ -39,11 +40,7 @@ export class QuickBarChipEditor
     this._config = config;
   }
 
-  private _computeLabel = (schema: HaFormSchema) => {
-    return this.hass!.localize(
-      `ui.panel.lovelace.editor.card.generic.${schema.name}`
-    );
-  };
+  private _translations = editorTranslations(() => this.hass);
 
   protected render() {
     if (!this.hass || !this._config) {
@@ -55,7 +52,7 @@ export class QuickBarChipEditor
         .hass=${this.hass}
         .data=${this._config}
         .schema=${SCHEMA}
-        .computeLabel=${this._computeLabel}
+        .computeLabel=${this._translations.computeLabel}
         @value-changed=${this._valueChanged}
       ></ha-form>
     `;

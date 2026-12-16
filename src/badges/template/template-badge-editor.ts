@@ -2,20 +2,12 @@ import { html, LitElement, nothing } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import { assert } from "superstruct";
 import { fireEvent, LovelaceBadgeEditor, type HomeAssistant } from "../../ha";
-import setupCustomlocalize from "../../localize";
-import {
-  GENERIC_HELPERS,
-  GENERIC_LABELS,
-} from "../../utils/form/generic-fields";
+import { editorTranslations } from "../../utils/form/editor-translations";
 import { HaFormSchema } from "../../utils/form/ha-form";
 import {
   TemplateBadgeConfig,
   templateBadgeConfigStruct,
 } from "./template-badge-config";
-
-export const TEMPLATE_BADGE_LABELS = ["label", "content"];
-
-export const TEMPLATE_BADGE_HELPERS = ["area", "entity"];
 
 const SCHEMA = [
   {
@@ -88,36 +80,7 @@ export class MushroomTemplateBadgeEditor
     this._config = config;
   }
 
-  private _computeLabel = (schema: HaFormSchema) => {
-    const customLocalize = setupCustomlocalize(this.hass!);
-
-    if (schema.type === "expandable") {
-      return customLocalize(`editor.section.${schema.name}`);
-    }
-    if (GENERIC_LABELS.includes(schema.name)) {
-      return customLocalize(`editor.card.generic.${schema.name}`);
-    }
-    if (TEMPLATE_BADGE_LABELS.includes(schema.name)) {
-      return customLocalize(`editor.card.template.${schema.name}`);
-    }
-    return this.hass!.localize(
-      `ui.panel.lovelace.editor.card.generic.${schema.name}`
-    );
-  };
-
-  private _computeHelper = (schema: HaFormSchema) => {
-    if (schema.type === "expandable") {
-      return undefined;
-    }
-    const customLocalize = setupCustomlocalize(this.hass!);
-    if (GENERIC_HELPERS.includes(schema.name)) {
-      return customLocalize(`editor.card.generic.${schema.name}_helper`);
-    }
-    if (TEMPLATE_BADGE_LABELS.includes(schema.name)) {
-      return customLocalize(`editor.card.template.${schema.name}_helper`);
-    }
-    return undefined;
-  };
+  private _translations = editorTranslations(() => this.hass, "badge.template");
 
   protected render() {
     if (!this.hass || !this._config) {
@@ -129,8 +92,8 @@ export class MushroomTemplateBadgeEditor
         .hass=${this.hass}
         .data=${this._config}
         .schema=${SCHEMA}
-        .computeLabel=${this._computeLabel}
-        .computeHelper=${this._computeHelper}
+        .computeLabel=${this._translations.computeLabel}
+        .computeHelper=${this._translations.computeHelper}
         @value-changed=${this._valueChanged}
       ></ha-form>
     `;

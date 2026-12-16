@@ -4,48 +4,113 @@
   },
   "editor": {
     "card": {
+      "alarm-control-panel": {
+        "data": {
+          "states": "الحالات المتاحة"
+        },
+        "selector": {
+          "states": {
+            "options": {
+              "armed_home": "تفعيل (وضع المنزل)",
+              "armed_away": "تفعيل (وضع المغادرة)",
+              "armed_night": "تفعيل بالليل",
+              "armed_vacation": "Arm vacation",
+              "armed_custom_bypass": "تجاوز مخصص"
+            }
+          }
+        }
+      },
       "chips": {
-        "alignment": "محاذاة"
+        "data": {
+          "alignment": "محاذاة"
+        }
       },
       "climate": {
-        "hvac_modes": "أوضاع HVAC",
-        "show_temperature_control": "التحكم في درجة الحرارة؟"
+        "data": {
+          "hvac_modes": "أوضاع HVAC",
+          "show_temperature_control": "التحكم في درجة الحرارة؟"
+        }
       },
       "cover": {
-        "show_buttons_control": "أزرار التحكم؟",
-        "show_position_control": "التحكم في الموقع؟",
-        "show_tilt_position_control": "التحكم في الإمالة؟"
+        "data": {
+          "show_buttons_control": "أزرار التحكم؟",
+          "show_position_control": "التحكم في الموقع؟",
+          "show_tilt_position_control": "التحكم في الإمالة؟"
+        }
       },
       "empty": {
         "no_config_options": "لا تحتوي هذه البطاقة على خيارات التكوين."
       },
       "fan": {
-        "show_direction_control": "التحكم بالإتجاه؟",
-        "show_oscillate_control": "التحكم في التذبذب؟",
-        "show_percentage_control": "التحكم في النسبة المئوية؟"
+        "data": {
+          "show_direction_control": "التحكم بالإتجاه؟",
+          "show_oscillate_control": "التحكم في التذبذب؟",
+          "show_percentage_control": "التحكم في النسبة المئوية؟"
+        }
       },
       "generic": {
-        "collapsible_controls": "تصغير عناصر التحكم عند الإيقاف",
-        "color": "اللون",
-        "content_info": "المحتوى",
-        "fill_container": "ملئ الحاوية",
-        "icon_animation": "تحريك الرمز عندما يكون نشطًا؟",
-        "icon_color": "لون الأيقونة",
-        "icon_type": "نوع الأيقونة",
-        "layout": "التخطيط",
-        "primary_info": "المعلومات الأساسية",
-        "secondary_info": "المعلومات الفرعية",
-        "use_entity_picture": "استخدم صورة الكيان؟"
+        "data": {
+          "color": "اللون",
+          "icon_color": "لون الأيقونة",
+          "layout": "التخطيط",
+          "fill_container": "ملئ الحاوية",
+          "primary_info": "المعلومات الأساسية",
+          "secondary_info": "المعلومات الفرعية",
+          "icon_type": "نوع الأيقونة",
+          "content_info": "المحتوى",
+          "use_entity_picture": "استخدم صورة الكيان؟",
+          "collapsible_controls": "تصغير عناصر التحكم عند الإيقاف",
+          "icon_animation": "تحريك الرمز عندما يكون نشطًا؟"
+        },
+        "selector": {
+          "layout": {
+            "options": {
+              "default": "تخطيط افتراضي",
+              "horizontal": "تخطيط أفقي",
+              "vertical": "تخطيط رأسي"
+            }
+          },
+          "info": {
+            "options": {
+              "default": "المعلومات الافتراضية",
+              "last-changed": "آخر تغيير",
+              "last-updated": "آخر تحديث",
+              "name": "الإسم",
+              "none": "لا شئ",
+              "state": "الحالة"
+            }
+          },
+          "icon_type": {
+            "options": {
+              "default": "النوع افتراضي",
+              "entity-picture": "صورة الكيان",
+              "icon": "أيقونة",
+              "none": "لا شئ"
+            }
+          },
+          "alignment": {
+            "options": {
+              "center": "توسيط",
+              "default": "المحاذاة الافتراضية",
+              "end": "نهاية",
+              "justify": "مساواة",
+              "start": "بداية"
+            }
+          }
+        }
       },
       "humidifier": {
-        "show_target_humidity_control": "التحكم في الرطوبة؟?"
+        "data": {
+          "show_target_humidity_control": "التحكم في الرطوبة؟?"
+        }
       },
       "light": {
-        "incompatible_controls": "قد لا يتم عرض بعض عناصر التحكم إذا كان الضوء الخاص بك لا يدعم الميزة.",
-        "show_brightness_control": "التحكم في السطوع؟",
-        "show_color_control": "التحكم في اللون؟",
-        "show_color_temp_control": "التحكم في درجة حرارة اللون؟",
-        "use_light_color": "استخدم لون فاتح"
+        "data": {
+          "show_brightness_control": "التحكم في السطوع؟",
+          "show_color_control": "التحكم في اللون؟",
+          "show_color_temp_control": "التحكم في درجة حرارة اللون؟",
+          "use_light_color": "استخدم لون فاتح"
+        }
       },
       "lock": {
         "lock": "مقفل",
@@ -53,62 +118,132 @@
         "unlock": "إلغاء قفل"
       },
       "media-player": {
-        "media_controls": "التحكم في الوسائط",
-        "media_controls_list": {
-          "next": "التالي",
-          "on_off": "تشغيل/إيقاف",
-          "play_pause_stop": "تشغيل/إيقاف مؤقت/إيقاف",
-          "previous": "السابق",
-          "repeat": "وضع التكرار",
-          "shuffle": "خلط"
+        "data": {
+          "media_controls": "التحكم في الوسائط",
+          "show_volume_level": "إظهار مستوى الصوت",
+          "use_media_artwork": "استخدم صورة الوسائط",
+          "use_media_info": "استخدم معلومات الوسائط",
+          "volume_controls": "التحكم في الصوت"
         },
-        "show_volume_level": "إظهار مستوى الصوت",
-        "use_media_artwork": "استخدم صورة الوسائط",
-        "use_media_info": "استخدم معلومات الوسائط",
-        "volume_controls": "التحكم في الصوت",
-        "volume_controls_list": {
-          "volume_buttons": "أزرار الصوت",
-          "volume_mute": "كتم",
-          "volume_set": "مستوى الصوت"
+        "selector": {
+          "media_controls": {
+            "options": {
+              "next": "التالي",
+              "on_off": "تشغيل/إيقاف",
+              "play_pause_stop": "تشغيل/إيقاف مؤقت/إيقاف",
+              "previous": "السابق",
+              "repeat": "وضع التكرار",
+              "shuffle": "خلط"
+            }
+          },
+          "volume_controls": {
+            "options": {
+              "volume_buttons": "أزرار الصوت",
+              "volume_mute": "كتم",
+              "volume_set": "مستوى الصوت"
+            }
+          }
         }
       },
       "number": {
-        "display_mode": "وضع العرض",
-        "display_mode_list": {
-          "buttons": "الأزرار",
-          "default": "الافتراضي(سحب)",
-          "slider": "سحب"
+        "data": {
+          "display_mode": "وضع العرض"
+        },
+        "selector": {
+          "display_mode": {
+            "options": {
+              "buttons": "الأزرار",
+              "default": "الافتراضي(سحب)",
+              "slider": "سحب"
+            }
+          }
         }
       },
       "template": {
-        "badge_color": "لون الشارة",
-        "badge_icon": "أيقونة الشارة",
-        "content": "المحتوى",
-        "entity_extra": "تستخدم في القوالب والإجراءات",
-        "label": "التسمية",
-        "multiline_secondary": "متعدد الأسطر الثانوية؟",
-        "picture": "صورة (ستحل محل الأيقونة)",
-        "primary": "المعلومات الأساسية",
-        "secondary": "المعلومات الثانوية"
+        "data": {
+          "badge_color": "لون الشارة",
+          "badge_icon": "أيقونة الشارة",
+          "primary": "المعلومات الأساسية",
+          "secondary": "المعلومات الثانوية",
+          "multiline_secondary": "متعدد الأسطر الثانوية؟",
+          "content": "المحتوى",
+          "content_layout": "تخطيط المحتوى",
+          "features_position": "موضع الميزات",
+          "icon_tap_action": "سلوك النقر على الأيقونة",
+          "icon_hold_action": "سلوك النقر المطول للأيقونة",
+          "icon_double_tap_action": "سلوك النقر المزدوج للأيقونة"
+        },
+        "selector": {
+          "content_layout": {
+            "options": {
+              "horizontal": "أفقي",
+              "vertical": "عمودي"
+            }
+          },
+          "features_position": {
+            "options": {
+              "bottom": "اسفل",
+              "inline": "مضمن"
+            },
+            "options_description": {
+              "bottom": "يعرض جميع الميزات المكدسة",
+              "inline": "يعرض الميزة الأولى فقط"
+            }
+          }
+        }
       },
       "title": {
-        "subtitle": "العنوان الفرعي",
-        "subtitle_tap_action": "إجراء النقر على العنوان الفرعي",
-        "title": "العنوان",
-        "title_tap_action": "إجراء النقر على العنوان"
+        "data": {
+          "title": "العنوان",
+          "subtitle": "العنوان الفرعي",
+          "title_tap_action": "إجراء النقر على العنوان",
+          "subtitle_tap_action": "إجراء النقر على العنوان الفرعي"
+        }
       },
       "update": {
-        "show_buttons_control": "أزرار التحكم؟"
+        "data": {
+          "show_buttons_control": "أزرار التحكم؟"
+        }
       },
       "vacuum": {
-        "commands": "الاوامر",
-        "commands_list": {
-          "on_off": "تشغيل/إيقاف"
+        "data": {
+          "commands": "الاوامر"
+        },
+        "selector": {
+          "commands": {
+            "options": {
+              "on_off": "تشغيل/إيقاف",
+              "start_pause": "بدء/إيقاف مؤقت",
+              "stop": "إيقاف",
+              "locate": "تحديد الموقع",
+              "clean_spot": "بقعة نظيفة",
+              "return_home": "العودة للرئيسية"
+            }
+          }
         }
       },
       "weather": {
-        "show_conditions": "الأحوال الجوية؟",
-        "show_temperature": "الطقس؟"
+        "data": {
+          "show_conditions": "الأحوال الجوية؟",
+          "show_temperature": "الطقس؟"
+        }
+      },
+      "legacy-template": {
+        "data": {
+          "primary": "المعلومات الأساسية",
+          "secondary": "المعلومات الثانوية",
+          "badge_icon": "أيقونة الشارة",
+          "badge_color": "لون الشارة",
+          "multiline_secondary": "متعدد الأسطر الثانوية؟"
+        }
+      }
+    },
+    "badge": {
+      "template": {
+        "data": {
+          "label": "التسمية",
+          "content": "المحتوى"
+        }
       }
     },
     "chip": {
@@ -137,47 +272,6 @@
       },
       "sub_element_editor": {
         "title": "محرر الرقاقة"
-      }
-    },
-    "form": {
-      "alignment_picker": {
-        "values": {
-          "center": "توسيط",
-          "default": "المحاذاة الافتراضية",
-          "end": "نهاية",
-          "justify": "مساواة",
-          "start": "بداية"
-        }
-      },
-      "color_picker": {
-        "values": {
-          "default": "اللون الإفتراضي"
-        }
-      },
-      "icon_type_picker": {
-        "values": {
-          "default": "النوع افتراضي",
-          "entity-picture": "صورة الكيان",
-          "icon": "أيقونة",
-          "none": "لا شئ"
-        }
-      },
-      "info_picker": {
-        "values": {
-          "default": "المعلومات الافتراضية",
-          "last-changed": "آخر تغيير",
-          "last-updated": "آخر تحديث",
-          "name": "الإسم",
-          "none": "لا شئ",
-          "state": "الحالة"
-        }
-      },
-      "layout_picker": {
-        "values": {
-          "default": "تخطيط افتراضي",
-          "horizontal": "تخطيط أفقي",
-          "vertical": "تخطيط رأسي"
-        }
       }
     }
   }
