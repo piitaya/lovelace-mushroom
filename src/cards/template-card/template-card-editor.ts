@@ -20,7 +20,7 @@ import {
   GENERIC_LABELS,
 } from "../../utils/form/generic-fields";
 import { HaFormSchema } from "../../utils/form/ha-form";
-import { loadHaComponents } from "../../utils/loader";
+import { loadCardFeaturesEditor } from "../../utils/loader";
 import {
   EditDetailElementEvent,
   EditSubElementEvent,
@@ -72,7 +72,13 @@ export class MushroomTemplateCardEditor
 
   connectedCallback() {
     super.connectedCallback();
-    void loadHaComponents();
+    if (this.hass && !this._supportsFeaturesSelector) {
+      loadCardFeaturesEditor();
+    }
+  }
+
+  private get _supportsFeaturesSelector(): boolean {
+    return atLeastHaVersion(this.hass.connection.haVersion, 2027, 1);
   }
 
   public setConfig(config: TemplateCardConfig): void {
@@ -222,7 +228,11 @@ export class MushroomTemplateCardEditor
   );
 
   private _featuresSchema = memoizeOne(
-    (localize: LocalizeFunc, vertical: boolean) =>
+    (
+      localize: LocalizeFunc,
+      vertical: boolean,
+      supportsFeaturesSelector: boolean
+    ) =>
       [
         {
           name: "features_position",
@@ -248,6 +258,15 @@ export class MushroomTemplateCardEditor
             },
           },
         },
+        ...(supportsFeaturesSelector
+          ? ([
+              {
+                name: "features",
+                selector: { ui_card_features: {} },
+                context: { entity_id: "entity", area_id: "area" },
+              },
+            ] as const)
+          : []),
       ] as const satisfies readonly HaFormSchema[]
   );
 
@@ -256,6 +275,9 @@ export class MushroomTemplateCardEditor
 
     if (schema.type === "expandable") {
       return customLocalize(`editor.section.${schema.name}`);
+    }
+    if (schema.name === "features") {
+      return "";
     }
     if (GENERIC_LABELS.includes(schema.name)) {
       return customLocalize(`editor.card.generic.${schema.name}`);
@@ -320,9 +342,12 @@ export class MushroomTemplateCardEditor
       data.features_position = "bottom";
     }
 
+    const supportsFeaturesSelector = this._supportsFeaturesSelector;
+
     const featuresSchema = this._featuresSchema(
       this.hass.localize,
-      data.content_layout === "vertical"
+      data.content_layout === "vertical",
+      supportsFeaturesSelector
     );
 
     const featureContext = this._featureContext(this._config);
@@ -386,13 +411,17 @@ export class MushroomTemplateCardEditor
             .computeHelper=${this._computeHelper}
             @value-changed=${this._valueChanged}
           ></ha-form>
-          <hui-card-features-editor
-            .hass=${this.hass}
-            .context=${featureContext}
-            .features=${this._config!.features ?? []}
-            @features-changed=${this._featuresChanged}
-            @edit-detail-element=${this._editDetailElement}
-          ></hui-card-features-editor>
+          ${supportsFeaturesSelector
+            ? nothing
+            : html`
+                <hui-card-features-editor
+                  .hass=${this.hass}
+                  .context=${featureContext}
+                  .features=${this._config!.features ?? []}
+                  @features-changed=${this._featuresChanged}
+                  @edit-detail-element=${this._editDetailElement}
+                ></hui-card-features-editor>
+              `}
         </div>
       </ha-expansion-panel>
     `;
@@ -463,6 +492,9 @@ export class MushroomTemplateCardEditor
     }
     if (!config.vertical) {
       delete config.vertical;
+    }
+    if (!config.features) {
+      delete config.features;
     }
 
     fireEvent(this, "config-changed", { config });

@@ -8,7 +8,6 @@ import { computeLayoutOptions } from "../../shared/config/appearance-config";
 import { MushroomBaseElement } from "../../utils/base-element";
 import { GENERIC_LABELS } from "../../utils/form/generic-fields";
 import { HaFormSchema } from "../../utils/form/ha-form";
-import { loadHaComponents } from "../../utils/loader";
 import { LEGACY_TEMPLATE_CARD_EDITOR_NAME } from "./const";
 import {
   LegacyTemplateCardConfig,
@@ -83,11 +82,6 @@ export class TemplateCardEditor
   implements LovelaceCardEditor
 {
   @state() private _config?: LegacyTemplateCardConfig;
-
-  connectedCallback() {
-    super.connectedCallback();
-    void loadHaComponents();
-  }
 
   public setConfig(config: LegacyTemplateCardConfig): void {
     assert(config, legacyTemplateCardConfigStruct);

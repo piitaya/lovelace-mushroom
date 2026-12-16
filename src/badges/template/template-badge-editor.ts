@@ -8,7 +8,6 @@ import {
   GENERIC_LABELS,
 } from "../../utils/form/generic-fields";
 import { HaFormSchema } from "../../utils/form/ha-form";
-import { loadHaComponents } from "../../utils/loader";
 import {
   TemplateBadgeConfig,
   templateBadgeConfigStruct,
@@ -83,11 +82,6 @@ export class MushroomTemplateBadgeEditor
   @property({ attribute: false }) public hass!: HomeAssistant;
 
   @state() private _config?: TemplateBadgeConfig;
-
-  connectedCallback() {
-    super.connectedCallback();
-    void loadHaComponents();
-  }
 
   public setConfig(config: TemplateBadgeConfig): void {
     assert(config, templateBadgeConfigStruct);

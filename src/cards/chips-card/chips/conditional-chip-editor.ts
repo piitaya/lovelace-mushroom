@@ -1,13 +1,14 @@
 import { css, CSSResultGroup, html, LitElement, nothing } from "lit";
 import { customElement, property, query, state } from "lit/decorators.js";
 import {
+  atLeastHaVersion,
   fireEvent,
   HASSDomEvent,
   HomeAssistant,
   LovelaceConfig,
 } from "../../../ha";
 import setupCustomlocalize from "../../../localize";
-import { loadHaComponents } from "../../../utils/loader";
+import { UiConditionSelector } from "../../../utils/form/ha-selector";
 import { getChipElementClass } from "../../../utils/lovelace/chip-element-editor";
 import { computeChipEditorComponentName } from "../../../utils/lovelace/chip/chip-element";
 import {
@@ -18,6 +19,8 @@ import {
 import { GUIModeChangedEvent } from "../../../utils/lovelace/editor/types";
 import { ConfigChangedEvent } from "../../../utils/lovelace/element-editor";
 import { LovelaceChipEditor } from "../../../utils/lovelace/types";
+
+const CONDITION_SELECTOR: UiConditionSelector = { ui_condition: {} };
 
 @customElement(computeChipEditorComponentName("conditional"))
 export class ConditionalChipEditor
@@ -35,11 +38,6 @@ export class ConditionalChipEditor
   @state() private _guiModeAvailable? = true;
 
   @state() private _cardTab = false;
-
-  connectedCallback() {
-    super.connectedCallback();
-    void loadHaComponents();
-  }
 
   @query("mushroom-chip-element-editor")
   private _cardEditorEl?: any;
@@ -125,13 +123,22 @@ export class ConditionalChipEditor
                   ></ha-selector>`}
             </div>
           `
-        : html`
-            <ha-card-conditions-editor
-              .hass=${this.hass}
-              .conditions=${this._config.conditions}
-              @value-changed=${this._conditionChanged}
-            ></ha-card-conditions-editor>
-          `}
+        : atLeastHaVersion(this.hass.connection.haVersion, 2027, 1)
+          ? html`
+              <ha-selector
+                .hass=${this.hass}
+                .selector=${CONDITION_SELECTOR}
+                .value=${this._config.conditions}
+                @value-changed=${this._conditionChanged}
+              ></ha-selector>
+            `
+          : html`
+              <ha-card-conditions-editor
+                .hass=${this.hass}
+                .conditions=${this._config.conditions}
+                @value-changed=${this._conditionChanged}
+              ></ha-card-conditions-editor>
+            `}
     `;
   }
 

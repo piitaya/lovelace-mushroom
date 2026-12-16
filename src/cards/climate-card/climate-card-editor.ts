@@ -10,7 +10,6 @@ import { MushroomBaseElement } from "../../utils/base-element";
 import { GENERIC_LABELS } from "../../utils/form/generic-fields";
 import { HaFormSchema } from "../../utils/form/ha-form";
 import { computeNameSchema } from "../../utils/form/name-schema";
-import { loadHaComponents } from "../../utils/loader";
 import {
   ClimateCardConfig,
   climateCardConfigStruct,
@@ -70,11 +69,6 @@ export class ClimateCardEditor
   implements LovelaceCardEditor
 {
   @state() private _config?: ClimateCardConfig;
-
-  connectedCallback() {
-    super.connectedCallback();
-    void loadHaComponents();
-  }
 
   public setConfig(config: ClimateCardConfig): void {
     assert(config, climateCardConfigStruct);

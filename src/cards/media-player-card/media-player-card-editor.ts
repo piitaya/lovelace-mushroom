@@ -10,7 +10,6 @@ import { MushroomBaseElement } from "../../utils/base-element";
 import { GENERIC_LABELS } from "../../utils/form/generic-fields";
 import { HaFormSchema } from "../../utils/form/ha-form";
 import { computeNameSchema } from "../../utils/form/name-schema";
-import { loadHaComponents } from "../../utils/loader";
 import {
   MEDIA_PLAYER_CARD_EDITOR_NAME,
   MEDIA_PLAYER_ENTITY_DOMAINS,
@@ -105,11 +104,6 @@ export class MediaCardEditor
   implements LovelaceCardEditor
 {
   @state() private _config?: MediaPlayerCardConfig;
-
-  connectedCallback() {
-    super.connectedCallback();
-    void loadHaComponents();
-  }
 
   public setConfig(config: MediaPlayerCardConfig): void {
     assert(config, mediaPlayerCardConfigStruct);

@@ -11,7 +11,6 @@ import { GENERIC_LABELS } from "../../utils/form/generic-fields";
 import { HaFormSchema } from "../../utils/form/ha-form";
 import { UiAction } from "../../utils/form/ha-selector";
 import { computeNameSchema } from "../../utils/form/name-schema";
-import { loadHaComponents } from "../../utils/loader";
 import {
   AlarmControlPanelCardConfig,
   alarmControlPanelCardCardConfigStruct,
@@ -75,11 +74,6 @@ export class SwitchCardEditor
   implements LovelaceCardEditor
 {
   @state() private _config?: AlarmControlPanelCardConfig;
-
-  connectedCallback() {
-    super.connectedCallback();
-    void loadHaComponents();
-  }
 
   public setConfig(config: AlarmControlPanelCardConfig): void {
     assert(config, alarmControlPanelCardCardConfigStruct);
