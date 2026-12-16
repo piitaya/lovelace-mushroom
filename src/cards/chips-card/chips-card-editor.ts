@@ -23,8 +23,9 @@ import {
 import setupCustomlocalize from "../../localize";
 import { entityNameStruct } from "../../shared/config/entity-config";
 import { lovelaceCardConfigStruct } from "../../shared/config/lovelace-card-config";
-import { computeAlignmentOptions } from "../../shared/config/appearance-config";
+import { ALIGNMENTS } from "../../shared/config/appearance-config";
 import { MushroomBaseElement } from "../../utils/base-element";
+import { editorTranslations } from "../../utils/form/editor-translations";
 import { LovelaceChipConfig } from "../../utils/lovelace/chip/types";
 import {
   EditDetailElementEvent,
@@ -166,6 +167,8 @@ export class ChipsCardEditor
 
   @state() private _subElementEditorConfig?: SubElementEditorConfig;
 
+  private _translations = editorTranslations(() => this.hass);
+
   public setConfig(config: ChipsCardConfig): void {
     assert(config, cardConfigStruct);
     this._config = config;
@@ -203,17 +206,19 @@ export class ChipsCardEditor
         <ha-selector
           .hass=${this.hass}
           .label="${customLocalize(
-            "editor.card.chips.alignment"
+            "editor.card.chips.data.alignment"
           )} (${this.hass.localize(
             "ui.panel.lovelace.editor.card.config.optional"
           )})"
           .value=${this._config.alignment ?? ""}
           .selector=${{
             select: {
-              options: computeAlignmentOptions(customLocalize),
+              options: ALIGNMENTS,
               mode: "dropdown",
+              translation_key: "alignment",
             },
           }}
+          .localizeValue=${this._translations.localizeValue}
           @value-changed=${this._alignmentChanged}
         ></ha-selector>
       </div>

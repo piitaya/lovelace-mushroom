@@ -15,10 +15,7 @@ import {
   LovelaceCardFeatureContext,
 } from "../../ha/panels/lovelace/card-features/types";
 import setupCustomlocalize from "../../localize";
-import {
-  GENERIC_HELPERS,
-  GENERIC_LABELS,
-} from "../../utils/form/generic-fields";
+import { editorTranslations } from "../../utils/form/editor-translations";
 import { HaFormSchema } from "../../utils/form/ha-form";
 import { loadCardFeaturesEditor } from "../../utils/loader";
 import {
@@ -33,30 +30,13 @@ import {
   templateCardNeedsMigration,
 } from "./template-card-config";
 
-export const TEMPLATE_CARD_LABELS = [
-  "area",
-  "badge_color",
-  "badge_icon",
-  "badge_text",
-  "primary",
-  "secondary",
-  "multiline_secondary",
-];
-
-export const TILE_LABELS = [
+const TILE_LABELS = [
   "content_layout",
   "vertical",
   "features_position",
   "icon_tap_action",
   "icon_hold_action",
   "icon_double_tap_action",
-];
-
-export const TEMPLATE_CARD_HELPERS = [
-  "area",
-  "entity",
-  "badge_text",
-  "multiline_secondary",
 ];
 
 @customElement("mushroom-template-card-editor")
@@ -264,43 +244,18 @@ export class MushroomTemplateCardEditor
       ] as const satisfies readonly HaFormSchema[]
   );
 
-  private _computeLabel = (schema: HaFormSchema) => {
-    const customLocalize = setupCustomlocalize(this.hass!);
+  private _translations = editorTranslations(() => this.hass, "card.template");
 
-    if (schema.type === "expandable") {
-      return customLocalize(`editor.section.${schema.name}`);
-    }
+  private _computeLabel = (schema: HaFormSchema) => {
     if (schema.name === "features") {
       return "";
-    }
-    if (GENERIC_LABELS.includes(schema.name)) {
-      return customLocalize(`editor.card.generic.${schema.name}`);
-    }
-    if (TEMPLATE_CARD_LABELS.includes(schema.name)) {
-      return customLocalize(`editor.card.template.${schema.name}`);
     }
     if (TILE_LABELS.includes(schema.name)) {
       return this.hass!.localize(
         `ui.panel.lovelace.editor.card.tile.${schema.name}`
       );
     }
-    return this.hass!.localize(
-      `ui.panel.lovelace.editor.card.generic.${schema.name}`
-    );
-  };
-
-  private _computeHelper = (schema: HaFormSchema) => {
-    if (schema.type === "expandable") {
-      return undefined;
-    }
-    const customLocalize = setupCustomlocalize(this.hass!);
-    if (GENERIC_HELPERS.includes(schema.name)) {
-      return customLocalize(`editor.card.generic.${schema.name}_helper`);
-    }
-    if (TEMPLATE_CARD_HELPERS.includes(schema.name)) {
-      return customLocalize(`editor.card.template.${schema.name}_helper`);
-    }
-    return undefined;
+    return this._translations.computeLabel(schema);
   };
 
   private _done = () => {
@@ -381,7 +336,7 @@ export class MushroomTemplateCardEditor
         .data=${data}
         .schema=${schema}
         .computeLabel=${this._computeLabel}
-        .computeHelper=${this._computeHelper}
+        .computeHelper=${this._translations.computeHelper}
         @value-changed=${this._valueChanged}
       ></ha-form>
       <ha-expansion-panel outlined>
@@ -398,7 +353,7 @@ export class MushroomTemplateCardEditor
             .data=${data}
             .schema=${featuresSchema}
             .computeLabel=${this._computeLabel}
-            .computeHelper=${this._computeHelper}
+            .computeHelper=${this._translations.computeHelper}
             @value-changed=${this._valueChanged}
           ></ha-form>
           ${supportsFeaturesSelector

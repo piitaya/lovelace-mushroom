@@ -2,31 +2,18 @@ import { html, nothing } from "lit";
 import { customElement, state } from "lit/decorators.js";
 import { assert } from "superstruct";
 import { LovelaceCardEditor, fireEvent } from "../../ha";
-import setupCustomlocalize from "../../localize";
 import { computeActionsFormSchema } from "../../shared/config/actions-config";
-import { computeLayoutOptions } from "../../shared/config/appearance-config";
 import { MushroomBaseElement } from "../../utils/base-element";
-import { GENERIC_LABELS } from "../../utils/form/generic-fields";
+import { editorTranslations } from "../../utils/form/editor-translations";
 import { HaFormSchema } from "../../utils/form/ha-form";
+import { LAYOUTS } from "../../utils/layout";
 import { LEGACY_TEMPLATE_CARD_EDITOR_NAME } from "./const";
 import {
   LegacyTemplateCardConfig,
   legacyTemplateCardConfigStruct,
 } from "./legacy-template-card-config";
 
-export const TEMPLATE_LABELS = [
-  "badge_icon",
-  "badge_color",
-  "content",
-  "primary",
-  "secondary",
-  "multiline_secondary",
-  "picture",
-];
-
-const computeSchema = (
-  customLocalize: ReturnType<typeof setupCustomlocalize>
-): HaFormSchema[] => [
+const SCHEMA: HaFormSchema[] = [
   { name: "entity", selector: { entity: {} } },
   {
     name: "icon",
@@ -64,8 +51,9 @@ const computeSchema = (
         name: "layout",
         selector: {
           select: {
-            options: computeLayoutOptions(customLocalize),
+            options: LAYOUTS,
             mode: "dropdown",
+            translation_key: "layout",
           },
         },
       },
@@ -88,48 +76,29 @@ export class TemplateCardEditor
     this._config = config;
   }
 
-  private _computeLabel = (schema: HaFormSchema) => {
-    const customLocalize = setupCustomlocalize(this.hass!);
+  private _translations = editorTranslations(
+    () => this.hass,
+    "card.legacy-template"
+  );
 
-    if (schema.name === "entity") {
-      return `${this.hass!.localize(
-        "ui.panel.lovelace.editor.card.generic.entity"
-      )}`;
-    }
-    if (GENERIC_LABELS.includes(schema.name)) {
-      return customLocalize(`editor.card.generic.${schema.name}`);
-    }
-    if (TEMPLATE_LABELS.includes(schema.name)) {
-      return customLocalize(`editor.card.template.${schema.name}`);
-    }
-    return this.hass!.localize(
-      `ui.panel.lovelace.editor.card.generic.${schema.name}`
-    );
-  };
-
-  private _computeHelper = (schema: HaFormSchema) => {
-    const customLocalize = setupCustomlocalize(this.hass!);
-    if (schema.name === "entity") {
-      return customLocalize("editor.card.template.entity_helper_legacy");
-    }
-    return undefined;
-  };
+  private _computeHelper = (schema: HaFormSchema) =>
+    schema.name === "entity"
+      ? this._translations.computeHelper(schema)
+      : undefined;
 
   protected render() {
     if (!this.hass || !this._config) {
       return nothing;
     }
 
-    const customLocalize = setupCustomlocalize(this.hass);
-    const schema = computeSchema(customLocalize);
-
     return html`
       <ha-form
         .hass=${this.hass}
         .data=${this._config}
-        .schema=${schema}
-        .computeLabel=${this._computeLabel}
+        .schema=${SCHEMA}
+        .computeLabel=${this._translations.computeLabel}
         .computeHelper=${this._computeHelper}
+        .localizeValue=${this._translations.localizeValue}
         @value-changed=${this._valueChanged}
       ></ha-form>
     `;

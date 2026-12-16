@@ -2,9 +2,8 @@ import { html, LitElement, nothing } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import memoizeOne from "memoize-one";
 import { fireEvent, HomeAssistant } from "../../../ha";
-import setupCustomlocalize from "../../../localize";
 import { computeActionsFormSchema } from "../../../shared/config/actions-config";
-import { GENERIC_LABELS } from "../../../utils/form/generic-fields";
+import { editorTranslations } from "../../../utils/form/editor-translations";
 import { HaFormSchema } from "../../../utils/form/ha-form";
 import { UiAction } from "../../../utils/form/ha-selector";
 import { computeChipEditorComponentName } from "../../../utils/lovelace/chip/chip-element";
@@ -12,8 +11,6 @@ import { WeatherChipConfig } from "../../../utils/lovelace/chip/types";
 import { LovelaceChipEditor } from "../../../utils/lovelace/types";
 
 const WEATHER_ENTITY_DOMAINS = ["weather"];
-const WEATHER_LABELS = ["show_conditions", "show_temperature"];
-
 const actions: UiAction[] = [
   "more-info",
   "navigate",
@@ -49,19 +46,7 @@ export class WeatherChipEditor
     this._config = config;
   }
 
-  private _computeLabel = (schema: HaFormSchema) => {
-    const customLocalize = setupCustomlocalize(this.hass!);
-
-    if (GENERIC_LABELS.includes(schema.name)) {
-      return customLocalize(`editor.card.generic.${schema.name}`);
-    }
-    if (WEATHER_LABELS.includes(schema.name)) {
-      return customLocalize(`editor.card.weather.${schema.name}`);
-    }
-    return this.hass!.localize(
-      `ui.panel.lovelace.editor.card.generic.${schema.name}`
-    );
-  };
+  private _translations = editorTranslations(() => this.hass, "card.weather");
 
   protected render() {
     if (!this.hass || !this._config) {
@@ -75,7 +60,7 @@ export class WeatherChipEditor
         .hass=${this.hass}
         .data=${this._config}
         .schema=${schema}
-        .computeLabel=${this._computeLabel}
+        .computeLabel=${this._translations.computeLabel}
         @value-changed=${this._valueChanged}
       ></ha-form>
     `;

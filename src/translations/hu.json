@@ -5,42 +5,92 @@
   "editor": {
     "card": {
       "chips": {
-        "alignment": "Rendezés"
+        "data": {
+          "alignment": "Rendezés"
+        }
       },
       "climate": {
-        "hvac_modes": "HVAC mód",
-        "show_temperature_control": "Hőmérséklet vezérlő"
+        "data": {
+          "hvac_modes": "HVAC mód",
+          "show_temperature_control": "Hőmérséklet vezérlő"
+        }
       },
       "cover": {
-        "show_buttons_control": "Vezérlő gombok",
-        "show_position_control": "Pozíció vezérlő",
-        "show_tilt_position_control": "Dőlésszög szabályzó"
+        "data": {
+          "show_buttons_control": "Vezérlő gombok",
+          "show_position_control": "Pozíció vezérlő",
+          "show_tilt_position_control": "Dőlésszög szabályzó"
+        }
       },
       "fan": {
-        "show_oscillate_control": "Oszcilláció vezérlő",
-        "show_percentage_control": "Százalékos vezérlő"
+        "data": {
+          "show_oscillate_control": "Oszcilláció vezérlő",
+          "show_percentage_control": "Százalékos vezérlő"
+        }
       },
       "generic": {
-        "collapsible_controls": "Vezérlők összezárása kikapcsolt állapotban",
-        "content_info": "Tartalom",
-        "fill_container": "Tároló kitöltése",
-        "icon_animation": "Ikon animálása aktív állapotban",
-        "icon_color": "Ikon szín",
-        "icon_type": "Ikon típus",
-        "layout": "Elrendezés",
-        "primary_info": "Elsődleges információ",
-        "secondary_info": "Másodlagos információ",
-        "use_entity_picture": "Entitás kép használata"
+        "data": {
+          "icon_color": "Ikon szín",
+          "layout": "Elrendezés",
+          "fill_container": "Tároló kitöltése",
+          "primary_info": "Elsődleges információ",
+          "secondary_info": "Másodlagos információ",
+          "icon_type": "Ikon típus",
+          "content_info": "Tartalom",
+          "use_entity_picture": "Entitás kép használata",
+          "collapsible_controls": "Vezérlők összezárása kikapcsolt állapotban",
+          "icon_animation": "Ikon animálása aktív állapotban"
+        },
+        "selector": {
+          "layout": {
+            "options": {
+              "default": "Alapértelmezet elrendezés",
+              "horizontal": "Vízszintes elrendezés",
+              "vertical": "Függőleges elrendezés"
+            }
+          },
+          "info": {
+            "options": {
+              "default": "Alepértelmezett információ",
+              "last-changed": "Utoljára módosítva",
+              "last-updated": "Utoljára frissítve",
+              "name": "Név",
+              "none": "Egyik sem",
+              "state": "Állapot"
+            }
+          },
+          "icon_type": {
+            "options": {
+              "default": "Alapértelmezett típus",
+              "entity-picture": "Entitás kép",
+              "icon": "Ikon",
+              "none": "Egyik sem"
+            }
+          },
+          "alignment": {
+            "options": {
+              "center": "Közepe",
+              "default": "Alapértelmezett rendezés",
+              "end": "Vége",
+              "justify": "Sorkizárt",
+              "start": "Kezdete"
+            }
+          }
+        }
       },
       "humidifier": {
-        "show_target_humidity_control": "Páratartalom vezérlő"
+        "data": {
+          "show_target_humidity_control": "Páratartalom vezérlő"
+        }
       },
       "light": {
         "incompatible_controls": "Azok a vezérlők nem lesznek megjelenítve, amelyeket a fényforrás nem támogat.",
-        "show_brightness_control": "Fényerő vezérlő",
-        "show_color_control": "Szín vezérlő",
-        "show_color_temp_control": "Színhőmérséklet vezérlő",
-        "use_light_color": "Fény szín használata"
+        "data": {
+          "show_brightness_control": "Fényerő vezérlő",
+          "show_color_control": "Szín vezérlő",
+          "show_color_temp_control": "Színhőmérséklet vezérlő",
+          "use_light_color": "Fény szín használata"
+        }
       },
       "lock": {
         "lock": "Zár",
@@ -48,61 +98,105 @@
         "unlock": "Nyit"
       },
       "media-player": {
-        "media_controls": "Média vezérlők",
-        "media_controls_list": {
-          "next": "Következő szám",
-          "on_off": "Ki/bekapcsolás",
-          "play_pause_stop": "Lejátszás/szünet/állj",
-          "previous": "Előző szám",
-          "repeat": "Ismétlés módja",
-          "shuffle": "Véletlen lejátszás"
+        "data": {
+          "media_controls": "Média vezérlők",
+          "show_volume_level": "Hangerő mutatása",
+          "use_media_artwork": "Média borító használata",
+          "use_media_info": "Média infó használata",
+          "volume_controls": "Hangerő vezérlők"
         },
-        "show_volume_level": "Hangerő mutatása",
-        "use_media_artwork": "Média borító használata",
-        "use_media_info": "Média infó használata",
-        "volume_controls": "Hangerő vezérlők",
-        "volume_controls_list": {
-          "volume_buttons": "Hangerő gombok",
-          "volume_mute": "Némítás",
-          "volume_set": "Hangerő szint"
+        "selector": {
+          "media_controls": {
+            "options": {
+              "next": "Következő szám",
+              "on_off": "Ki/bekapcsolás",
+              "play_pause_stop": "Lejátszás/szünet/állj",
+              "previous": "Előző szám",
+              "repeat": "Ismétlés módja",
+              "shuffle": "Véletlen lejátszás"
+            }
+          },
+          "volume_controls": {
+            "options": {
+              "volume_buttons": "Hangerő gombok",
+              "volume_mute": "Némítás",
+              "volume_set": "Hangerő szint"
+            }
+          }
         }
       },
       "number": {
-        "display_mode": "Megjelenítési mód",
-        "display_mode_list": {
-          "buttons": "Gombok",
-          "default": "Alepértelmezett (csúszka)",
-          "slider": "Csúszka"
+        "data": {
+          "display_mode": "Megjelenítési mód"
+        },
+        "selector": {
+          "display_mode": {
+            "options": {
+              "buttons": "Gombok",
+              "default": "Alepértelmezett (csúszka)",
+              "slider": "Csúszka"
+            }
+          }
         }
       },
       "template": {
-        "badge_color": "Jelvény szín",
-        "badge_icon": "Jelvény ikon",
-        "content": "Tartalom",
         "entity_extra": "Műveletek és sablonok használatakor",
-        "multiline_secondary": "Másodlagost több sorba?",
         "picture": "Kép (lecseréli az ikont)",
-        "primary": "Elsődleges információ",
-        "secondary": "Másodlagos információ"
+        "data": {
+          "badge_color": "Jelvény szín",
+          "badge_icon": "Jelvény ikon",
+          "primary": "Elsődleges információ",
+          "secondary": "Másodlagos információ",
+          "multiline_secondary": "Másodlagost több sorba?",
+          "content": "Tartalom"
+        }
       },
       "title": {
-        "subtitle": "Alcím",
-        "subtitle_tap_action": "Alcímre koppintáskor",
-        "title": "Fejléc",
-        "title_tap_action": "Fejlécre koppintáskor"
+        "data": {
+          "title": "Fejléc",
+          "subtitle": "Alcím",
+          "title_tap_action": "Fejlécre koppintáskor",
+          "subtitle_tap_action": "Alcímre koppintáskor"
+        }
       },
       "update": {
-        "show_buttons_control": "Vezérlő gombok"
+        "data": {
+          "show_buttons_control": "Vezérlő gombok"
+        }
       },
       "vacuum": {
-        "commands": "Utasítások",
-        "commands_list": {
-          "on_off": "Ki/Bekapcsolás"
+        "data": {
+          "commands": "Utasítások"
+        },
+        "selector": {
+          "commands": {
+            "options": {
+              "on_off": "Ki/Bekapcsolás"
+            }
+          }
         }
       },
       "weather": {
-        "show_conditions": "Állapotok",
-        "show_temperature": "Hőmérséklet"
+        "data": {
+          "show_conditions": "Állapotok",
+          "show_temperature": "Hőmérséklet"
+        }
+      },
+      "legacy-template": {
+        "data": {
+          "primary": "Elsődleges információ",
+          "secondary": "Másodlagos információ",
+          "badge_icon": "Jelvény ikon",
+          "badge_color": "Jelvény szín",
+          "multiline_secondary": "Másodlagost több sorba?"
+        }
+      }
+    },
+    "badge": {
+      "template": {
+        "data": {
+          "content": "Tartalom"
+        }
       }
     },
     "chip": {
@@ -133,43 +227,9 @@
       }
     },
     "form": {
-      "alignment_picker": {
-        "values": {
-          "center": "Közepe",
-          "default": "Alapértelmezett rendezés",
-          "end": "Vége",
-          "justify": "Sorkizárt",
-          "start": "Kezdete"
-        }
-      },
       "color_picker": {
         "values": {
           "default": "Alapértelmezett szín"
-        }
-      },
-      "icon_type_picker": {
-        "values": {
-          "default": "Alapértelmezett típus",
-          "entity-picture": "Entitás kép",
-          "icon": "Ikon",
-          "none": "Egyik sem"
-        }
-      },
-      "info_picker": {
-        "values": {
-          "default": "Alepértelmezett információ",
-          "last-changed": "Utoljára módosítva",
-          "last-updated": "Utoljára frissítve",
-          "name": "Név",
-          "none": "Egyik sem",
-          "state": "Állapot"
-        }
-      },
-      "layout_picker": {
-        "values": {
-          "default": "Alapértelmezet elrendezés",
-          "horizontal": "Vízszintes elrendezés",
-          "vertical": "Függőleges elrendezés"
         }
       }
     }

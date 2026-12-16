@@ -5,59 +5,135 @@
   "editor": {
     "badge": {
       "template": {
-        "area_helper": "Används i mallar",
-        "content": "Innehåll",
-        "entity_helper": "Används i mallar och interaktioner",
-        "label": "Etikett"
+        "data": {
+          "label": "Etikett",
+          "content": "Innehåll"
+        },
+        "data_description": {
+          "entity": "Används i mallar och interaktioner",
+          "area": "Används i mallar"
+        }
       }
     },
     "card": {
       "chips": {
-        "alignment": "Justering"
+        "data": {
+          "alignment": "Justering"
+        }
       },
       "climate": {
-        "hvac_modes": "HVAC-lägen",
-        "show_temperature_control": "Temperaturkontroll?"
+        "data": {
+          "hvac_modes": "HVAC-lägen",
+          "show_temperature_control": "Temperaturkontroll?"
+        }
       },
       "cover": {
-        "show_buttons_control": "Visa kontrollknappar?",
-        "show_position_control": "Visa positionskontroll?",
-        "show_tilt_position_control": "Visa lutningskontroll?"
+        "data": {
+          "show_buttons_control": "Visa kontrollknappar?",
+          "show_position_control": "Visa positionskontroll?",
+          "show_tilt_position_control": "Visa lutningskontroll?"
+        }
       },
       "empty": {
         "no_config_options": "Detta kort har inga konfigurationsalternativ."
       },
       "fan": {
-        "show_direction_control": "Riktningskontroll?",
-        "show_oscillate_control": "Kontroll för oscillera?",
-        "show_percentage_control": "Procentuell kontroll?"
+        "data": {
+          "show_direction_control": "Riktningskontroll?",
+          "show_oscillate_control": "Kontroll för oscillera?",
+          "show_percentage_control": "Procentuell kontroll?"
+        }
       },
       "generic": {
-        "area": "Område",
-        "collapsible_controls": "Dölj kontroller när enheten är av",
-        "color": "Färg",
-        "content_info": "Innehåll",
         "entity": "Entitet",
-        "fill_container": "Fyll container",
-        "icon_animation": "Animera ikonen när enheten är på?",
-        "icon_color": "Ikonens färg",
-        "icon_type": "Ikontyp",
-        "layout": "Layout",
-        "picture": "Bild",
-        "picture_helper": "Om det är inställt kommer den att ersätta ikonen.",
-        "primary_info": "Primär information",
-        "secondary_info": "Sekundär information",
-        "use_entity_picture": "Använd enhetens bild?"
+        "sections": {
+          "context": {
+            "name": "Kontext"
+          },
+          "content": {
+            "name": "Innehåll"
+          },
+          "features": {
+            "name": "Funktioner"
+          },
+          "interactions": {
+            "name": "Interaktioner"
+          },
+          "layout": {
+            "name": "Layout"
+          },
+          "badge": {
+            "name": "Märke"
+          }
+        },
+        "data": {
+          "color": "Färg",
+          "icon_color": "Ikonens färg",
+          "layout": "Layout",
+          "fill_container": "Fyll container",
+          "primary_info": "Primär information",
+          "secondary_info": "Sekundär information",
+          "icon_type": "Ikontyp",
+          "content_info": "Innehåll",
+          "use_entity_picture": "Använd enhetens bild?",
+          "collapsible_controls": "Dölj kontroller när enheten är av",
+          "icon_animation": "Animera ikonen när enheten är på?",
+          "picture": "Bild",
+          "area": "Område"
+        },
+        "data_description": {
+          "picture": "Om det är inställt kommer den att ersätta ikonen."
+        },
+        "selector": {
+          "layout": {
+            "options": {
+              "default": "Standard",
+              "horizontal": "Horisontell",
+              "vertical": "Vertikal"
+            }
+          },
+          "info": {
+            "options": {
+              "default": "Förvald information",
+              "last-changed": "Sist ändrad",
+              "last-updated": "Sist uppdaterad",
+              "name": "Namn",
+              "none": "Ingen",
+              "state": "Status"
+            }
+          },
+          "icon_type": {
+            "options": {
+              "default": "Standard typ",
+              "entity-picture": "Enhetsbild",
+              "icon": "Ikon",
+              "none": "Ingen"
+            }
+          },
+          "alignment": {
+            "options": {
+              "center": "Centrerad",
+              "default": "Standard (början)",
+              "end": "Slutet",
+              "justify": "Anpassa",
+              "start": "Starta"
+            }
+          }
+        }
       },
       "humidifier": {
-        "show_target_humidity_control": "Fuktkontroll?"
+        "data": {
+          "show_target_humidity_control": "Fuktkontroll?"
+        }
       },
       "light": {
         "incompatible_controls": "Kontroller som inte stöds av enheten kommer inte visas.",
-        "show_brightness_control": "Styr ljushet?",
-        "show_color_control": "Styr färg?",
-        "show_color_temp_control": "Färgtemperaturkontroll?",
-        "use_light_color": "Styr ljusets färg"
+        "data": {
+          "show_brightness_control": "Styr ljushet?",
+          "show_color_control": "Styr färg?",
+          "show_color_temp_control": "Färgtemperaturkontroll?",
+          "use_light_color": "Styr ljusets färg"
+        }
       },
       "lock": {
         "lock": "Lås",
@@ -65,72 +141,112 @@
         "unlock": "Lås upp"
       },
       "media-player": {
-        "media_controls": "Mediakontroller",
-        "media_controls_list": {
-          "next": "Nästa spår",
-          "on_off": "Slå på/av",
-          "play_pause_stop": "Spela/pausa/stoppa",
-          "previous": "Föregående spår",
-          "repeat": "Upprepa",
-          "shuffle": "Blanda"
+        "data": {
+          "media_controls": "Mediakontroller",
+          "show_volume_level": "Volymkontroll",
+          "use_media_artwork": "Visa mediaomslag",
+          "use_media_info": "Använd media information",
+          "volume_controls": "Volymkontroller"
         },
-        "show_volume_level": "Volymkontroll",
-        "use_media_artwork": "Visa mediaomslag",
-        "use_media_info": "Använd media information",
-        "volume_controls": "Volymkontroller",
-        "volume_controls_list": {
-          "volume_buttons": "Volymknappar",
-          "volume_mute": "Ljud av",
-          "volume_set": "Volymnivå"
+        "selector": {
+          "media_controls": {
+            "options": {
+              "next": "Nästa spår",
+              "on_off": "Slå på/av",
+              "play_pause_stop": "Spela/pausa/stoppa",
+              "previous": "Föregående spår",
+              "repeat": "Upprepa",
+              "shuffle": "Blanda"
+            }
+          },
+          "volume_controls": {
+            "options": {
+              "volume_buttons": "Volymknappar",
+              "volume_mute": "Ljud av",
+              "volume_set": "Volymnivå"
+            }
+          }
         }
       },
       "number": {
-        "display_mode": "Visningsläge",
-        "display_mode_list": {
-          "buttons": "Knappar",
-          "default": "Standard (skjutreglage)",
-          "slider": "Skjutreglage"
+        "data": {
+          "display_mode": "Visningsläge"
+        },
+        "selector": {
+          "display_mode": {
+            "options": {
+              "buttons": "Knappar",
+              "default": "Standard (skjutreglage)",
+              "slider": "Skjutreglage"
+            }
+          }
         }
       },
       "template": {
-        "area": "Område",
-        "area_helper": "Används i mallar och funktioner",
         "badge": "Emblem",
-        "badge_color": "Färg på märke",
-        "badge_icon": "Märke ikon",
-        "badge_text": "Emblem text",
-        "badge_text_helper": "Om det är inställt kommer den att ersätta ikonen.",
-        "content": "Innehåll",
         "entity_extra": "Används i mallar och åtgärder",
-        "entity_helper": "Används i mallar, interaktioner och funktioner",
-        "entity_helper_legacy": "Används i mallar och interaktioner",
-        "label": "Etikett",
         "layout": "Layout",
-        "multiline_secondary": "Tillåt sekundär information över flera rader",
-        "multiline_secondary_helper": "Kortet kan vara högre för att få plats med texten och kommer inte alltid att passa in i rutnätet.",
         "picture": "Bild (ersätter ikonen)",
-        "primary": "Primär information",
-        "secondary": "Sekundär information"
+        "data": {
+          "area": "Område",
+          "badge_color": "Färg på märke",
+          "badge_icon": "Märke ikon",
+          "badge_text": "Emblem text",
+          "primary": "Primär information",
+          "secondary": "Sekundär information",
+          "multiline_secondary": "Tillåt sekundär information över flera rader",
+          "content": "Innehåll"
+        },
+        "data_description": {
+          "area": "Används i mallar och funktioner",
+          "badge_text": "Om det är inställt kommer den att ersätta ikonen.",
+          "entity": "Används i mallar, interaktioner och funktioner",
+          "multiline_secondary": "Kortet kan vara högre för att få plats med texten och kommer inte alltid att passa in i rutnätet."
+        }
       },
       "title": {
-        "alignment": "Justering",
-        "subtitle": "Underrubrik",
-        "subtitle_tap_action": "Subtitle tap action",
-        "title": "Rubrik",
-        "title_tap_action": "Titel tryck åtgärd"
+        "data": {
+          "title": "Rubrik",
+          "subtitle": "Underrubrik",
+          "alignment": "Justering",
+          "title_tap_action": "Titel tryck åtgärd",
+          "subtitle_tap_action": "Subtitle tap action"
+        }
       },
       "update": {
-        "show_buttons_control": "Visa kontrollknappar?"
+        "data": {
+          "show_buttons_control": "Visa kontrollknappar?"
+        }
       },
       "vacuum": {
-        "commands": "Kommandon",
-        "commands_list": {
-          "on_off": "Slå av/på"
+        "data": {
+          "commands": "Kommandon"
+        },
+        "selector": {
+          "commands": {
+            "options": {
+              "on_off": "Slå av/på"
+            }
+          }
         }
       },
       "weather": {
-        "show_conditions": "Förhållanden?",
-        "show_temperature": "Temperatur?"
+        "data": {
+          "show_conditions": "Förhållanden?",
+          "show_temperature": "Temperatur?"
+        }
+      },
+      "legacy-template": {
+        "data": {
+          "primary": "Primär information",
+          "secondary": "Sekundär information",
+          "badge_icon": "Märke ikon",
+          "badge_color": "Färg på märke",
+          "multiline_secondary": "Tillåt sekundär information över flera rader"
+        },
+        "data_description": {
+          "entity": "Används i mallar och interaktioner"
+        }
       }
     },
     "chip": {
@@ -162,53 +278,11 @@
       }
     },
     "form": {
-      "alignment_picker": {
-        "values": {
-          "center": "Centrerad",
-          "default": "Standard (början)",
-          "end": "Slutet",
-          "justify": "Anpassa",
-          "start": "Starta"
-        }
-      },
       "color_picker": {
         "values": {
           "default": "Standardfärg"
         }
-      },
-      "icon_type_picker": {
-        "values": {
-          "default": "Standard typ",
-          "entity-picture": "Enhetsbild",
-          "icon": "Ikon",
-          "none": "Ingen"
-        }
-      },
-      "info_picker": {
-        "values": {
-          "default": "Förvald information",
-          "last-changed": "Sist ändrad",
-          "last-updated": "Sist uppdaterad",
-          "name": "Namn",
-          "none": "Ingen",
-          "state": "Status"
-        }
-      },
-      "layout_picker": {
-        "values": {
-          "default": "Standard",
-          "horizontal": "Horisontell",
-          "vertical": "Vertikal"
-        }
       }
-    },
-    "section": {
-      "badge": "Märke",
-      "content": "Innehåll",
-      "context": "Kontext",
-      "features": "Funktioner",
-      "interactions": "Interaktioner",
-      "layout": "Layout"
     }
   },
   "migration": {

@@ -3,11 +3,10 @@ import { customElement, state } from "lit/decorators.js";
 import memoizeOne from "memoize-one";
 import { assert } from "superstruct";
 import { LocalizeFunc, LovelaceCardEditor, fireEvent } from "../../ha";
-import setupCustomlocalize from "../../localize";
 import { computeActionsFormSchema } from "../../shared/config/actions-config";
 import { computeAppearanceFormSchema } from "../../shared/config/appearance-config";
 import { MushroomBaseElement } from "../../utils/base-element";
-import { GENERIC_LABELS } from "../../utils/form/generic-fields";
+import { editorTranslations } from "../../utils/form/editor-translations";
 import { HaFormSchema } from "../../utils/form/ha-form";
 import { NAME_SCHEMA } from "../../utils/form/name-schema";
 import {
@@ -17,47 +16,43 @@ import {
 } from "./climate-card-config";
 import { CLIMATE_CARD_EDITOR_NAME, CLIMATE_ENTITY_DOMAINS } from "./const";
 
-const CLIMATE_LABELS = ["hvac_modes", "show_temperature_control"] as string[];
-
-const computeSchema = memoizeOne(
-  (localize: LocalizeFunc, customLocalize: LocalizeFunc): HaFormSchema[] => [
-    {
-      name: "entity",
-      selector: { entity: { domain: CLIMATE_ENTITY_DOMAINS } },
-    },
-    NAME_SCHEMA,
-    {
-      name: "icon",
-      selector: { icon: {} },
-      context: { icon_entity: "entity" },
-    },
-    ...computeAppearanceFormSchema(customLocalize),
-    {
-      type: "grid",
-      name: "",
-      schema: [
-        {
-          name: "hvac_modes",
-          selector: {
-            select: {
-              options: HVAC_MODES.map((mode) => ({
-                value: mode,
-                label: localize(
-                  `component.climate.entity_component._.state.${mode}`
-                ),
-              })),
-              mode: "dropdown",
-              multiple: true,
-            },
+const computeSchema = memoizeOne((localize: LocalizeFunc): HaFormSchema[] => [
+  {
+    name: "entity",
+    selector: { entity: { domain: CLIMATE_ENTITY_DOMAINS } },
+  },
+  NAME_SCHEMA,
+  {
+    name: "icon",
+    selector: { icon: {} },
+    context: { icon_entity: "entity" },
+  },
+  ...computeAppearanceFormSchema(),
+  {
+    type: "grid",
+    name: "",
+    schema: [
+      {
+        name: "hvac_modes",
+        selector: {
+          select: {
+            options: HVAC_MODES.map((mode) => ({
+              value: mode,
+              label: localize(
+                `component.climate.entity_component._.state.${mode}`
+              ),
+            })),
+            mode: "dropdown",
+            multiple: true,
           },
         },
-        { name: "show_temperature_control", selector: { boolean: {} } },
-        { name: "collapsible_controls", selector: { boolean: {} } },
-      ],
-    },
-    ...computeActionsFormSchema(),
-  ]
-);
+      },
+      { name: "show_temperature_control", selector: { boolean: {} } },
+      { name: "collapsible_controls", selector: { boolean: {} } },
+    ],
+  },
+  ...computeActionsFormSchema(),
+]);
 
 @customElement(CLIMATE_CARD_EDITOR_NAME)
 export class ClimateCardEditor
@@ -71,34 +66,22 @@ export class ClimateCardEditor
     this._config = config;
   }
 
-  private _computeLabel = (schema: HaFormSchema) => {
-    const customLocalize = setupCustomlocalize(this.hass!);
-
-    if (GENERIC_LABELS.includes(schema.name)) {
-      return customLocalize(`editor.card.generic.${schema.name}`);
-    }
-    if (CLIMATE_LABELS.includes(schema.name)) {
-      return customLocalize(`editor.card.climate.${schema.name}`);
-    }
-    return this.hass!.localize(
-      `ui.panel.lovelace.editor.card.generic.${schema.name}`
-    );
-  };
+  private _translations = editorTranslations(() => this.hass, "card.climate");
 
   protected render() {
     if (!this.hass || !this._config) {
       return nothing;
     }
 
-    const customLocalize = setupCustomlocalize(this.hass);
-    const schema = computeSchema(this.hass!.localize, customLocalize);
+    const schema = computeSchema(this.hass!.localize);
 
     return html`
       <ha-form
         .hass=${this.hass}
         .data=${this._config}
         .schema=${schema}
-        .computeLabel=${this._computeLabel}
+        .computeLabel=${this._translations.computeLabel}
+        .localizeValue=${this._translations.localizeValue}
         @value-changed=${this._valueChanged}
       ></ha-form>
     `;

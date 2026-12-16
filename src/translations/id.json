@@ -5,43 +5,93 @@
   "editor": {
     "card": {
       "chips": {
-        "alignment": "Perataan"
+        "data": {
+          "alignment": "Perataan"
+        }
       },
       "climate": {
-        "hvac_modes": "Mode HVAC",
-        "show_temperature_control": "Kontrol suhu?"
+        "data": {
+          "hvac_modes": "Mode HVAC",
+          "show_temperature_control": "Kontrol suhu?"
+        }
       },
       "cover": {
-        "show_buttons_control": "Tombol kontrol?",
-        "show_position_control": "Kontrol posisi?",
-        "show_tilt_position_control": "Kontrol kemiringan?"
+        "data": {
+          "show_buttons_control": "Tombol kontrol?",
+          "show_position_control": "Kontrol posisi?",
+          "show_tilt_position_control": "Kontrol kemiringan?"
+        }
       },
       "fan": {
-        "show_oscillate_control": "Kontrol osilasi?",
-        "show_percentage_control": "Kontrol persentase?"
+        "data": {
+          "show_oscillate_control": "Kontrol osilasi?",
+          "show_percentage_control": "Kontrol persentase?"
+        }
       },
       "generic": {
-        "collapsible_controls": "Sembunyikan kontrol saat mati",
-        "color": "Warna",
-        "content_info": "Konten",
-        "fill_container": "Isi kontainer",
-        "icon_animation": "Animasikan ikon saat aktif?",
-        "icon_color": "Warna ikon",
-        "icon_type": "Tipe ikon",
-        "layout": "Tata letak",
-        "primary_info": "Informasi primer",
-        "secondary_info": "Informasi sekunder",
-        "use_entity_picture": "Gunakan gambar entitas?"
+        "data": {
+          "color": "Warna",
+          "icon_color": "Warna ikon",
+          "layout": "Tata letak",
+          "fill_container": "Isi kontainer",
+          "primary_info": "Informasi primer",
+          "secondary_info": "Informasi sekunder",
+          "icon_type": "Tipe ikon",
+          "content_info": "Konten",
+          "use_entity_picture": "Gunakan gambar entitas?",
+          "collapsible_controls": "Sembunyikan kontrol saat mati",
+          "icon_animation": "Animasikan ikon saat aktif?"
+        },
+        "selector": {
+          "layout": {
+            "options": {
+              "default": "Tata letak bawaan",
+              "horizontal": "Tata letak horizontal",
+              "vertical": "Tata letak vertikal"
+            }
+          },
+          "info": {
+            "options": {
+              "default": "Informasi bawaan",
+              "last-changed": "Terakhir Diubah",
+              "last-updated": "Terakhir Diperbarui",
+              "name": "Nama",
+              "none": "Tidak ada",
+              "state": "Status"
+            }
+          },
+          "icon_type": {
+            "options": {
+              "default": "Tipe bawaan",
+              "entity-picture": "Gambar entitas",
+              "icon": "Ikon",
+              "none": "Tidak ada"
+            }
+          },
+          "alignment": {
+            "options": {
+              "center": "Tengah",
+              "default": "Perataan bawaan",
+              "end": "Akhir",
+              "justify": "Rata kanan-kiri",
+              "start": "Awal"
+            }
+          }
+        }
       },
       "humidifier": {
-        "show_target_humidity_control": "Kontrol kelembapan?"
+        "data": {
+          "show_target_humidity_control": "Kontrol kelembapan?"
+        }
       },
       "light": {
         "incompatible_controls": "Beberapa kontrol mungkin tidak ditampilkan jika lampu Anda tidak mendukung fitur tersebut.",
-        "show_brightness_control": "Kontrol kecerahan?",
-        "show_color_control": "Kontrol warna?",
-        "show_color_temp_control": "Kontrol suhu warna?",
-        "use_light_color": "Gunakan warna lampu"
+        "data": {
+          "show_brightness_control": "Kontrol kecerahan?",
+          "show_color_control": "Kontrol warna?",
+          "show_color_temp_control": "Kontrol suhu warna?",
+          "use_light_color": "Gunakan warna lampu"
+        }
       },
       "lock": {
         "lock": "Kunci",
@@ -49,62 +99,106 @@
         "unlock": "Buka kunci"
       },
       "media-player": {
-        "media_controls": "Kontrol media",
-        "media_controls_list": {
-          "next": "Lagu berikutnya",
-          "on_off": "Nyalakan/Matikan",
-          "play_pause_stop": "Putar/jeda/stop",
-          "previous": "Lagu sebelumnya",
-          "repeat": "Mode pengulangan",
-          "shuffle": "Acak"
+        "data": {
+          "media_controls": "Kontrol media",
+          "show_volume_level": "Tampilkan level volume",
+          "use_media_artwork": "Gunakan gambar seni media",
+          "use_media_info": "Gunakan info media",
+          "volume_controls": "Kontrol volume"
         },
-        "show_volume_level": "Tampilkan level volume",
-        "use_media_artwork": "Gunakan gambar seni media",
-        "use_media_info": "Gunakan info media",
-        "volume_controls": "Kontrol volume",
-        "volume_controls_list": {
-          "volume_buttons": "Tombol volume",
-          "volume_mute": "Bisukan",
-          "volume_set": "Level volume"
+        "selector": {
+          "media_controls": {
+            "options": {
+              "next": "Lagu berikutnya",
+              "on_off": "Nyalakan/Matikan",
+              "play_pause_stop": "Putar/jeda/stop",
+              "previous": "Lagu sebelumnya",
+              "repeat": "Mode pengulangan",
+              "shuffle": "Acak"
+            }
+          },
+          "volume_controls": {
+            "options": {
+              "volume_buttons": "Tombol volume",
+              "volume_mute": "Bisukan",
+              "volume_set": "Level volume"
+            }
+          }
         }
       },
       "number": {
-        "display_mode": "Mode Tampilan",
-        "display_mode_list": {
-          "buttons": "Tombol",
-          "default": "Bawaan (geser)",
-          "slider": "Geser"
+        "data": {
+          "display_mode": "Mode Tampilan"
+        },
+        "selector": {
+          "display_mode": {
+            "options": {
+              "buttons": "Tombol",
+              "default": "Bawaan (geser)",
+              "slider": "Geser"
+            }
+          }
         }
       },
       "template": {
-        "badge_color": "Warna lencana",
-        "badge_icon": "Ikon lencana",
-        "content": "Konten",
         "entity_extra": "Digunakan dalam templat dan tindakan",
-        "label": "Label",
-        "multiline_secondary": "Info sekunder multibaris?",
         "picture": "Gambar (akan menggantikan ikon)",
-        "primary": "Informasi primer",
-        "secondary": "Informasi sekunder"
+        "data": {
+          "badge_color": "Warna lencana",
+          "badge_icon": "Ikon lencana",
+          "primary": "Informasi primer",
+          "secondary": "Informasi sekunder",
+          "multiline_secondary": "Info sekunder multibaris?",
+          "content": "Konten"
+        }
       },
       "title": {
-        "subtitle": "Subjudul",
-        "subtitle_tap_action": "Tindakan ketuk subjudul",
-        "title": "Judul",
-        "title_tap_action": "Tindakan ketuk judul"
+        "data": {
+          "title": "Judul",
+          "subtitle": "Subjudul",
+          "title_tap_action": "Tindakan ketuk judul",
+          "subtitle_tap_action": "Tindakan ketuk subjudul"
+        }
       },
       "update": {
-        "show_buttons_control": "Tombol kontrol?"
+        "data": {
+          "show_buttons_control": "Tombol kontrol?"
+        }
       },
       "vacuum": {
-        "commands": "Perintah",
-        "commands_list": {
-          "on_off": "Nyalakan/Matikan"
+        "data": {
+          "commands": "Perintah"
+        },
+        "selector": {
+          "commands": {
+            "options": {
+              "on_off": "Nyalakan/Matikan"
+            }
+          }
         }
       },
       "weather": {
-        "show_conditions": "Kondisi?",
-        "show_temperature": "Suhu?"
+        "data": {
+          "show_conditions": "Kondisi?",
+          "show_temperature": "Suhu?"
+        }
+      },
+      "legacy-template": {
+        "data": {
+          "primary": "Informasi primer",
+          "secondary": "Informasi sekunder",
+          "badge_icon": "Ikon lencana",
+          "badge_color": "Warna lencana",
+          "multiline_secondary": "Info sekunder multibaris?"
+        }
+      }
+    },
+    "badge": {
+      "template": {
+        "data": {
+          "label": "Label",
+          "content": "Konten"
+        }
       }
     },
     "chip": {
@@ -135,43 +229,9 @@
       }
     },
     "form": {
-      "alignment_picker": {
-        "values": {
-          "center": "Tengah",
-          "default": "Perataan bawaan",
-          "end": "Akhir",
-          "justify": "Rata kanan-kiri",
-          "start": "Awal"
-        }
-      },
       "color_picker": {
         "values": {
           "default": "Warna bawaan"
-        }
-      },
-      "icon_type_picker": {
-        "values": {
-          "default": "Tipe bawaan",
-          "entity-picture": "Gambar entitas",
-          "icon": "Ikon",
-          "none": "Tidak ada"
-        }
-      },
-      "info_picker": {
-        "values": {
-          "default": "Informasi bawaan",
-          "last-changed": "Terakhir Diubah",
-          "last-updated": "Terakhir Diperbarui",
-          "name": "Nama",
-          "none": "Tidak ada",
-          "state": "Status"
-        }
-      },
-      "layout_picker": {
-        "values": {
-          "default": "Tata letak bawaan",
-          "horizontal": "Tata letak horizontal",
-          "vertical": "Tata letak vertikal"
         }
       }
     }
