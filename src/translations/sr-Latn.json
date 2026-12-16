@@ -45,8 +45,8 @@
         "layout": "Raspored",
         "picture": "Slika",
         "picture_helper": "Ako je podešeno, zameniće ikonu.",
-        "primary_info": "Primarne informacije",
-        "secondary_info": "Sekundarne informacije",
+        "primary_info": "Osnovne informacije",
+        "secondary_info": "Dodatne informacije",
         "use_entity_picture": "Koristi sliku entiteta?"
       },
       "humidifier": {
