@@ -190,11 +190,16 @@ export class MushroomTemplateCardEditor
   );
 
   private _featuresSchema = memoizeOne(
-    (vertical: boolean, supportsFeaturesSelector: boolean) =>
+    (supportsFeaturesSelector: boolean) =>
       [
         {
           name: "features_position",
           required: true,
+          visible: {
+            field: "content_layout",
+            operator: "not_eq",
+            value: "vertical",
+          },
           selector: {
             select: {
               mode: "box",
@@ -210,7 +215,6 @@ export class MushroomTemplateCardEditor
                   src_dark: `/static/images/form/tile_features_position_${value}_dark.svg`,
                   flip_rtl: true,
                 },
-                disabled: vertical && value === "inline",
               })),
             },
           },
@@ -267,10 +271,7 @@ export class MushroomTemplateCardEditor
 
     const supportsFeaturesSelector = this._supportsFeaturesSelector;
 
-    const featuresSchema = this._featuresSchema(
-      data.content_layout === "vertical",
-      supportsFeaturesSelector
-    );
+    const featuresSchema = this._featuresSchema(supportsFeaturesSelector);
 
     const featureContext = this._featureContext(this._config);
 
