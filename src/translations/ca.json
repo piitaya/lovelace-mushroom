@@ -3,6 +3,14 @@
     "not_found": "No s'ha trobat l'entitat"
   },
   "editor": {
+    "badge": {
+      "template": {
+        "data": {
+          "content": "Contingut",
+          "label": "Etiqueta"
+        }
+      }
+    },
     "card": {
       "alarm-control-panel": {
         "data": {
@@ -11,11 +19,11 @@
         "selector": {
           "states": {
             "options": {
-              "armed_home": "Activa, a casa",
               "armed_away": "Activa, a fora",
+              "armed_custom_bypass": "Bypass personalitzat",
+              "armed_home": "Activa, a casa",
               "armed_night": "Activa, nit",
-              "armed_vacation": "Activa, mode vacances",
-              "armed_custom_bypass": "Bypass personalitzat"
+              "armed_vacation": "Activa, mode vacances"
             }
           }
         }
@@ -34,11 +42,11 @@
           "hvac_modes": {
             "options": {
               "auto": "Auto",
-              "heat_cool": "Escalfa/Refreda",
-              "heat": "Escalfa",
               "cool": "Refreda",
               "dry": "Asseca",
               "fan_only": "Només ventilador",
+              "heat": "Escalfa",
+              "heat_cool": "Escalfa/Refreda",
               "off": "OFF"
             }
           }
@@ -59,24 +67,34 @@
       },
       "generic": {
         "data": {
+          "collapsible_controls": "Amaga els controls en desactivar",
           "color": "Color",
-          "icon_color": "Color d'icona",
-          "layout": "Distribució",
+          "content_info": "Contingut",
           "fill_container": "Emplena el contenidor",
+          "icon_animation": "Animar icona en activar?",
+          "icon_color": "Color d'icona",
+          "icon_type": "Tipus d'icona",
+          "layout": "Distribució",
           "primary_info": "Informació primaria",
           "secondary_info": "Informació secundaria",
-          "icon_type": "Tipus d'icona",
-          "content_info": "Contingut",
-          "use_entity_picture": "Fer servir la imatge de l'entitat?",
-          "collapsible_controls": "Amaga els controls en desactivar",
-          "icon_animation": "Animar icona en activar?"
+          "use_entity_picture": "Fer servir la imatge de l'entitat?"
         },
         "selector": {
-          "layout": {
+          "alignment": {
             "options": {
-              "default": "Distribució per defecte",
-              "horizontal": "Distribució horitzontal",
-              "vertical": "Distribució vertical"
+              "center": "Centre",
+              "default": "Alineació per defecte",
+              "end": "Final",
+              "justify": "Justifica",
+              "start": "Inici"
+            }
+          },
+          "icon_type": {
+            "options": {
+              "default": "Tipus per defecte",
+              "entity-picture": "Entitat d'imatge",
+              "icon": "Icona",
+              "none": "Cap"
             }
           },
           "info": {
@@ -89,21 +107,11 @@
               "state": "Estat"
             }
           },
-          "icon_type": {
+          "layout": {
             "options": {
-              "default": "Tipus per defecte",
-              "entity-picture": "Entitat d'imatge",
-              "icon": "Icona",
-              "none": "Cap"
-            }
-          },
-          "alignment": {
-            "options": {
-              "center": "Centre",
-              "default": "Alineació per defecte",
-              "end": "Final",
-              "justify": "Justifica",
-              "start": "Inici"
+              "default": "Distribució per defecte",
+              "horizontal": "Distribució horitzontal",
+              "vertical": "Distribució vertical"
             }
           }
         }
@@ -111,6 +119,15 @@
       "humidifier": {
         "data": {
           "show_target_humidity_control": "Control d'humitat?"
+        }
+      },
+      "legacy-template": {
+        "data": {
+          "badge_color": "Color de la insígnia",
+          "badge_icon": "Icona de la insígnia",
+          "multiline_secondary": "Secundaria en varies línies?",
+          "primary": "Informació primaria",
+          "secondary": "Informació secundaria"
         }
       },
       "light": {
@@ -172,15 +189,15 @@
         "data": {
           "badge_color": "Color de la insígnia",
           "badge_icon": "Icona de la insígnia",
-          "primary": "Informació primaria",
-          "secondary": "Informació secundaria",
-          "multiline_secondary": "Secundaria en varies línies?",
           "content": "Contingut",
           "content_layout": "Disseny de contingut",
           "features_position": "Posició dels extres",
-          "icon_tap_action": "Comportament en tocar la icona",
+          "icon_double_tap_action": "Comportament del doble clic d'icona",
           "icon_hold_action": "Comportament en mantenir la icona premuda",
-          "icon_double_tap_action": "Comportament del doble clic d'icona"
+          "icon_tap_action": "Comportament en tocar la icona",
+          "multiline_secondary": "Secundaria en varies línies?",
+          "primary": "Informació primaria",
+          "secondary": "Informació secundaria"
         },
         "selector": {
           "content_layout": {
@@ -203,10 +220,10 @@
       },
       "title": {
         "data": {
-          "title": "Títol",
           "subtitle": "Subtítol",
-          "title_tap_action": "Acció en tocar el títol",
-          "subtitle_tap_action": "Acció en tocar el subtítol"
+          "subtitle_tap_action": "Acció en tocar el subtítol",
+          "title": "Títol",
+          "title_tap_action": "Acció en tocar el títol"
         }
       },
       "update": {
@@ -221,12 +238,12 @@
         "selector": {
           "commands": {
             "options": {
-              "on_off": "Engegar/Apagar",
-              "start_pause": "Inicia/pausa",
-              "stop": "Atura",
-              "locate": "Localitza",
               "clean_spot": "Neteja zona",
-              "return_home": "Torna a casa"
+              "locate": "Localitza",
+              "on_off": "Engegar/Apagar",
+              "return_home": "Torna a casa",
+              "start_pause": "Inicia/pausa",
+              "stop": "Atura"
             }
           }
         }
@@ -235,23 +252,6 @@
         "data": {
           "show_conditions": "Condicions?",
           "show_temperature": "Temperatura?"
-        }
-      },
-      "legacy-template": {
-        "data": {
-          "primary": "Informació primaria",
-          "secondary": "Informació secundaria",
-          "badge_icon": "Icona de la insígnia",
-          "badge_color": "Color de la insígnia",
-          "multiline_secondary": "Secundaria en varies línies?"
-        }
-      }
-    },
-    "badge": {
-      "template": {
-        "data": {
-          "label": "Etiqueta",
-          "content": "Contingut"
         }
       }
     },

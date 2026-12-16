@@ -3,6 +3,14 @@
     "not_found": "لم يتم العثور على الكيان"
   },
   "editor": {
+    "badge": {
+      "template": {
+        "data": {
+          "content": "المحتوى",
+          "label": "التسمية"
+        }
+      }
+    },
     "card": {
       "alarm-control-panel": {
         "data": {
@@ -11,11 +19,11 @@
         "selector": {
           "states": {
             "options": {
-              "armed_home": "تفعيل (وضع المنزل)",
               "armed_away": "تفعيل (وضع المغادرة)",
+              "armed_custom_bypass": "تجاوز مخصص",
+              "armed_home": "تفعيل (وضع المنزل)",
               "armed_night": "تفعيل بالليل",
-              "armed_vacation": "Arm vacation",
-              "armed_custom_bypass": "تجاوز مخصص"
+              "armed_vacation": "Arm vacation"
             }
           }
         }
@@ -50,24 +58,34 @@
       },
       "generic": {
         "data": {
+          "collapsible_controls": "تصغير عناصر التحكم عند الإيقاف",
           "color": "اللون",
-          "icon_color": "لون الأيقونة",
-          "layout": "التخطيط",
+          "content_info": "المحتوى",
           "fill_container": "ملئ الحاوية",
+          "icon_animation": "تحريك الرمز عندما يكون نشطًا؟",
+          "icon_color": "لون الأيقونة",
+          "icon_type": "نوع الأيقونة",
+          "layout": "التخطيط",
           "primary_info": "المعلومات الأساسية",
           "secondary_info": "المعلومات الفرعية",
-          "icon_type": "نوع الأيقونة",
-          "content_info": "المحتوى",
-          "use_entity_picture": "استخدم صورة الكيان؟",
-          "collapsible_controls": "تصغير عناصر التحكم عند الإيقاف",
-          "icon_animation": "تحريك الرمز عندما يكون نشطًا؟"
+          "use_entity_picture": "استخدم صورة الكيان؟"
         },
         "selector": {
-          "layout": {
+          "alignment": {
             "options": {
-              "default": "تخطيط افتراضي",
-              "horizontal": "تخطيط أفقي",
-              "vertical": "تخطيط رأسي"
+              "center": "توسيط",
+              "default": "المحاذاة الافتراضية",
+              "end": "نهاية",
+              "justify": "مساواة",
+              "start": "بداية"
+            }
+          },
+          "icon_type": {
+            "options": {
+              "default": "النوع افتراضي",
+              "entity-picture": "صورة الكيان",
+              "icon": "أيقونة",
+              "none": "لا شئ"
             }
           },
           "info": {
@@ -80,21 +98,11 @@
               "state": "الحالة"
             }
           },
-          "icon_type": {
+          "layout": {
             "options": {
-              "default": "النوع افتراضي",
-              "entity-picture": "صورة الكيان",
-              "icon": "أيقونة",
-              "none": "لا شئ"
-            }
-          },
-          "alignment": {
-            "options": {
-              "center": "توسيط",
-              "default": "المحاذاة الافتراضية",
-              "end": "نهاية",
-              "justify": "مساواة",
-              "start": "بداية"
+              "default": "تخطيط افتراضي",
+              "horizontal": "تخطيط أفقي",
+              "vertical": "تخطيط رأسي"
             }
           }
         }
@@ -102,6 +110,15 @@
       "humidifier": {
         "data": {
           "show_target_humidity_control": "التحكم في الرطوبة؟?"
+        }
+      },
+      "legacy-template": {
+        "data": {
+          "badge_color": "لون الشارة",
+          "badge_icon": "أيقونة الشارة",
+          "multiline_secondary": "متعدد الأسطر الثانوية؟",
+          "primary": "المعلومات الأساسية",
+          "secondary": "المعلومات الثانوية"
         }
       },
       "light": {
@@ -163,15 +180,15 @@
         "data": {
           "badge_color": "لون الشارة",
           "badge_icon": "أيقونة الشارة",
-          "primary": "المعلومات الأساسية",
-          "secondary": "المعلومات الثانوية",
-          "multiline_secondary": "متعدد الأسطر الثانوية؟",
           "content": "المحتوى",
           "content_layout": "تخطيط المحتوى",
           "features_position": "موضع الميزات",
-          "icon_tap_action": "سلوك النقر على الأيقونة",
+          "icon_double_tap_action": "سلوك النقر المزدوج للأيقونة",
           "icon_hold_action": "سلوك النقر المطول للأيقونة",
-          "icon_double_tap_action": "سلوك النقر المزدوج للأيقونة"
+          "icon_tap_action": "سلوك النقر على الأيقونة",
+          "multiline_secondary": "متعدد الأسطر الثانوية؟",
+          "primary": "المعلومات الأساسية",
+          "secondary": "المعلومات الثانوية"
         },
         "selector": {
           "content_layout": {
@@ -194,10 +211,10 @@
       },
       "title": {
         "data": {
-          "title": "العنوان",
           "subtitle": "العنوان الفرعي",
-          "title_tap_action": "إجراء النقر على العنوان",
-          "subtitle_tap_action": "إجراء النقر على العنوان الفرعي"
+          "subtitle_tap_action": "إجراء النقر على العنوان الفرعي",
+          "title": "العنوان",
+          "title_tap_action": "إجراء النقر على العنوان"
         }
       },
       "update": {
@@ -212,12 +229,12 @@
         "selector": {
           "commands": {
             "options": {
-              "on_off": "تشغيل/إيقاف",
-              "start_pause": "بدء/إيقاف مؤقت",
-              "stop": "إيقاف",
-              "locate": "تحديد الموقع",
               "clean_spot": "بقعة نظيفة",
-              "return_home": "العودة للرئيسية"
+              "locate": "تحديد الموقع",
+              "on_off": "تشغيل/إيقاف",
+              "return_home": "العودة للرئيسية",
+              "start_pause": "بدء/إيقاف مؤقت",
+              "stop": "إيقاف"
             }
           }
         }
@@ -226,23 +243,6 @@
         "data": {
           "show_conditions": "الأحوال الجوية؟",
           "show_temperature": "الطقس؟"
-        }
-      },
-      "legacy-template": {
-        "data": {
-          "primary": "المعلومات الأساسية",
-          "secondary": "المعلومات الثانوية",
-          "badge_icon": "أيقونة الشارة",
-          "badge_color": "لون الشارة",
-          "multiline_secondary": "متعدد الأسطر الثانوية؟"
-        }
-      }
-    },
-    "badge": {
-      "template": {
-        "data": {
-          "label": "التسمية",
-          "content": "المحتوى"
         }
       }
     },

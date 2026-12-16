@@ -3,6 +3,14 @@
     "not_found": "Entità non trovata"
   },
   "editor": {
+    "badge": {
+      "template": {
+        "data": {
+          "content": "Contenuto",
+          "label": "Etichetta"
+        }
+      }
+    },
     "card": {
       "alarm-control-panel": {
         "data": {
@@ -11,11 +19,11 @@
         "selector": {
           "states": {
             "options": {
-              "armed_home": "Attiva in casa",
               "armed_away": "Attiva fuori casa",
+              "armed_custom_bypass": "Esclusione personalizzata",
+              "armed_home": "Attiva in casa",
               "armed_night": "Attiva notte",
-              "armed_vacation": "Attiva in vacanza",
-              "armed_custom_bypass": "Esclusione personalizzata"
+              "armed_vacation": "Attiva in vacanza"
             }
           }
         }
@@ -34,11 +42,11 @@
           "hvac_modes": {
             "options": {
               "auto": "Automatico",
-              "heat_cool": "Caldo/Freddo",
-              "heat": "Riscaldamento",
               "cool": "Freddo",
               "dry": "Deumidificazione",
               "fan_only": "Ventilazione",
+              "heat": "Riscaldamento",
+              "heat_cool": "Caldo/Freddo",
               "off": "Spento"
             }
           }
@@ -59,24 +67,34 @@
       },
       "generic": {
         "data": {
+          "collapsible_controls": "Nascondi i controlli quando spento",
           "color": "Colore",
-          "icon_color": "Colore dell'icona",
-          "layout": "Disposizione",
+          "content_info": "Contenuto",
           "fill_container": "Riempi il contenitore",
+          "icon_animation": "Anima l'icona quando attiva",
+          "icon_color": "Colore dell'icona",
+          "icon_type": "Tipo icona",
+          "layout": "Disposizione",
           "primary_info": "Informazione primaria",
           "secondary_info": "Informazione secondaria",
-          "icon_type": "Tipo icona",
-          "content_info": "Contenuto",
-          "use_entity_picture": "Usa l'immagine dell'entità",
-          "collapsible_controls": "Nascondi i controlli quando spento",
-          "icon_animation": "Anima l'icona quando attiva"
+          "use_entity_picture": "Usa l'immagine dell'entità"
         },
         "selector": {
-          "layout": {
+          "alignment": {
             "options": {
-              "default": "Disposizione predefinita",
-              "horizontal": "Disposizione orizzontale",
-              "vertical": "Disposizione verticale"
+              "center": "Centro",
+              "default": "Allineamento predefinito",
+              "end": "Fine",
+              "justify": "Giustificato",
+              "start": "Inizio"
+            }
+          },
+          "icon_type": {
+            "options": {
+              "default": "Tipo predefinito",
+              "entity-picture": "Immagine dell'entità",
+              "icon": "Icona",
+              "none": "Nessuna"
             }
           },
           "info": {
@@ -89,21 +107,11 @@
               "state": "Stato"
             }
           },
-          "icon_type": {
+          "layout": {
             "options": {
-              "default": "Tipo predefinito",
-              "entity-picture": "Immagine dell'entità",
-              "icon": "Icona",
-              "none": "Nessuna"
-            }
-          },
-          "alignment": {
-            "options": {
-              "center": "Centro",
-              "default": "Allineamento predefinito",
-              "end": "Fine",
-              "justify": "Giustificato",
-              "start": "Inizio"
+              "default": "Disposizione predefinita",
+              "horizontal": "Disposizione orizzontale",
+              "vertical": "Disposizione verticale"
             }
           }
         }
@@ -111,6 +119,15 @@
       "humidifier": {
         "data": {
           "show_target_humidity_control": "Controllo umidità"
+        }
+      },
+      "legacy-template": {
+        "data": {
+          "badge_color": "Colore del badge",
+          "badge_icon": "Icona del badge",
+          "multiline_secondary": "Abilita frasi multilinea",
+          "primary": "Informazione primaria",
+          "secondary": "Informazione secondaria"
         }
       },
       "light": {
@@ -172,15 +189,15 @@
         "data": {
           "badge_color": "Colore del badge",
           "badge_icon": "Icona del badge",
-          "primary": "Informazione primaria",
-          "secondary": "Informazione secondaria",
-          "multiline_secondary": "Abilita frasi multilinea",
           "content": "Contenuto",
           "content_layout": "Disposizione del contenuto",
           "features_position": "Posizione delle funzionalità",
-          "icon_tap_action": "Al tocco dell'icona",
+          "icon_double_tap_action": "Al doppio tocco sull'icona",
           "icon_hold_action": "Alla pressione prolungata dell'icona",
-          "icon_double_tap_action": "Al doppio tocco sull'icona"
+          "icon_tap_action": "Al tocco dell'icona",
+          "multiline_secondary": "Abilita frasi multilinea",
+          "primary": "Informazione primaria",
+          "secondary": "Informazione secondaria"
         },
         "selector": {
           "content_layout": {
@@ -203,10 +220,10 @@
       },
       "title": {
         "data": {
-          "title": "Titolo",
           "subtitle": "Sottotitolo",
-          "title_tap_action": "Azione di tap sul titolo",
-          "subtitle_tap_action": "Azione di tap sul sottotitolo"
+          "subtitle_tap_action": "Azione di tap sul sottotitolo",
+          "title": "Titolo",
+          "title_tap_action": "Azione di tap sul titolo"
         }
       },
       "update": {
@@ -221,12 +238,12 @@
         "selector": {
           "commands": {
             "options": {
-              "on_off": "Accendi/Spegni",
-              "start_pause": "Avvio/Pausa",
-              "stop": "Arresta",
-              "locate": "Individua",
               "clean_spot": "Pulizia localizzata",
-              "return_home": "Ritorna alla base"
+              "locate": "Individua",
+              "on_off": "Accendi/Spegni",
+              "return_home": "Ritorna alla base",
+              "start_pause": "Avvio/Pausa",
+              "stop": "Arresta"
             }
           }
         }
@@ -235,23 +252,6 @@
         "data": {
           "show_conditions": "Condizioni",
           "show_temperature": "Temperatura"
-        }
-      },
-      "legacy-template": {
-        "data": {
-          "primary": "Informazione primaria",
-          "secondary": "Informazione secondaria",
-          "badge_icon": "Icona del badge",
-          "badge_color": "Colore del badge",
-          "multiline_secondary": "Abilita frasi multilinea"
-        }
-      }
-    },
-    "badge": {
-      "template": {
-        "data": {
-          "label": "Etichetta",
-          "content": "Contenuto"
         }
       }
     },

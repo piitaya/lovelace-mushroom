@@ -6,12 +6,12 @@
     "badge": {
       "template": {
         "data": {
-          "label": "标签",
-          "content": "内容"
+          "content": "内容",
+          "label": "标签"
         },
         "data_description": {
-          "entity": "适用于模板与交互",
-          "area": "适用于模板"
+          "area": "适用于模板",
+          "entity": "适用于模板与交互"
         }
       }
     },
@@ -23,11 +23,11 @@
         "selector": {
           "states": {
             "options": {
-              "armed_home": "在家警戒",
               "armed_away": "离家警戒",
+              "armed_custom_bypass": "自定义旁路",
+              "armed_home": "在家警戒",
               "armed_night": "夜间警戒",
-              "armed_vacation": "度假警戒",
-              "armed_custom_bypass": "自定义旁路"
+              "armed_vacation": "度假警戒"
             }
           }
         }
@@ -46,11 +46,11 @@
           "hvac_modes": {
             "options": {
               "auto": "自动",
-              "heat_cool": "制热/制冷",
-              "heat": "制热",
               "cool": "制冷",
               "dry": "除湿",
               "fan_only": "仅送风",
+              "heat": "制热",
+              "heat_cool": "制热/制冷",
               "off": "关闭"
             }
           }
@@ -74,12 +74,33 @@
         }
       },
       "generic": {
+        "data": {
+          "area": "区域",
+          "collapsible_controls": "关闭时隐藏控制器",
+          "color": "颜色",
+          "content_info": "内容",
+          "fill_container": "填满容器",
+          "icon_animation": "激活时使用动态图标?",
+          "icon_color": "图标颜色",
+          "icon_type": "图标类型",
+          "layout": "布局",
+          "picture": "图片",
+          "primary_info": "首要信息",
+          "secondary_info": "次要信息",
+          "use_entity_picture": "使用实体图片?"
+        },
+        "data_description": {
+          "picture": "若已设置，将覆盖当前图标。"
+        },
         "sections": {
-          "context": {
-            "name": "关联信息"
+          "badge": {
+            "name": "角标"
           },
           "content": {
             "name": "内容"
+          },
+          "context": {
+            "name": "关联信息"
           },
           "features": {
             "name": "功能"
@@ -89,35 +110,24 @@
           },
           "layout": {
             "name": "布局"
-          },
-          "badge": {
-            "name": "角标"
           }
         },
-        "data": {
-          "color": "颜色",
-          "icon_color": "图标颜色",
-          "layout": "布局",
-          "fill_container": "填满容器",
-          "primary_info": "首要信息",
-          "secondary_info": "次要信息",
-          "icon_type": "图标类型",
-          "content_info": "内容",
-          "use_entity_picture": "使用实体图片?",
-          "collapsible_controls": "关闭时隐藏控制器",
-          "icon_animation": "激活时使用动态图标?",
-          "picture": "图片",
-          "area": "区域"
-        },
-        "data_description": {
-          "picture": "若已设置，将覆盖当前图标。"
-        },
         "selector": {
-          "layout": {
+          "alignment": {
             "options": {
-              "default": "默认布局",
-              "horizontal": "水平布局",
-              "vertical": "垂直布局"
+              "center": "居中对齐",
+              "default": "默认",
+              "end": "右对齐",
+              "justify": "两端对齐",
+              "start": "左对齐"
+            }
+          },
+          "icon_type": {
+            "options": {
+              "default": "默认类型",
+              "entity-picture": "实体图片",
+              "icon": "图标",
+              "none": "无"
             }
           },
           "info": {
@@ -130,21 +140,11 @@
               "state": "状态"
             }
           },
-          "icon_type": {
+          "layout": {
             "options": {
-              "default": "默认类型",
-              "entity-picture": "实体图片",
-              "icon": "图标",
-              "none": "无"
-            }
-          },
-          "alignment": {
-            "options": {
-              "center": "居中对齐",
-              "default": "默认",
-              "end": "右对齐",
-              "justify": "两端对齐",
-              "start": "左对齐"
+              "default": "默认布局",
+              "horizontal": "水平布局",
+              "vertical": "垂直布局"
             }
           }
         }
@@ -152,6 +152,18 @@
       "humidifier": {
         "data": {
           "show_target_humidity_control": "湿度控制?"
+        }
+      },
+      "legacy-template": {
+        "data": {
+          "badge_color": "徽标颜色",
+          "badge_icon": "徽标图标",
+          "multiline_secondary": "支持多行次要信息",
+          "primary": "首要信息",
+          "secondary": "次要信息"
+        },
+        "data_description": {
+          "entity": "适用于模板与交互"
         }
       },
       "light": {
@@ -215,15 +227,15 @@
           "badge_color": "徽标颜色",
           "badge_icon": "徽标图标",
           "badge_text": "徽章文字",
-          "primary": "首要信息",
-          "secondary": "次要信息",
-          "multiline_secondary": "支持多行次要信息",
           "content": "内容",
           "content_layout": "内容布局",
           "features_position": "功能位置",
-          "icon_tap_action": "图标点击行为",
+          "icon_double_tap_action": "图标双击行为",
           "icon_hold_action": "图标按住行为",
-          "icon_double_tap_action": "图标双击行为"
+          "icon_tap_action": "图标点击行为",
+          "multiline_secondary": "支持多行次要信息",
+          "primary": "首要信息",
+          "secondary": "次要信息"
         },
         "data_description": {
           "area": "用于模板和功能中",
@@ -252,11 +264,11 @@
       },
       "title": {
         "data": {
-          "title": "标题",
-          "subtitle": "子标题",
           "alignment": "路线排列",
-          "title_tap_action": "标题点击动作",
-          "subtitle_tap_action": "子标题点击动作"
+          "subtitle": "子标题",
+          "subtitle_tap_action": "子标题点击动作",
+          "title": "标题",
+          "title_tap_action": "标题点击动作"
         }
       },
       "update": {
@@ -271,12 +283,12 @@
         "selector": {
           "commands": {
             "options": {
-              "on_off": "开/关",
-              "start_pause": "启动/暂停",
-              "stop": "停止",
-              "locate": "定位",
               "clean_spot": "清理污渍",
-              "return_home": "返回基站"
+              "locate": "定位",
+              "on_off": "开/关",
+              "return_home": "返回基站",
+              "start_pause": "启动/暂停",
+              "stop": "停止"
             }
           }
         }
@@ -285,18 +297,6 @@
         "data": {
           "show_conditions": "条件?",
           "show_temperature": "温度?"
-        }
-      },
-      "legacy-template": {
-        "data": {
-          "primary": "首要信息",
-          "secondary": "次要信息",
-          "badge_icon": "徽标图标",
-          "badge_color": "徽标颜色",
-          "multiline_secondary": "支持多行次要信息"
-        },
-        "data_description": {
-          "entity": "适用于模板与交互"
         }
       }
     },

@@ -3,6 +3,13 @@
     "not_found": "Entiteta ni najdena"
   },
   "editor": {
+    "badge": {
+      "template": {
+        "data": {
+          "content": "Vsebina"
+        }
+      }
+    },
     "card": {
       "alarm-control-panel": {
         "data": {
@@ -11,10 +18,10 @@
         "selector": {
           "states": {
             "options": {
-              "armed_home": "Vklopi doma",
               "armed_away": "Vklopi odsoten",
-              "armed_night": "Vklopi nočni način",
-              "armed_custom_bypass": "Izjeme po meri"
+              "armed_custom_bypass": "Izjeme po meri",
+              "armed_home": "Vklopi doma",
+              "armed_night": "Vklopi nočni način"
             }
           }
         }
@@ -33,11 +40,11 @@
           "hvac_modes": {
             "options": {
               "auto": "Samodejno",
-              "heat_cool": "Ogrevanje/Hlajenje",
-              "heat": "Ogrevanje",
               "cool": "Mrzlo",
               "dry": "Suho",
               "fan_only": "Samo ventilacija",
+              "heat": "Ogrevanje",
+              "heat_cool": "Ogrevanje/Hlajenje",
               "off": "Izklopljeno"
             }
           }
@@ -58,23 +65,33 @@
       },
       "generic": {
         "data": {
-          "icon_color": "Barva ikone",
-          "layout": "Postavitev",
+          "collapsible_controls": "Strni kontrolnike, ko so izklopljeni",
+          "content_info": "Vsebina",
           "fill_container": "Zapolnitev prostora",
+          "icon_animation": "Animacija ikone, ko je aktivna?",
+          "icon_color": "Barva ikone",
+          "icon_type": "Vrsta ikone",
+          "layout": "Postavitev",
           "primary_info": "Primarna informacija",
           "secondary_info": "Sekundarna informacija",
-          "icon_type": "Vrsta ikone",
-          "content_info": "Vsebina",
-          "use_entity_picture": "Uporabi sliko entitete?",
-          "collapsible_controls": "Strni kontrolnike, ko so izklopljeni",
-          "icon_animation": "Animacija ikone, ko je aktivna?"
+          "use_entity_picture": "Uporabi sliko entitete?"
         },
         "selector": {
-          "layout": {
+          "alignment": {
             "options": {
-              "default": "Privzeta postavitev",
-              "horizontal": "Horizontalna postavitev",
-              "vertical": "Vertikalna postavitev"
+              "center": "Center",
+              "default": "Privzeta poravnava",
+              "end": "Konec",
+              "justify": "Poravnava",
+              "start": "Pričetek"
+            }
+          },
+          "icon_type": {
+            "options": {
+              "default": "Privzeta vrsta",
+              "entity-picture": "Slika entitete",
+              "icon": "Ikona",
+              "none": "Brez"
             }
           },
           "info": {
@@ -87,21 +104,11 @@
               "state": "Stanje"
             }
           },
-          "icon_type": {
+          "layout": {
             "options": {
-              "default": "Privzeta vrsta",
-              "entity-picture": "Slika entitete",
-              "icon": "Ikona",
-              "none": "Brez"
-            }
-          },
-          "alignment": {
-            "options": {
-              "center": "Center",
-              "default": "Privzeta poravnava",
-              "end": "Konec",
-              "justify": "Poravnava",
-              "start": "Pričetek"
+              "default": "Privzeta postavitev",
+              "horizontal": "Horizontalna postavitev",
+              "vertical": "Vertikalna postavitev"
             }
           }
         }
@@ -109,6 +116,15 @@
       "humidifier": {
         "data": {
           "show_target_humidity_control": "Nadzor vlažnosti?"
+        }
+      },
+      "legacy-template": {
+        "data": {
+          "badge_color": "Barva značke",
+          "badge_icon": "Ikona značke",
+          "multiline_secondary": "Večvrstični sekundarni?",
+          "primary": "Primarna informacija",
+          "secondary": "Sekundarna informacija"
         }
       },
       "light": {
@@ -170,15 +186,15 @@
         "data": {
           "badge_color": "Barva značke",
           "badge_icon": "Ikona značke",
-          "primary": "Primarna informacija",
-          "secondary": "Sekundarna informacija",
-          "multiline_secondary": "Večvrstični sekundarni?",
           "content": "Vsebina",
           "content_layout": "Postavitev vsebine",
           "features_position": "Položaj značilnosti",
-          "icon_tap_action": "Obnašanje ob dotiku ikone",
+          "icon_double_tap_action": "Obnašanje ob dvojnemu dotiku ikone",
           "icon_hold_action": "Obnašanje pri držanju ikone",
-          "icon_double_tap_action": "Obnašanje ob dvojnemu dotiku ikone"
+          "icon_tap_action": "Obnašanje ob dotiku ikone",
+          "multiline_secondary": "Večvrstični sekundarni?",
+          "primary": "Primarna informacija",
+          "secondary": "Sekundarna informacija"
         },
         "selector": {
           "content_layout": {
@@ -200,10 +216,10 @@
       },
       "title": {
         "data": {
-          "title": "Naziv",
           "subtitle": "Podnaslov",
-          "title_tap_action": "Dejanje dotika naslova",
-          "subtitle_tap_action": "Dejanje dotika podnapisov"
+          "subtitle_tap_action": "Dejanje dotika podnapisov",
+          "title": "Naziv",
+          "title_tap_action": "Dejanje dotika naslova"
         }
       },
       "update": {
@@ -218,12 +234,12 @@
         "selector": {
           "commands": {
             "options": {
-              "on_off": "Vklop/izklop",
-              "start_pause": "Začetek/Premor",
-              "stop": "Ustavi",
-              "locate": "Poiščite",
               "clean_spot": "Očisti točko",
-              "return_home": "Vrni se domov"
+              "locate": "Poiščite",
+              "on_off": "Vklop/izklop",
+              "return_home": "Vrni se domov",
+              "start_pause": "Začetek/Premor",
+              "stop": "Ustavi"
             }
           }
         }
@@ -232,22 +248,6 @@
         "data": {
           "show_conditions": "Pogoji?",
           "show_temperature": "Temperatura?"
-        }
-      },
-      "legacy-template": {
-        "data": {
-          "primary": "Primarna informacija",
-          "secondary": "Sekundarna informacija",
-          "badge_icon": "Ikona značke",
-          "badge_color": "Barva značke",
-          "multiline_secondary": "Večvrstični sekundarni?"
-        }
-      }
-    },
-    "badge": {
-      "template": {
-        "data": {
-          "content": "Vsebina"
         }
       }
     },

@@ -3,6 +3,14 @@
     "not_found": "Сущность не найдена"
   },
   "editor": {
+    "badge": {
+      "template": {
+        "data": {
+          "content": "Содержимое",
+          "label": "Ярлык"
+        }
+      }
+    },
     "card": {
       "alarm-control-panel": {
         "data": {
@@ -11,11 +19,11 @@
         "selector": {
           "states": {
             "options": {
-              "armed_home": "Охрана (дома)",
               "armed_away": "Охрана (не дома)",
+              "armed_custom_bypass": "Охрана с исключениями",
+              "armed_home": "Охрана (дома)",
               "armed_night": "Охрана (ночь)",
-              "armed_vacation": "Охрана (отпуск)",
-              "armed_custom_bypass": "Охрана с исключениями"
+              "armed_vacation": "Охрана (отпуск)"
             }
           }
         }
@@ -34,11 +42,11 @@
           "hvac_modes": {
             "options": {
               "auto": "Автоматический",
-              "heat_cool": "Обогрев / Охлаждение",
-              "heat": "Обогрев",
               "cool": "Охлаждение",
               "dry": "Осушение",
               "fan_only": "Вентиляция",
+              "heat": "Обогрев",
+              "heat_cool": "Обогрев / Охлаждение",
               "off": "Выключено"
             }
           }
@@ -63,24 +71,34 @@
       },
       "generic": {
         "data": {
+          "collapsible_controls": "Сворачивать элементы управления при выключении",
           "color": "Цвет",
-          "icon_color": "Цвет иконки",
-          "layout": "Расположение",
+          "content_info": "Содержимое",
           "fill_container": "Заполнение",
+          "icon_animation": "Анимировать иконку, когда активна?",
+          "icon_color": "Цвет иконки",
+          "icon_type": "Тип иконки",
+          "layout": "Расположение",
           "primary_info": "Основная информация",
           "secondary_info": "Второстепенная информация",
-          "icon_type": "Тип иконки",
-          "content_info": "Содержимое",
-          "use_entity_picture": "Использовать изображение объекта?",
-          "collapsible_controls": "Сворачивать элементы управления при выключении",
-          "icon_animation": "Анимировать иконку, когда активна?"
+          "use_entity_picture": "Использовать изображение объекта?"
         },
         "selector": {
-          "layout": {
+          "alignment": {
             "options": {
-              "default": "Расположение по умолчанию",
-              "horizontal": "Горизонтальное расположение",
-              "vertical": "Вертикальное расположение"
+              "center": "По центру",
+              "default": "Выравнивание по умолчанию",
+              "end": "К концу",
+              "justify": "На всю ширину",
+              "start": "К началу"
+            }
+          },
+          "icon_type": {
+            "options": {
+              "default": "По умолчанию",
+              "entity-picture": "Изображение",
+              "icon": "Иконка",
+              "none": "Нет"
             }
           },
           "info": {
@@ -93,21 +111,11 @@
               "state": "Статус"
             }
           },
-          "icon_type": {
+          "layout": {
             "options": {
-              "default": "По умолчанию",
-              "entity-picture": "Изображение",
-              "icon": "Иконка",
-              "none": "Нет"
-            }
-          },
-          "alignment": {
-            "options": {
-              "center": "По центру",
-              "default": "Выравнивание по умолчанию",
-              "end": "К концу",
-              "justify": "На всю ширину",
-              "start": "К началу"
+              "default": "Расположение по умолчанию",
+              "horizontal": "Горизонтальное расположение",
+              "vertical": "Вертикальное расположение"
             }
           }
         }
@@ -115,6 +123,15 @@
       "humidifier": {
         "data": {
           "show_target_humidity_control": "Управлять целевым уровенем влажности?"
+        }
+      },
+      "legacy-template": {
+        "data": {
+          "badge_color": "Цвет значка",
+          "badge_icon": "Иконка значка",
+          "multiline_secondary": "Многострочная Второстепенная информация?",
+          "primary": "Основная информация",
+          "secondary": "Второстепенная информация"
         }
       },
       "light": {
@@ -176,15 +193,15 @@
         "data": {
           "badge_color": "Цвет значка",
           "badge_icon": "Иконка значка",
-          "primary": "Основная информация",
-          "secondary": "Второстепенная информация",
-          "multiline_secondary": "Многострочная Второстепенная информация?",
           "content": "Содержимое",
           "content_layout": "Макет содержимого",
           "features_position": "Расположение функций",
-          "icon_tap_action": "При нажатии на иконку",
+          "icon_double_tap_action": "При двойном нажатии на иконку",
           "icon_hold_action": "При длительном нажатии на иконку",
-          "icon_double_tap_action": "При двойном нажатии на иконку"
+          "icon_tap_action": "При нажатии на иконку",
+          "multiline_secondary": "Многострочная Второстепенная информация?",
+          "primary": "Основная информация",
+          "secondary": "Второстепенная информация"
         },
         "selector": {
           "content_layout": {
@@ -207,10 +224,10 @@
       },
       "title": {
         "data": {
-          "title": "Заголовок",
           "subtitle": "Подзаголовок",
-          "title_tap_action": "Действие при нажатии на заголовок",
-          "subtitle_tap_action": "Действие при нажатии на подзаголовок"
+          "subtitle_tap_action": "Действие при нажатии на подзаголовок",
+          "title": "Заголовок",
+          "title_tap_action": "Действие при нажатии на заголовок"
         }
       },
       "update": {
@@ -225,12 +242,12 @@
         "selector": {
           "commands": {
             "options": {
-              "on_off": "Включить/выключить",
-              "start_pause": "Запуск/Пауза",
-              "stop": "Остановить",
-              "locate": "Найти",
               "clean_spot": "Местная уборка",
-              "return_home": "Вернуть к док-станции"
+              "locate": "Найти",
+              "on_off": "Включить/выключить",
+              "return_home": "Вернуть к док-станции",
+              "start_pause": "Запуск/Пауза",
+              "stop": "Остановить"
             }
           }
         }
@@ -239,23 +256,6 @@
         "data": {
           "show_conditions": "Условия?",
           "show_temperature": "Температура?"
-        }
-      },
-      "legacy-template": {
-        "data": {
-          "primary": "Основная информация",
-          "secondary": "Второстепенная информация",
-          "badge_icon": "Иконка значка",
-          "badge_color": "Цвет значка",
-          "multiline_secondary": "Многострочная Второстепенная информация?"
-        }
-      }
-    },
-    "badge": {
-      "template": {
-        "data": {
-          "label": "Ярлык",
-          "content": "Содержимое"
         }
       }
     },

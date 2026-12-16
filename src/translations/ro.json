@@ -1,5 +1,12 @@
 {
   "editor": {
+    "badge": {
+      "template": {
+        "data": {
+          "content": "Conținut"
+        }
+      }
+    },
     "card": {
       "alarm-control-panel": {
         "data": {
@@ -8,11 +15,11 @@
         "selector": {
           "states": {
             "options": {
-              "armed_home": "Armează (acasă)",
               "armed_away": "Armează (plecat)",
+              "armed_custom_bypass": "Bypass personalizat",
+              "armed_home": "Armează (acasă)",
               "armed_night": "Armat (noapte)",
-              "armed_vacation": "Armează (vacanță)",
-              "armed_custom_bypass": "Bypass personalizat"
+              "armed_vacation": "Armează (vacanță)"
             }
           }
         }
@@ -30,11 +37,11 @@
         "selector": {
           "hvac_modes": {
             "options": {
-              "heat_cool": "Încălzire / Răcire",
-              "heat": "Încălzire",
               "cool": "Răcire",
               "dry": "Dezumidificare",
               "fan_only": "Ventilare",
+              "heat": "Încălzire",
+              "heat_cool": "Încălzire / Răcire",
               "off": "Oprit"
             }
           }
@@ -55,22 +62,32 @@
       },
       "generic": {
         "data": {
-          "icon_color": "Culoare pictogramă",
-          "layout": "Aranjare",
+          "collapsible_controls": "Restrângere la dezactivare",
+          "content_info": "Conținut",
           "fill_container": "Umplere container",
+          "icon_color": "Culoare pictogramă",
+          "icon_type": "Tip pictogramă",
+          "layout": "Aranjare",
           "primary_info": "Informație principală",
           "secondary_info": "Informație secundară",
-          "icon_type": "Tip pictogramă",
-          "content_info": "Conținut",
-          "use_entity_picture": "Imagine?",
-          "collapsible_controls": "Restrângere la dezactivare"
+          "use_entity_picture": "Imagine?"
         },
         "selector": {
-          "layout": {
+          "alignment": {
             "options": {
-              "default": "Aranjare implicită",
-              "horizontal": "Orizontală",
-              "vertical": "Verticală"
+              "center": "Centrat",
+              "default": "Aliniere implicită",
+              "end": "Dreapta",
+              "justify": "Umplere",
+              "start": "Stânga"
+            }
+          },
+          "icon_type": {
+            "options": {
+              "default": "Tip implicit",
+              "entity-picture": "Imagine",
+              "icon": "Pictogramă",
+              "none": "Niciuna"
             }
           },
           "info": {
@@ -83,21 +100,11 @@
               "state": "Stare"
             }
           },
-          "icon_type": {
+          "layout": {
             "options": {
-              "default": "Tip implicit",
-              "entity-picture": "Imagine",
-              "icon": "Pictogramă",
-              "none": "Niciuna"
-            }
-          },
-          "alignment": {
-            "options": {
-              "center": "Centrat",
-              "default": "Aliniere implicită",
-              "end": "Dreapta",
-              "justify": "Umplere",
-              "start": "Stânga"
+              "default": "Aranjare implicită",
+              "horizontal": "Orizontală",
+              "vertical": "Verticală"
             }
           }
         }
@@ -105,6 +112,15 @@
       "humidifier": {
         "data": {
           "show_target_humidity_control": "Comenzi umiditate?"
+        }
+      },
+      "legacy-template": {
+        "data": {
+          "badge_color": "Culoare insignă",
+          "badge_icon": "Pictogramă insignă",
+          "multiline_secondary": "Informație secundară pe mai multe linii?",
+          "primary": "Informație principală",
+          "secondary": "Informație secundară"
         }
       },
       "light": {
@@ -152,15 +168,15 @@
         "data": {
           "badge_color": "Culoare insignă",
           "badge_icon": "Pictogramă insignă",
-          "primary": "Informație principală",
-          "secondary": "Informație secundară",
-          "multiline_secondary": "Informație secundară pe mai multe linii?",
           "content": "Conținut",
           "content_layout": "Dispunerea conținutului",
           "features_position": "Poziția funcționalităților",
-          "icon_tap_action": "Acțiune la atingerea iconiței",
+          "icon_double_tap_action": "Comportament la dubla atingere a pictogramei",
           "icon_hold_action": "Comportament la menținere a pictogramei",
-          "icon_double_tap_action": "Comportament la dubla atingere a pictogramei"
+          "icon_tap_action": "Acțiune la atingerea iconiței",
+          "multiline_secondary": "Informație secundară pe mai multe linii?",
+          "primary": "Informație principală",
+          "secondary": "Informație secundară"
         },
         "selector": {
           "content_layout": {
@@ -182,8 +198,8 @@
       },
       "title": {
         "data": {
-          "title": "Titlu",
-          "subtitle": "Subtitlu"
+          "subtitle": "Subtitlu",
+          "title": "Titlu"
         }
       },
       "update": {
@@ -198,11 +214,11 @@
         "selector": {
           "commands": {
             "options": {
-              "start_pause": "Start/pauză",
-              "stop": "Stop",
-              "locate": "Localizare",
               "clean_spot": "Curățare loc",
-              "return_home": "Întoarcere acasă"
+              "locate": "Localizare",
+              "return_home": "Întoarcere acasă",
+              "start_pause": "Start/pauză",
+              "stop": "Stop"
             }
           }
         }
@@ -211,22 +227,6 @@
         "data": {
           "show_conditions": "Condiții?",
           "show_temperature": "Temperatură?"
-        }
-      },
-      "legacy-template": {
-        "data": {
-          "primary": "Informație principală",
-          "secondary": "Informație secundară",
-          "badge_icon": "Pictogramă insignă",
-          "badge_color": "Culoare insignă",
-          "multiline_secondary": "Informație secundară pe mai multe linii?"
-        }
-      }
-    },
-    "badge": {
-      "template": {
-        "data": {
-          "content": "Conținut"
         }
       }
     },

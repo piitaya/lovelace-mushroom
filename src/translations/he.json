@@ -3,6 +3,14 @@
     "not_found": "היישות לא נמצאה"
   },
   "editor": {
+    "badge": {
+      "template": {
+        "data": {
+          "content": "תוכן",
+          "label": "תווית"
+        }
+      }
+    },
     "card": {
       "alarm-control-panel": {
         "data": {
@@ -11,11 +19,11 @@
         "selector": {
           "states": {
             "options": {
-              "armed_home": "דרוך בבית",
               "armed_away": "דרוך לא בבית",
+              "armed_custom_bypass": "מעקף מותאם אישית",
+              "armed_home": "דרוך בבית",
               "armed_night": "דריכה לילית",
-              "armed_vacation": "דריכה - חופשה",
-              "armed_custom_bypass": "מעקף מותאם אישית"
+              "armed_vacation": "דריכה - חופשה"
             }
           }
         }
@@ -34,11 +42,11 @@
           "hvac_modes": {
             "options": {
               "auto": "אוטומטי",
-              "heat_cool": "חימום/קירור",
-              "heat": "חימום",
               "cool": "קירור",
               "dry": "יבש",
               "fan_only": "מאוורר בלבד",
+              "heat": "חימום",
+              "heat_cool": "חימום/קירור",
               "off": "כבוי"
             }
           }
@@ -63,24 +71,34 @@
       },
       "generic": {
         "data": {
+          "collapsible_controls": "הסתר שליטה כשאר מכובה",
           "color": "צבע",
-          "icon_color": "צבע אייקון",
-          "layout": "סידור",
+          "content_info": "תוכן",
           "fill_container": "מלא גבולות",
+          "icon_animation": "הנפש צלמית אם פעיל?",
+          "icon_color": "צבע אייקון",
+          "icon_type": "סוג צלמית",
+          "layout": "סידור",
           "primary_info": "מידע ראשי",
           "secondary_info": "מידע מישני",
-          "icon_type": "סוג צלמית",
-          "content_info": "תוכן",
-          "use_entity_picture": "השתמש בתמונת הישות?",
-          "collapsible_controls": "הסתר שליטה כשאר מכובה",
-          "icon_animation": "הנפש צלמית אם פעיל?"
+          "use_entity_picture": "השתמש בתמונת הישות?"
         },
         "selector": {
-          "layout": {
+          "alignment": {
             "options": {
-              "default": "סידור ברירת מחדל",
-              "horizontal": "סידור מאוזן",
-              "vertical": "סידור מאונך"
+              "center": "אמצע",
+              "default": "יישור ברירת מחדל",
+              "end": "סוף",
+              "justify": "מוצדק",
+              "start": "התחלה"
+            }
+          },
+          "icon_type": {
+            "options": {
+              "default": "סוג ברירת מחדל",
+              "entity-picture": "תמונת יישות",
+              "icon": "צלמית",
+              "none": "ריק"
             }
           },
           "info": {
@@ -93,21 +111,11 @@
               "state": "מצב"
             }
           },
-          "icon_type": {
+          "layout": {
             "options": {
-              "default": "סוג ברירת מחדל",
-              "entity-picture": "תמונת יישות",
-              "icon": "צלמית",
-              "none": "ריק"
-            }
-          },
-          "alignment": {
-            "options": {
-              "center": "אמצע",
-              "default": "יישור ברירת מחדל",
-              "end": "סוף",
-              "justify": "מוצדק",
-              "start": "התחלה"
+              "default": "סידור ברירת מחדל",
+              "horizontal": "סידור מאוזן",
+              "vertical": "סידור מאונך"
             }
           }
         }
@@ -115,6 +123,15 @@
       "humidifier": {
         "data": {
           "show_target_humidity_control": "הצג פקדי לחות?"
+        }
+      },
+      "legacy-template": {
+        "data": {
+          "badge_color": "צבע תג",
+          "badge_icon": "צלמית תג",
+          "multiline_secondary": "מידע משני בשורות?",
+          "primary": "מידע ראשי",
+          "secondary": "מידע מישני"
         }
       },
       "light": {
@@ -176,15 +193,15 @@
         "data": {
           "badge_color": "צבע תג",
           "badge_icon": "צלמית תג",
-          "primary": "מידע ראשי",
-          "secondary": "מידע מישני",
-          "multiline_secondary": "מידע משני בשורות?",
           "content": "תוכן",
           "content_layout": "פריסת תוכן",
           "features_position": "מיקום תכונות",
-          "icon_tap_action": "התנהגות בהקשה על סמליל",
+          "icon_double_tap_action": "התנהגות בהקשה כפולה על סמליל",
           "icon_hold_action": "התנהגות בהחזקת סמליל",
-          "icon_double_tap_action": "התנהגות בהקשה כפולה על סמליל"
+          "icon_tap_action": "התנהגות בהקשה על סמליל",
+          "multiline_secondary": "מידע משני בשורות?",
+          "primary": "מידע ראשי",
+          "secondary": "מידע מישני"
         },
         "selector": {
           "content_layout": {
@@ -207,10 +224,10 @@
       },
       "title": {
         "data": {
-          "title": "כותרת",
           "subtitle": "כתובית",
-          "title_tap_action": "פעולה בלחיצה על הכותרת",
-          "subtitle_tap_action": "פעולה בלחיצה על כותרת משנה"
+          "subtitle_tap_action": "פעולה בלחיצה על כותרת משנה",
+          "title": "כותרת",
+          "title_tap_action": "פעולה בלחיצה על הכותרת"
         }
       },
       "update": {
@@ -225,12 +242,12 @@
         "selector": {
           "commands": {
             "options": {
-              "on_off": "כיבוי/הדלקה",
-              "start_pause": "התחלה/השהיה",
-              "stop": "עצירה",
-              "locate": "איתור",
               "clean_spot": "ניקוי נקודתי",
-              "return_home": "חוזר הביתה"
+              "locate": "איתור",
+              "on_off": "כיבוי/הדלקה",
+              "return_home": "חוזר הביתה",
+              "start_pause": "התחלה/השהיה",
+              "stop": "עצירה"
             }
           }
         }
@@ -239,23 +256,6 @@
         "data": {
           "show_conditions": "הצג תנאים?",
           "show_temperature": "הצג טמפרטורה?"
-        }
-      },
-      "legacy-template": {
-        "data": {
-          "primary": "מידע ראשי",
-          "secondary": "מידע מישני",
-          "badge_icon": "צלמית תג",
-          "badge_color": "צבע תג",
-          "multiline_secondary": "מידע משני בשורות?"
-        }
-      }
-    },
-    "badge": {
-      "template": {
-        "data": {
-          "label": "תווית",
-          "content": "תוכן"
         }
       }
     },

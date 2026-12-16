@@ -3,6 +3,14 @@
     "not_found": "Entiteettiä ei löytynyt"
   },
   "editor": {
+    "badge": {
+      "template": {
+        "data": {
+          "content": "Sisältö",
+          "label": "Nimiö"
+        }
+      }
+    },
     "card": {
       "alarm-control-panel": {
         "data": {
@@ -11,11 +19,11 @@
         "selector": {
           "states": {
             "options": {
-              "armed_home": "Viritä (kotona)",
               "armed_away": "Viritä (poissa)",
+              "armed_custom_bypass": "Mukautettu ohitus",
+              "armed_home": "Viritä (kotona)",
               "armed_night": "Viritä yöksi",
-              "armed_vacation": "Aktivoi lomatila",
-              "armed_custom_bypass": "Mukautettu ohitus"
+              "armed_vacation": "Aktivoi lomatila"
             }
           }
         }
@@ -33,11 +41,11 @@
         "selector": {
           "hvac_modes": {
             "options": {
-              "heat_cool": "Lämmitys/jäähdytys",
-              "heat": "Lämmitys",
               "cool": "Jäähdytys",
               "dry": "Kuivaus",
               "fan_only": "Vain tuuletin",
+              "heat": "Lämmitys",
+              "heat_cool": "Lämmitys/jäähdytys",
               "off": "Pois"
             }
           }
@@ -58,24 +66,34 @@
       },
       "generic": {
         "data": {
+          "collapsible_controls": "Supista säätimet ollessa pois-tilassa",
           "color": "Väri",
-          "icon_color": "Ikonin väri",
-          "layout": "Asettelu",
+          "content_info": "Sisältö",
           "fill_container": "Täytä alue",
+          "icon_animation": "Animoi kuvake, kun aktiivinen?",
+          "icon_color": "Ikonin väri",
+          "icon_type": "Kuvakkeen tyyppi",
+          "layout": "Asettelu",
           "primary_info": "Ensisijaiset tiedot",
           "secondary_info": "Toissijaiset tiedot",
-          "icon_type": "Kuvakkeen tyyppi",
-          "content_info": "Sisältö",
-          "use_entity_picture": "Käytä kohteen kuvaa?",
-          "collapsible_controls": "Supista säätimet ollessa pois-tilassa",
-          "icon_animation": "Animoi kuvake, kun aktiivinen?"
+          "use_entity_picture": "Käytä kohteen kuvaa?"
         },
         "selector": {
-          "layout": {
+          "alignment": {
             "options": {
-              "default": "Oletusasettelu",
-              "horizontal": "Vaakasuuntainen",
-              "vertical": "Pystysuuntainen"
+              "center": "Keskitä",
+              "default": "Keskitys",
+              "end": "Loppu",
+              "justify": "Sovita",
+              "start": "Alku"
+            }
+          },
+          "icon_type": {
+            "options": {
+              "default": "Oletustyyppi",
+              "entity-picture": "Kohteen kuva",
+              "icon": "Kuvake",
+              "none": "Ei mitään"
             }
           },
           "info": {
@@ -88,21 +106,11 @@
               "state": "Tila"
             }
           },
-          "icon_type": {
+          "layout": {
             "options": {
-              "default": "Oletustyyppi",
-              "entity-picture": "Kohteen kuva",
-              "icon": "Kuvake",
-              "none": "Ei mitään"
-            }
-          },
-          "alignment": {
-            "options": {
-              "center": "Keskitä",
-              "default": "Keskitys",
-              "end": "Loppu",
-              "justify": "Sovita",
-              "start": "Alku"
+              "default": "Oletusasettelu",
+              "horizontal": "Vaakasuuntainen",
+              "vertical": "Pystysuuntainen"
             }
           }
         }
@@ -110,6 +118,15 @@
       "humidifier": {
         "data": {
           "show_target_humidity_control": "Kosteudenhallinta?"
+        }
+      },
+      "legacy-template": {
+        "data": {
+          "badge_color": "Merkin väri",
+          "badge_icon": "Merkin kuvake",
+          "multiline_secondary": "Monirivinen toissijainen tieto?",
+          "primary": "Ensisijaiset tiedot",
+          "secondary": "Toissijaiset tiedot"
         }
       },
       "light": {
@@ -171,15 +188,15 @@
         "data": {
           "badge_color": "Merkin väri",
           "badge_icon": "Merkin kuvake",
-          "primary": "Ensisijaiset tiedot",
-          "secondary": "Toissijaiset tiedot",
-          "multiline_secondary": "Monirivinen toissijainen tieto?",
           "content": "Sisältö",
           "content_layout": "Sisällön asettelu",
           "features_position": "Ominaisuuksien sijainti",
-          "icon_tap_action": "Kuvakkeen napauttamisen käyttäytyminen",
+          "icon_double_tap_action": "Kuvakkeen kaksoisnapautus käyttäytyminen",
           "icon_hold_action": "Kuvakkeen pito käyttäytyminen",
-          "icon_double_tap_action": "Kuvakkeen kaksoisnapautus käyttäytyminen"
+          "icon_tap_action": "Kuvakkeen napauttamisen käyttäytyminen",
+          "multiline_secondary": "Monirivinen toissijainen tieto?",
+          "primary": "Ensisijaiset tiedot",
+          "secondary": "Toissijaiset tiedot"
         },
         "selector": {
           "content_layout": {
@@ -202,10 +219,10 @@
       },
       "title": {
         "data": {
-          "title": "Otsikko",
           "subtitle": "Tekstitys",
-          "title_tap_action": "Otsikkonapautustoiminto",
-          "subtitle_tap_action": "Alaotsikon napautustoiminto"
+          "subtitle_tap_action": "Alaotsikon napautustoiminto",
+          "title": "Otsikko",
+          "title_tap_action": "Otsikkonapautustoiminto"
         }
       },
       "update": {
@@ -220,12 +237,12 @@
         "selector": {
           "commands": {
             "options": {
-              "on_off": "Kytke päälle/pois",
-              "start_pause": "Käynnistys / Tauko",
-              "stop": "Pysäytä",
-              "locate": "Paikanna",
               "clean_spot": "Puhdista paikka",
-              "return_home": "Palaa kotiin"
+              "locate": "Paikanna",
+              "on_off": "Kytke päälle/pois",
+              "return_home": "Palaa kotiin",
+              "start_pause": "Käynnistys / Tauko",
+              "stop": "Pysäytä"
             }
           }
         }
@@ -234,23 +251,6 @@
         "data": {
           "show_conditions": "Ehdot?",
           "show_temperature": "Lämpötila?"
-        }
-      },
-      "legacy-template": {
-        "data": {
-          "primary": "Ensisijaiset tiedot",
-          "secondary": "Toissijaiset tiedot",
-          "badge_icon": "Merkin kuvake",
-          "badge_color": "Merkin väri",
-          "multiline_secondary": "Monirivinen toissijainen tieto?"
-        }
-      }
-    },
-    "badge": {
-      "template": {
-        "data": {
-          "label": "Nimiö",
-          "content": "Sisältö"
         }
       }
     },

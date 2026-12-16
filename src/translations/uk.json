@@ -3,6 +3,13 @@
     "not_found": "Сутність не знайдено"
   },
   "editor": {
+    "badge": {
+      "template": {
+        "data": {
+          "content": "Вміст"
+        }
+      }
+    },
     "card": {
       "alarm-control-panel": {
         "data": {
@@ -11,11 +18,11 @@
         "selector": {
           "states": {
             "options": {
-              "armed_home": "Охорона (вдома)",
               "armed_away": "Охорона (не вдома)",
+              "armed_custom_bypass": "Охорона з винятками",
+              "armed_home": "Охорона (вдома)",
               "armed_night": "Охорона (ніч)",
-              "armed_vacation": "Охорона (відпустка)",
-              "armed_custom_bypass": "Охорона з винятками"
+              "armed_vacation": "Охорона (відпустка)"
             }
           }
         }
@@ -33,11 +40,11 @@
         "selector": {
           "hvac_modes": {
             "options": {
-              "heat_cool": "Обігрів/Охолодження",
-              "heat": "Обігрів",
               "cool": "Охолодження",
               "dry": "Осушення",
               "fan_only": "Тільки вентилятор",
+              "heat": "Обігрів",
+              "heat_cool": "Обігрів/Охолодження",
               "off": "Вимкнено"
             }
           }
@@ -58,23 +65,33 @@
       },
       "generic": {
         "data": {
-          "icon_color": "Колір іконки",
-          "layout": "Розташування",
+          "collapsible_controls": "Приховувати елементи керування коли вимкнено?",
+          "content_info": "Вміст",
           "fill_container": "Заповнити контейнер",
+          "icon_animation": "Анімувати іконку при активації?",
+          "icon_color": "Колір іконки",
+          "icon_type": "Тип іконки",
+          "layout": "Розташування",
           "primary_info": "Головна інформація",
           "secondary_info": "Додаткова інформація",
-          "icon_type": "Тип іконки",
-          "content_info": "Вміст",
-          "use_entity_picture": "Використовувати зображення сутності?",
-          "collapsible_controls": "Приховувати елементи керування коли вимкнено?",
-          "icon_animation": "Анімувати іконку при активації?"
+          "use_entity_picture": "Використовувати зображення сутності?"
         },
         "selector": {
-          "layout": {
+          "alignment": {
             "options": {
-              "default": "Розташування за замовчуванням",
-              "horizontal": "Горизонтальне розташування",
-              "vertical": "Вертикальне розташування"
+              "center": "По центру",
+              "default": "Вирівнювання за замовчуванням",
+              "end": "В кінці",
+              "justify": "Вирівняти",
+              "start": "На початку"
+            }
+          },
+          "icon_type": {
+            "options": {
+              "default": "За замовчуванням",
+              "entity-picture": "Зображення сутності",
+              "icon": "Іконка",
+              "none": "Нічого"
             }
           },
           "info": {
@@ -87,21 +104,11 @@
               "state": "Стан"
             }
           },
-          "icon_type": {
+          "layout": {
             "options": {
-              "default": "За замовчуванням",
-              "entity-picture": "Зображення сутності",
-              "icon": "Іконка",
-              "none": "Нічого"
-            }
-          },
-          "alignment": {
-            "options": {
-              "center": "По центру",
-              "default": "Вирівнювання за замовчуванням",
-              "end": "В кінці",
-              "justify": "Вирівняти",
-              "start": "На початку"
+              "default": "Розташування за замовчуванням",
+              "horizontal": "Горизонтальне розташування",
+              "vertical": "Вертикальне розташування"
             }
           }
         }
@@ -109,6 +116,15 @@
       "humidifier": {
         "data": {
           "show_target_humidity_control": "Керування вологістю?"
+        }
+      },
+      "legacy-template": {
+        "data": {
+          "badge_color": "Колір значка",
+          "badge_icon": "Іконка значка",
+          "multiline_secondary": "Багаторядкова додаткова інформація?",
+          "primary": "Головна інформація",
+          "secondary": "Додаткова інформація"
         }
       },
       "light": {
@@ -170,15 +186,15 @@
         "data": {
           "badge_color": "Колір значка",
           "badge_icon": "Іконка значка",
-          "primary": "Головна інформація",
-          "secondary": "Додаткова інформація",
-          "multiline_secondary": "Багаторядкова додаткова інформація?",
           "content": "Вміст",
           "content_layout": "Макет вмісту",
           "features_position": "Позиція функцій",
-          "icon_tap_action": "Поведінка при натисканні на значок",
+          "icon_double_tap_action": "Поведінка при подвійному натисканні на значок",
           "icon_hold_action": "Поведінка при утримуванні значка",
-          "icon_double_tap_action": "Поведінка при подвійному натисканні на значок"
+          "icon_tap_action": "Поведінка при натисканні на значок",
+          "multiline_secondary": "Багаторядкова додаткова інформація?",
+          "primary": "Головна інформація",
+          "secondary": "Додаткова інформація"
         },
         "selector": {
           "content_layout": {
@@ -201,10 +217,10 @@
       },
       "title": {
         "data": {
-          "title": "Заголовок",
           "subtitle": "Підзаголовок",
-          "title_tap_action": "Дія при дотику до заголовку",
-          "subtitle_tap_action": "Дія при дотику до підзаголовку"
+          "subtitle_tap_action": "Дія при дотику до підзаголовку",
+          "title": "Заголовок",
+          "title_tap_action": "Дія при дотику до заголовку"
         }
       },
       "update": {
@@ -219,12 +235,12 @@
         "selector": {
           "commands": {
             "options": {
-              "on_off": "Увімкнути/Вимкнути",
-              "start_pause": "Старт/пауза",
-              "stop": "Зупинити",
-              "locate": "Знайти",
               "clean_spot": "Очищення зони",
-              "return_home": "Повернутись на док-станцію"
+              "locate": "Знайти",
+              "on_off": "Увімкнути/Вимкнути",
+              "return_home": "Повернутись на док-станцію",
+              "start_pause": "Старт/пауза",
+              "stop": "Зупинити"
             }
           }
         }
@@ -233,22 +249,6 @@
         "data": {
           "show_conditions": "Умови?",
           "show_temperature": "Температура?"
-        }
-      },
-      "legacy-template": {
-        "data": {
-          "primary": "Головна інформація",
-          "secondary": "Додаткова інформація",
-          "badge_icon": "Іконка значка",
-          "badge_color": "Колір значка",
-          "multiline_secondary": "Багаторядкова додаткова інформація?"
-        }
-      }
-    },
-    "badge": {
-      "template": {
-        "data": {
-          "content": "Вміст"
         }
       }
     },

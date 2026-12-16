@@ -3,6 +3,14 @@
     "not_found": "Entitas tidak ditemukan"
   },
   "editor": {
+    "badge": {
+      "template": {
+        "data": {
+          "content": "Konten",
+          "label": "Label"
+        }
+      }
+    },
     "card": {
       "alarm-control-panel": {
         "data": {
@@ -11,11 +19,11 @@
         "selector": {
           "states": {
             "options": {
-              "armed_home": "Aktifkan utk di rumah",
               "armed_away": "Aktifkan utk keluar",
+              "armed_custom_bypass": "Diaktifkan khusus",
+              "armed_home": "Aktifkan utk di rumah",
               "armed_night": "Aktifkan utk malam",
-              "armed_vacation": "Aktifkan utk liburan",
-              "armed_custom_bypass": "Diaktifkan khusus"
+              "armed_vacation": "Aktifkan utk liburan"
             }
           }
         }
@@ -34,11 +42,11 @@
           "hvac_modes": {
             "options": {
               "auto": "Otomatis",
-              "heat_cool": "Panas/Dingin",
-              "heat": "Panas",
               "cool": "Dingin",
               "dry": "Kering",
               "fan_only": "Hanya kipas",
+              "heat": "Panas",
+              "heat_cool": "Panas/Dingin",
               "off": "Mati"
             }
           }
@@ -59,24 +67,34 @@
       },
       "generic": {
         "data": {
+          "collapsible_controls": "Sembunyikan kontrol saat mati",
           "color": "Warna",
-          "icon_color": "Warna ikon",
-          "layout": "Tata letak",
+          "content_info": "Konten",
           "fill_container": "Isi kontainer",
+          "icon_animation": "Animasikan ikon saat aktif?",
+          "icon_color": "Warna ikon",
+          "icon_type": "Tipe ikon",
+          "layout": "Tata letak",
           "primary_info": "Informasi primer",
           "secondary_info": "Informasi sekunder",
-          "icon_type": "Tipe ikon",
-          "content_info": "Konten",
-          "use_entity_picture": "Gunakan gambar entitas?",
-          "collapsible_controls": "Sembunyikan kontrol saat mati",
-          "icon_animation": "Animasikan ikon saat aktif?"
+          "use_entity_picture": "Gunakan gambar entitas?"
         },
         "selector": {
-          "layout": {
+          "alignment": {
             "options": {
-              "default": "Tata letak bawaan",
-              "horizontal": "Tata letak horizontal",
-              "vertical": "Tata letak vertikal"
+              "center": "Tengah",
+              "default": "Perataan bawaan",
+              "end": "Akhir",
+              "justify": "Rata kanan-kiri",
+              "start": "Awal"
+            }
+          },
+          "icon_type": {
+            "options": {
+              "default": "Tipe bawaan",
+              "entity-picture": "Gambar entitas",
+              "icon": "Ikon",
+              "none": "Tidak ada"
             }
           },
           "info": {
@@ -89,21 +107,11 @@
               "state": "Status"
             }
           },
-          "icon_type": {
+          "layout": {
             "options": {
-              "default": "Tipe bawaan",
-              "entity-picture": "Gambar entitas",
-              "icon": "Ikon",
-              "none": "Tidak ada"
-            }
-          },
-          "alignment": {
-            "options": {
-              "center": "Tengah",
-              "default": "Perataan bawaan",
-              "end": "Akhir",
-              "justify": "Rata kanan-kiri",
-              "start": "Awal"
+              "default": "Tata letak bawaan",
+              "horizontal": "Tata letak horizontal",
+              "vertical": "Tata letak vertikal"
             }
           }
         }
@@ -111,6 +119,15 @@
       "humidifier": {
         "data": {
           "show_target_humidity_control": "Kontrol kelembapan?"
+        }
+      },
+      "legacy-template": {
+        "data": {
+          "badge_color": "Warna lencana",
+          "badge_icon": "Ikon lencana",
+          "multiline_secondary": "Info sekunder multibaris?",
+          "primary": "Informasi primer",
+          "secondary": "Informasi sekunder"
         }
       },
       "light": {
@@ -172,15 +189,15 @@
         "data": {
           "badge_color": "Warna lencana",
           "badge_icon": "Ikon lencana",
-          "primary": "Informasi primer",
-          "secondary": "Informasi sekunder",
-          "multiline_secondary": "Info sekunder multibaris?",
           "content": "Konten",
           "content_layout": "Tata letak konten",
           "features_position": "Fitur posisi",
-          "icon_tap_action": "Perilaku ketuk ikon",
+          "icon_double_tap_action": "Perilaku ketuk ganda ikon",
           "icon_hold_action": "Perilaku ketuk-tahan ikon",
-          "icon_double_tap_action": "Perilaku ketuk ganda ikon"
+          "icon_tap_action": "Perilaku ketuk ikon",
+          "multiline_secondary": "Info sekunder multibaris?",
+          "primary": "Informasi primer",
+          "secondary": "Informasi sekunder"
         },
         "selector": {
           "content_layout": {
@@ -203,10 +220,10 @@
       },
       "title": {
         "data": {
-          "title": "Judul",
           "subtitle": "Subjudul",
-          "title_tap_action": "Tindakan ketuk judul",
-          "subtitle_tap_action": "Tindakan ketuk subjudul"
+          "subtitle_tap_action": "Tindakan ketuk subjudul",
+          "title": "Judul",
+          "title_tap_action": "Tindakan ketuk judul"
         }
       },
       "update": {
@@ -221,12 +238,12 @@
         "selector": {
           "commands": {
             "options": {
-              "on_off": "Nyalakan/Matikan",
-              "start_pause": "Mulai/jeda",
-              "stop": "Hentikan",
-              "locate": "Temukan",
               "clean_spot": "Bersihkan area tertentu",
-              "return_home": "Kembali ke dok"
+              "locate": "Temukan",
+              "on_off": "Nyalakan/Matikan",
+              "return_home": "Kembali ke dok",
+              "start_pause": "Mulai/jeda",
+              "stop": "Hentikan"
             }
           }
         }
@@ -235,23 +252,6 @@
         "data": {
           "show_conditions": "Kondisi?",
           "show_temperature": "Suhu?"
-        }
-      },
-      "legacy-template": {
-        "data": {
-          "primary": "Informasi primer",
-          "secondary": "Informasi sekunder",
-          "badge_icon": "Ikon lencana",
-          "badge_color": "Warna lencana",
-          "multiline_secondary": "Info sekunder multibaris?"
-        }
-      }
-    },
-    "badge": {
-      "template": {
-        "data": {
-          "label": "Label",
-          "content": "Konten"
         }
       }
     },

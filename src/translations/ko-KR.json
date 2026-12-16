@@ -1,5 +1,12 @@
 {
   "editor": {
+    "badge": {
+      "template": {
+        "data": {
+          "content": "내용"
+        }
+      }
+    },
     "card": {
       "alarm-control-panel": {
         "data": {
@@ -8,11 +15,11 @@
         "selector": {
           "states": {
             "options": {
-              "armed_home": "재실 모드",
               "armed_away": "외출 모드",
+              "armed_custom_bypass": "사용자 지정 우회",
+              "armed_home": "재실 모드",
               "armed_night": "야간 모드",
-              "armed_vacation": "휴가 모드",
-              "armed_custom_bypass": "사용자 지정 우회"
+              "armed_vacation": "휴가 모드"
             }
           }
         }
@@ -31,11 +38,11 @@
           "hvac_modes": {
             "options": {
               "auto": "자동",
-              "heat_cool": "냉난방",
-              "heat": "난방",
               "cool": "냉방",
               "dry": "제습",
               "fan_only": "송풍",
+              "heat": "난방",
+              "heat_cool": "냉난방",
               "off": "꺼짐"
             }
           }
@@ -56,23 +63,33 @@
       },
       "generic": {
         "data": {
-          "icon_color": "아이콘 색",
-          "layout": "레이아웃",
+          "collapsible_controls": "꺼져있을 때 컨트롤 접기",
+          "content_info": "내용 정보",
           "fill_container": "콘테이너 채우기",
+          "icon_animation": "활성화 시 아이콘 애니메이션 사용",
+          "icon_color": "아이콘 색",
+          "icon_type": "아이콘 타입",
+          "layout": "레이아웃",
           "primary_info": "기본 정보",
           "secondary_info": "보조 정보",
-          "icon_type": "아이콘 타입",
-          "content_info": "내용 정보",
-          "use_entity_picture": "엔티티 사진 사용",
-          "collapsible_controls": "꺼져있을 때 컨트롤 접기",
-          "icon_animation": "활성화 시 아이콘 애니메이션 사용"
+          "use_entity_picture": "엔티티 사진 사용"
         },
         "selector": {
-          "layout": {
+          "alignment": {
             "options": {
-              "default": "기본 레이아웃",
-              "horizontal": "수평 레이아웃",
-              "vertical": "수직 레이아웃"
+              "center": "중앙",
+              "default": "기본 정렬",
+              "end": "끝",
+              "justify": "행 정렬",
+              "start": "시작"
+            }
+          },
+          "icon_type": {
+            "options": {
+              "default": "기본 타입",
+              "entity-picture": "엔티티 사진",
+              "icon": "아이콘",
+              "none": "없음"
             }
           },
           "info": {
@@ -85,21 +102,11 @@
               "state": "상태"
             }
           },
-          "icon_type": {
+          "layout": {
             "options": {
-              "default": "기본 타입",
-              "entity-picture": "엔티티 사진",
-              "icon": "아이콘",
-              "none": "없음"
-            }
-          },
-          "alignment": {
-            "options": {
-              "center": "중앙",
-              "default": "기본 정렬",
-              "end": "끝",
-              "justify": "행 정렬",
-              "start": "시작"
+              "default": "기본 레이아웃",
+              "horizontal": "수평 레이아웃",
+              "vertical": "수직 레이아웃"
             }
           }
         }
@@ -107,6 +114,15 @@
       "humidifier": {
         "data": {
           "show_target_humidity_control": "습도 조절 표시"
+        }
+      },
+      "legacy-template": {
+        "data": {
+          "badge_color": "뱃지 색",
+          "badge_icon": "뱃지 아이콘",
+          "multiline_secondary": "Multiline secondary?",
+          "primary": "기본 정보",
+          "secondary": "보조 정보"
         }
       },
       "light": {
@@ -154,15 +170,15 @@
         "data": {
           "badge_color": "뱃지 색",
           "badge_icon": "뱃지 아이콘",
-          "primary": "기본 정보",
-          "secondary": "보조 정보",
-          "multiline_secondary": "Multiline secondary?",
           "content": "내용",
           "content_layout": "콘텐츠 레이아웃",
           "features_position": "기능 위치",
-          "icon_tap_action": "아이콘 탭 동작",
+          "icon_double_tap_action": "아이콘 두 번 탭 동작",
           "icon_hold_action": "아이콘 길게 누르기 동작",
-          "icon_double_tap_action": "아이콘 두 번 탭 동작"
+          "icon_tap_action": "아이콘 탭 동작",
+          "multiline_secondary": "Multiline secondary?",
+          "primary": "기본 정보",
+          "secondary": "보조 정보"
         },
         "selector": {
           "content_layout": {
@@ -185,10 +201,10 @@
       },
       "title": {
         "data": {
-          "title": "제목",
           "subtitle": "부제목",
-          "title_tap_action": "제목 탭 액션",
-          "subtitle_tap_action": "부제목 탭 액션"
+          "subtitle_tap_action": "부제목 탭 액션",
+          "title": "제목",
+          "title_tap_action": "제목 탭 액션"
         }
       },
       "update": {
@@ -203,12 +219,12 @@
         "selector": {
           "commands": {
             "options": {
-              "on_off": "켜기/끄기",
-              "start_pause": "시작/일시 정지",
-              "stop": "중지",
-              "locate": "위치 찾기",
               "clean_spot": "부분 청소",
-              "return_home": "충전대로 복귀"
+              "locate": "위치 찾기",
+              "on_off": "켜기/끄기",
+              "return_home": "충전대로 복귀",
+              "start_pause": "시작/일시 정지",
+              "stop": "중지"
             }
           }
         }
@@ -217,22 +233,6 @@
         "data": {
           "show_conditions": "조건 표시",
           "show_temperature": "온도 표시"
-        }
-      },
-      "legacy-template": {
-        "data": {
-          "primary": "기본 정보",
-          "secondary": "보조 정보",
-          "badge_icon": "뱃지 아이콘",
-          "badge_color": "뱃지 색",
-          "multiline_secondary": "Multiline secondary?"
-        }
-      }
-    },
-    "badge": {
-      "template": {
-        "data": {
-          "content": "내용"
         }
       }
     },

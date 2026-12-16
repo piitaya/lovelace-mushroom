@@ -6,12 +6,12 @@
     "badge": {
       "template": {
         "data": {
-          "label": "Etikett",
-          "content": "Innehåll"
+          "content": "Innehåll",
+          "label": "Etikett"
         },
         "data_description": {
-          "entity": "Används i mallar och interaktioner",
-          "area": "Används i mallar"
+          "area": "Används i mallar",
+          "entity": "Används i mallar och interaktioner"
         }
       }
     },
@@ -23,11 +23,11 @@
         "selector": {
           "states": {
             "options": {
-              "armed_home": "Larma hemmaläge",
               "armed_away": "Larma bortaläge",
+              "armed_custom_bypass": "Larm förbikopplat",
+              "armed_home": "Larma hemmaläge",
               "armed_night": "Larma nattläge",
-              "armed_vacation": "Larma semesterläge",
-              "armed_custom_bypass": "Larm förbikopplat"
+              "armed_vacation": "Larma semesterläge"
             }
           }
         }
@@ -46,11 +46,11 @@
           "hvac_modes": {
             "options": {
               "auto": "Auto",
-              "heat_cool": "Värme/Kyla",
-              "heat": "Värme",
               "cool": "Kyla",
               "dry": "Avfukta",
               "fan_only": "Endast fläkt",
+              "heat": "Värme",
+              "heat_cool": "Värme/Kyla",
               "off": "Av"
             }
           }
@@ -74,12 +74,33 @@
         }
       },
       "generic": {
+        "data": {
+          "area": "Område",
+          "collapsible_controls": "Dölj kontroller när enheten är av",
+          "color": "Färg",
+          "content_info": "Innehåll",
+          "fill_container": "Fyll container",
+          "icon_animation": "Animera ikonen när enheten är på?",
+          "icon_color": "Ikonens färg",
+          "icon_type": "Ikontyp",
+          "layout": "Layout",
+          "picture": "Bild",
+          "primary_info": "Primär information",
+          "secondary_info": "Sekundär information",
+          "use_entity_picture": "Använd enhetens bild?"
+        },
+        "data_description": {
+          "picture": "Om det är inställt kommer den att ersätta ikonen."
+        },
         "sections": {
-          "context": {
-            "name": "Kontext"
+          "badge": {
+            "name": "Märke"
           },
           "content": {
             "name": "Innehåll"
+          },
+          "context": {
+            "name": "Kontext"
           },
           "features": {
             "name": "Funktioner"
@@ -89,35 +110,24 @@
           },
           "layout": {
             "name": "Layout"
-          },
-          "badge": {
-            "name": "Märke"
           }
         },
-        "data": {
-          "color": "Färg",
-          "icon_color": "Ikonens färg",
-          "layout": "Layout",
-          "fill_container": "Fyll container",
-          "primary_info": "Primär information",
-          "secondary_info": "Sekundär information",
-          "icon_type": "Ikontyp",
-          "content_info": "Innehåll",
-          "use_entity_picture": "Använd enhetens bild?",
-          "collapsible_controls": "Dölj kontroller när enheten är av",
-          "icon_animation": "Animera ikonen när enheten är på?",
-          "picture": "Bild",
-          "area": "Område"
-        },
-        "data_description": {
-          "picture": "Om det är inställt kommer den att ersätta ikonen."
-        },
         "selector": {
-          "layout": {
+          "alignment": {
             "options": {
-              "default": "Standard",
-              "horizontal": "Horisontell",
-              "vertical": "Vertikal"
+              "center": "Centrerad",
+              "default": "Standard (början)",
+              "end": "Slutet",
+              "justify": "Anpassa",
+              "start": "Starta"
+            }
+          },
+          "icon_type": {
+            "options": {
+              "default": "Standard typ",
+              "entity-picture": "Enhetsbild",
+              "icon": "Ikon",
+              "none": "Ingen"
             }
           },
           "info": {
@@ -130,21 +140,11 @@
               "state": "Status"
             }
           },
-          "icon_type": {
+          "layout": {
             "options": {
-              "default": "Standard typ",
-              "entity-picture": "Enhetsbild",
-              "icon": "Ikon",
-              "none": "Ingen"
-            }
-          },
-          "alignment": {
-            "options": {
-              "center": "Centrerad",
-              "default": "Standard (början)",
-              "end": "Slutet",
-              "justify": "Anpassa",
-              "start": "Starta"
+              "default": "Standard",
+              "horizontal": "Horisontell",
+              "vertical": "Vertikal"
             }
           }
         }
@@ -152,6 +152,18 @@
       "humidifier": {
         "data": {
           "show_target_humidity_control": "Fuktkontroll?"
+        }
+      },
+      "legacy-template": {
+        "data": {
+          "badge_color": "Färg på märke",
+          "badge_icon": "Märke ikon",
+          "multiline_secondary": "Tillåt sekundär information över flera rader",
+          "primary": "Primär information",
+          "secondary": "Sekundär information"
+        },
+        "data_description": {
+          "entity": "Används i mallar och interaktioner"
         }
       },
       "light": {
@@ -215,15 +227,15 @@
           "badge_color": "Färg på märke",
           "badge_icon": "Märke ikon",
           "badge_text": "Emblem text",
-          "primary": "Primär information",
-          "secondary": "Sekundär information",
-          "multiline_secondary": "Tillåt sekundär information över flera rader",
           "content": "Innehåll",
           "content_layout": "Layout för innehåll",
           "features_position": "Funktionsposition",
-          "icon_tap_action": "Beteende vid tryck på ikonen",
+          "icon_double_tap_action": "Beteende för dubbeltryck på ikonen",
           "icon_hold_action": "Beteende för hållning på ikonen",
-          "icon_double_tap_action": "Beteende för dubbeltryck på ikonen"
+          "icon_tap_action": "Beteende vid tryck på ikonen",
+          "multiline_secondary": "Tillåt sekundär information över flera rader",
+          "primary": "Primär information",
+          "secondary": "Sekundär information"
         },
         "data_description": {
           "area": "Används i mallar och funktioner",
@@ -252,11 +264,11 @@
       },
       "title": {
         "data": {
-          "title": "Rubrik",
-          "subtitle": "Underrubrik",
           "alignment": "Justering",
-          "title_tap_action": "Titel tryck åtgärd",
-          "subtitle_tap_action": "Subtitle tap action"
+          "subtitle": "Underrubrik",
+          "subtitle_tap_action": "Subtitle tap action",
+          "title": "Rubrik",
+          "title_tap_action": "Titel tryck åtgärd"
         }
       },
       "update": {
@@ -271,12 +283,12 @@
         "selector": {
           "commands": {
             "options": {
-              "on_off": "Slå av/på",
-              "start_pause": "Starta/pausa",
-              "stop": "Stoppa",
-              "locate": "Lokalisera",
               "clean_spot": "Rengör punkt",
-              "return_home": "Återvänd hem"
+              "locate": "Lokalisera",
+              "on_off": "Slå av/på",
+              "return_home": "Återvänd hem",
+              "start_pause": "Starta/pausa",
+              "stop": "Stoppa"
             }
           }
         }
@@ -285,18 +297,6 @@
         "data": {
           "show_conditions": "Förhållanden?",
           "show_temperature": "Temperatur?"
-        }
-      },
-      "legacy-template": {
-        "data": {
-          "primary": "Primär information",
-          "secondary": "Sekundär information",
-          "badge_icon": "Märke ikon",
-          "badge_color": "Färg på märke",
-          "multiline_secondary": "Tillåt sekundär information över flera rader"
-        },
-        "data_description": {
-          "entity": "Används i mallar och interaktioner"
         }
       }
     },

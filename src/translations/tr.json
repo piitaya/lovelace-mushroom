@@ -3,6 +3,14 @@
     "not_found": "Varlık bulunamadı"
   },
   "editor": {
+    "badge": {
+      "template": {
+        "data": {
+          "content": "İçerik",
+          "label": "Etiket"
+        }
+      }
+    },
     "card": {
       "alarm-control-panel": {
         "data": {
@@ -11,11 +19,11 @@
         "selector": {
           "states": {
             "options": {
-              "armed_home": "Evde",
               "armed_away": "Dışarıda",
+              "armed_custom_bypass": "Özel atlatma",
+              "armed_home": "Evde",
               "armed_night": "Geceyi etkinleştir",
-              "armed_vacation": "Dışarıda",
-              "armed_custom_bypass": "Özel atlatma"
+              "armed_vacation": "Dışarıda"
             }
           }
         }
@@ -34,11 +42,11 @@
           "hvac_modes": {
             "options": {
               "auto": "Otomatik",
-              "heat_cool": "Isıtma / Soğutma",
-              "heat": "Isıtma",
               "cool": "Soğutma",
               "dry": "Kuru",
               "fan_only": "Sadece fan",
+              "heat": "Isıtma",
+              "heat_cool": "Isıtma / Soğutma",
               "off": "Kapalı"
             }
           }
@@ -63,24 +71,34 @@
       },
       "generic": {
         "data": {
+          "collapsible_controls": "Kapalıyken kontrolleri daralt",
           "color": "Renk",
-          "icon_color": "Simge renki",
-          "layout": "Düzen",
+          "content_info": "İçerik",
           "fill_container": "Alanı doldur",
+          "icon_animation": "Aktif olduğunda simgeyi hareket ettir?",
+          "icon_color": "Simge renki",
+          "icon_type": "İkon tipi",
+          "layout": "Düzen",
           "primary_info": "Birinci bilgi",
           "secondary_info": "İkinci bilgi",
-          "icon_type": "İkon tipi",
-          "content_info": "İçerik",
-          "use_entity_picture": "Varlık resmi kullanılsın?",
-          "collapsible_controls": "Kapalıyken kontrolleri daralt",
-          "icon_animation": "Aktif olduğunda simgeyi hareket ettir?"
+          "use_entity_picture": "Varlık resmi kullanılsın?"
         },
         "selector": {
-          "layout": {
+          "alignment": {
             "options": {
-              "default": "Varsayılan düzen",
-              "horizontal": "Yatay düzen",
-              "vertical": "Dikey düzen"
+              "center": "Ortala",
+              "default": "Varsayılan hizalama",
+              "end": "Sağa yasla",
+              "justify": "İki yana yasla",
+              "start": "Sola yasla"
+            }
+          },
+          "icon_type": {
+            "options": {
+              "default": "Varsayılan tip",
+              "entity-picture": "Varlık resmi",
+              "icon": "Simge",
+              "none": "Hiçbiri"
             }
           },
           "info": {
@@ -93,21 +111,11 @@
               "state": "Durum"
             }
           },
-          "icon_type": {
+          "layout": {
             "options": {
-              "default": "Varsayılan tip",
-              "entity-picture": "Varlık resmi",
-              "icon": "Simge",
-              "none": "Hiçbiri"
-            }
-          },
-          "alignment": {
-            "options": {
-              "center": "Ortala",
-              "default": "Varsayılan hizalama",
-              "end": "Sağa yasla",
-              "justify": "İki yana yasla",
-              "start": "Sola yasla"
+              "default": "Varsayılan düzen",
+              "horizontal": "Yatay düzen",
+              "vertical": "Dikey düzen"
             }
           }
         }
@@ -115,6 +123,15 @@
       "humidifier": {
         "data": {
           "show_target_humidity_control": "Nem kontrolü?"
+        }
+      },
+      "legacy-template": {
+        "data": {
+          "badge_color": "Rozet rengi",
+          "badge_icon": "Rozet simgesi",
+          "multiline_secondary": "İkinci bilgi çok satır olsun?",
+          "primary": "Birinci bilgi",
+          "secondary": "İkinci bilgi"
         }
       },
       "light": {
@@ -176,15 +193,15 @@
         "data": {
           "badge_color": "Rozet rengi",
           "badge_icon": "Rozet simgesi",
-          "primary": "Birinci bilgi",
-          "secondary": "İkinci bilgi",
-          "multiline_secondary": "İkinci bilgi çok satır olsun?",
           "content": "İçerik",
           "content_layout": "İçerik düzeni",
           "features_position": "Özellikler pozisyonu",
-          "icon_tap_action": "Simgeye dokunma davranışı",
+          "icon_double_tap_action": "Simge çift dokunma davranışı",
           "icon_hold_action": "Simge tutma davranışı",
-          "icon_double_tap_action": "Simge çift dokunma davranışı"
+          "icon_tap_action": "Simgeye dokunma davranışı",
+          "multiline_secondary": "İkinci bilgi çok satır olsun?",
+          "primary": "Birinci bilgi",
+          "secondary": "İkinci bilgi"
         },
         "selector": {
           "content_layout": {
@@ -207,10 +224,10 @@
       },
       "title": {
         "data": {
-          "title": "Başlık",
           "subtitle": "Altbaşlık",
-          "title_tap_action": "Dokunma eylemi başlığı",
-          "subtitle_tap_action": "Dokunma eylemi alt başlığı"
+          "subtitle_tap_action": "Dokunma eylemi alt başlığı",
+          "title": "Başlık",
+          "title_tap_action": "Dokunma eylemi başlığı"
         }
       },
       "update": {
@@ -225,12 +242,12 @@
         "selector": {
           "commands": {
             "options": {
-              "on_off": "Aç/Kapat",
-              "start_pause": "Başlat/duraklat",
-              "stop": "Durdur",
-              "locate": "Yeri tespit et",
               "clean_spot": "Noktayı temizle",
-              "return_home": "Eve dön"
+              "locate": "Yeri tespit et",
+              "on_off": "Aç/Kapat",
+              "return_home": "Eve dön",
+              "start_pause": "Başlat/duraklat",
+              "stop": "Durdur"
             }
           }
         }
@@ -239,23 +256,6 @@
         "data": {
           "show_conditions": "Hava koşulu?",
           "show_temperature": "Sıcaklık?"
-        }
-      },
-      "legacy-template": {
-        "data": {
-          "primary": "Birinci bilgi",
-          "secondary": "İkinci bilgi",
-          "badge_icon": "Rozet simgesi",
-          "badge_color": "Rozet rengi",
-          "multiline_secondary": "İkinci bilgi çok satır olsun?"
-        }
-      }
-    },
-    "badge": {
-      "template": {
-        "data": {
-          "label": "Etiket",
-          "content": "İçerik"
         }
       }
     },
