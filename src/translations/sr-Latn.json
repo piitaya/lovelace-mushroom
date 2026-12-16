@@ -6,12 +6,12 @@
     "badge": {
       "template": {
         "data": {
-          "label": "Oznaka",
-          "content": "Sadržaj"
+          "content": "Sadržaj",
+          "label": "Oznaka"
         },
         "data_description": {
-          "entity": "Koristi se u šablonima i interakcijama",
-          "area": "Koristi se u šablonima"
+          "area": "Koristi se u šablonima",
+          "entity": "Koristi se u šablonima i interakcijama"
         }
       }
     },
@@ -23,11 +23,11 @@
         "selector": {
           "states": {
             "options": {
-              "armed_home": "Kućni režim",
               "armed_away": "Režim van kuće",
+              "armed_custom_bypass": "Prilagođeni režim",
+              "armed_home": "Kućni režim",
               "armed_night": "Noćni režim",
-              "armed_vacation": "Režim odmora",
-              "armed_custom_bypass": "Prilagođeni režim"
+              "armed_vacation": "Režim odmora"
             }
           }
         }
@@ -46,11 +46,11 @@
           "hvac_modes": {
             "options": {
               "auto": "Automatski",
-              "heat_cool": "Grejanje/Hlađenje",
-              "heat": "Grejanje",
               "cool": "Hlađanje",
               "dry": "Odvlaživanje",
               "fan_only": "Samo ventilator",
+              "heat": "Grejanje",
+              "heat_cool": "Grejanje/Hlađenje",
               "off": "Isključeno"
             }
           }
@@ -74,12 +74,33 @@
         }
       },
       "generic": {
+        "data": {
+          "area": "Prostorija",
+          "collapsible_controls": "Skupi kontrole pri isključenju",
+          "color": "Boja",
+          "content_info": "Sadržaj",
+          "fill_container": "Popuni prostor",
+          "icon_animation": "Animiraj ikonu kada je aktivna?",
+          "icon_color": "Boja ikone",
+          "icon_type": "Tip ikone",
+          "layout": "Raspored",
+          "picture": "Slika",
+          "primary_info": "Osnovne informacije",
+          "secondary_info": "Dodatne informacije",
+          "use_entity_picture": "Koristi sliku entiteta?"
+        },
+        "data_description": {
+          "picture": "Ako je podešeno, zameniće ikonu."
+        },
         "sections": {
-          "context": {
-            "name": "Kontekst"
+          "badge": {
+            "name": "Bedž"
           },
           "content": {
             "name": "Sadržaj"
+          },
+          "context": {
+            "name": "Kontekst"
           },
           "features": {
             "name": "Funkcije"
@@ -89,35 +110,24 @@
           },
           "layout": {
             "name": "Raspored"
-          },
-          "badge": {
-            "name": "Bedž"
           }
         },
-        "data": {
-          "color": "Boja",
-          "icon_color": "Boja ikone",
-          "layout": "Raspored",
-          "fill_container": "Popuni prostor",
-          "primary_info": "Osnovne informacije",
-          "secondary_info": "Dodatne informacije",
-          "icon_type": "Tip ikone",
-          "content_info": "Sadržaj",
-          "use_entity_picture": "Koristi sliku entiteta?",
-          "collapsible_controls": "Skupi kontrole pri isključenju",
-          "icon_animation": "Animiraj ikonu kada je aktivna?",
-          "picture": "Slika",
-          "area": "Prostorija"
-        },
-        "data_description": {
-          "picture": "Ako je podešeno, zameniće ikonu."
-        },
         "selector": {
-          "layout": {
+          "alignment": {
             "options": {
-              "default": "Podrazumevani raspored",
-              "horizontal": "Horizontalni raspored",
-              "vertical": "Vertikalni raspored"
+              "center": "Centrirano",
+              "default": "Podrazumevano poravnanje",
+              "end": "Kraj",
+              "justify": "Obostrano",
+              "start": "Početak"
+            }
+          },
+          "icon_type": {
+            "options": {
+              "default": "Podrazumevani tip",
+              "entity-picture": "Slika entiteta",
+              "icon": "Ikona",
+              "none": "Bez ikone"
             }
           },
           "info": {
@@ -130,21 +140,11 @@
               "state": "Stanje"
             }
           },
-          "icon_type": {
+          "layout": {
             "options": {
-              "default": "Podrazumevani tip",
-              "entity-picture": "Slika entiteta",
-              "icon": "Ikona",
-              "none": "Bez ikone"
-            }
-          },
-          "alignment": {
-            "options": {
-              "center": "Centrirano",
-              "default": "Podrazumevano poravnanje",
-              "end": "Kraj",
-              "justify": "Obostrano",
-              "start": "Početak"
+              "default": "Podrazumevani raspored",
+              "horizontal": "Horizontalni raspored",
+              "vertical": "Vertikalni raspored"
             }
           }
         }
@@ -152,6 +152,18 @@
       "humidifier": {
         "data": {
           "show_target_humidity_control": "Kontrola vlažnosti?"
+        }
+      },
+      "legacy-template": {
+        "data": {
+          "badge_color": "Boja bedža",
+          "badge_icon": "Ikona bedža",
+          "multiline_secondary": "Dozvoli sekundarne informacije u više redova",
+          "primary": "Primarne informacije",
+          "secondary": "Sekundarne informacije"
+        },
+        "data_description": {
+          "entity": "Koristi se u šablonima i interakcijama"
         }
       },
       "light": {
@@ -215,15 +227,15 @@
           "badge_color": "Boja bedža",
           "badge_icon": "Ikona bedža",
           "badge_text": "Tekst bedža",
-          "primary": "Primarne informacije",
-          "secondary": "Sekundarne informacije",
-          "multiline_secondary": "Dozvoli sekundarne informacije u više redova",
           "content": "Sadržaj",
           "content_layout": "Raspored",
           "features_position": "Pozicija dodataka",
-          "icon_tap_action": "Jednostruki dodir ikone",
+          "icon_double_tap_action": "Dvostruki dodir ikone",
           "icon_hold_action": "Dugi dodir ikone",
-          "icon_double_tap_action": "Dvostruki dodir ikone"
+          "icon_tap_action": "Jednostruki dodir ikone",
+          "multiline_secondary": "Dozvoli sekundarne informacije u više redova",
+          "primary": "Primarne informacije",
+          "secondary": "Sekundarne informacije"
         },
         "data_description": {
           "area": "Koristi se u šablonima i funkcijama",
@@ -240,8 +252,8 @@
           },
           "features_position": {
             "options": {
-              "bottom": "Vertikalno",
-              "inline": "Horizontalno"
+              "bottom": "Dole",
+              "inline": "U liniji"
             },
             "options_description": {
               "bottom": "Prikaz svih funkcija poređanih jedna ispod druge",
@@ -252,11 +264,11 @@
       },
       "title": {
         "data": {
-          "title": "Naslov",
-          "subtitle": "Podnaslov",
           "alignment": "Poravnanje",
-          "title_tap_action": "Akcija na dodir naslova",
-          "subtitle_tap_action": "Akcija na dodir podnaslova"
+          "subtitle": "Podnaslov",
+          "subtitle_tap_action": "Akcija na dodir podnaslova",
+          "title": "Naslov",
+          "title_tap_action": "Akcija na dodir naslova"
         }
       },
       "update": {
@@ -271,12 +283,12 @@
         "selector": {
           "commands": {
             "options": {
-              "on_off": "Uključi/isključi",
-              "start_pause": "Pokreni/Pauziraj",
-              "stop": "Zaustavi",
-              "locate": "Lociraj usisivač",
               "clean_spot": "Lokalno usisavanje",
-              "return_home": "Povratak na bazu"
+              "locate": "Lociraj usisivač",
+              "on_off": "Uključi/isključi",
+              "return_home": "Povratak na bazu",
+              "start_pause": "Pokreni/Pauziraj",
+              "stop": "Zaustavi"
             }
           }
         }
@@ -285,18 +297,6 @@
         "data": {
           "show_conditions": "Vremenske prilike?",
           "show_temperature": "Temperatura?"
-        }
-      },
-      "legacy-template": {
-        "data": {
-          "primary": "Primarne informacije",
-          "secondary": "Sekundarne informacije",
-          "badge_icon": "Ikona bedža",
-          "badge_color": "Boja bedža",
-          "multiline_secondary": "Dozvoli sekundarne informacije u više redova"
-        },
-        "data_description": {
-          "entity": "Koristi se u šablonima i interakcijama"
         }
       }
     },
