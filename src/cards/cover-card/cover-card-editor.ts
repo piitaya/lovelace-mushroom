@@ -9,7 +9,7 @@ import { computeAppearanceFormSchema } from "../../shared/config/appearance-conf
 import { MushroomBaseElement } from "../../utils/base-element";
 import { GENERIC_LABELS } from "../../utils/form/generic-fields";
 import { HaFormSchema } from "../../utils/form/ha-form";
-import { computeNameSchema } from "../../utils/form/name-schema";
+import { NAME_SCHEMA } from "../../utils/form/name-schema";
 import { COVER_CARD_EDITOR_NAME, COVER_ENTITY_DOMAINS } from "./const";
 import { CoverCardConfig, coverCardConfigStruct } from "./cover-card-config";
 
@@ -19,35 +19,33 @@ const COVER_LABELS = [
   "show_tilt_position_control",
 ];
 
-const computeSchema = memoizeOne(
-  (localize: LocalizeFunc, version: string): HaFormSchema[] => [
-    { name: "entity", selector: { entity: { domain: COVER_ENTITY_DOMAINS } } },
-    computeNameSchema(version),
-    {
-      type: "grid",
-      name: "",
-      schema: [
-        {
-          name: "icon",
-          selector: { icon: {} },
-          context: { icon_entity: "entity" },
-        },
-        { name: "icon_color", selector: { ui_color: {} } },
-      ],
-    },
-    ...computeAppearanceFormSchema(localize),
-    {
-      type: "grid",
-      name: "",
-      schema: [
-        { name: "show_position_control", selector: { boolean: {} } },
-        { name: "show_tilt_position_control", selector: { boolean: {} } },
-        { name: "show_buttons_control", selector: { boolean: {} } },
-      ],
-    },
-    ...computeActionsFormSchema(),
-  ]
-);
+const computeSchema = memoizeOne((localize: LocalizeFunc): HaFormSchema[] => [
+  { name: "entity", selector: { entity: { domain: COVER_ENTITY_DOMAINS } } },
+  NAME_SCHEMA,
+  {
+    type: "grid",
+    name: "",
+    schema: [
+      {
+        name: "icon",
+        selector: { icon: {} },
+        context: { icon_entity: "entity" },
+      },
+      { name: "icon_color", selector: { ui_color: {} } },
+    ],
+  },
+  ...computeAppearanceFormSchema(localize),
+  {
+    type: "grid",
+    name: "",
+    schema: [
+      { name: "show_position_control", selector: { boolean: {} } },
+      { name: "show_tilt_position_control", selector: { boolean: {} } },
+      { name: "show_buttons_control", selector: { boolean: {} } },
+    ],
+  },
+  ...computeActionsFormSchema(),
+]);
 
 @customElement(COVER_CARD_EDITOR_NAME)
 export class CoverCardEditor
@@ -81,7 +79,7 @@ export class CoverCardEditor
     }
 
     const customLocalize = setupCustomlocalize(this.hass);
-    const schema = computeSchema(customLocalize, this.hass.config.version);
+    const schema = computeSchema(customLocalize);
 
     return html`
       <ha-form

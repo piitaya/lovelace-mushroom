@@ -8,7 +8,7 @@ import { computeInfoOptions } from "../../../shared/config/appearance-config";
 import { GENERIC_LABELS } from "../../../utils/form/generic-fields";
 import { HaFormSchema } from "../../../utils/form/ha-form";
 import { UiAction } from "../../../utils/form/ha-selector";
-import { computeNameSchema } from "../../../utils/form/name-schema";
+import { NAME_SCHEMA } from "../../../utils/form/name-schema";
 import { computeChipEditorComponentName } from "../../../utils/lovelace/chip/chip-element";
 import { AlarmControlPanelChipConfig } from "../../../utils/lovelace/chip/types";
 import { LovelaceChipEditor } from "../../../utils/lovelace/types";
@@ -24,15 +24,12 @@ const actions: UiAction[] = [
 ];
 
 const computeSchema = memoizeOne(
-  (
-    customLocalize: ReturnType<typeof setupCustomlocalize>,
-    version: string
-  ): HaFormSchema[] => [
+  (customLocalize: ReturnType<typeof setupCustomlocalize>): HaFormSchema[] => [
     {
       name: "entity",
       selector: { entity: { domain: ALARM_CONTROl_PANEL_ENTITY_DOMAINS } },
     },
-    computeNameSchema(version),
+    NAME_SCHEMA,
     {
       name: "content_info",
       selector: {
@@ -81,7 +78,7 @@ export class AlarmControlPanelChipEditor
     }
 
     const customLocalize = setupCustomlocalize(this.hass);
-    const schema = computeSchema(customLocalize, this.hass.config.version);
+    const schema = computeSchema(customLocalize);
 
     return html`
       <ha-form

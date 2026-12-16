@@ -9,7 +9,7 @@ import { computeAppearanceFormSchema } from "../../shared/config/appearance-conf
 import { MushroomBaseElement } from "../../utils/base-element";
 import { GENERIC_LABELS } from "../../utils/form/generic-fields";
 import { HaFormSchema } from "../../utils/form/ha-form";
-import { computeNameSchema } from "../../utils/form/name-schema";
+import { NAME_SCHEMA } from "../../utils/form/name-schema";
 import {
   ClimateCardConfig,
   climateCardConfigStruct,
@@ -20,16 +20,12 @@ import { CLIMATE_CARD_EDITOR_NAME, CLIMATE_ENTITY_DOMAINS } from "./const";
 const CLIMATE_LABELS = ["hvac_modes", "show_temperature_control"] as string[];
 
 const computeSchema = memoizeOne(
-  (
-    localize: LocalizeFunc,
-    customLocalize: LocalizeFunc,
-    version: string
-  ): HaFormSchema[] => [
+  (localize: LocalizeFunc, customLocalize: LocalizeFunc): HaFormSchema[] => [
     {
       name: "entity",
       selector: { entity: { domain: CLIMATE_ENTITY_DOMAINS } },
     },
-    computeNameSchema(version),
+    NAME_SCHEMA,
     {
       name: "icon",
       selector: { icon: {} },
@@ -95,11 +91,7 @@ export class ClimateCardEditor
     }
 
     const customLocalize = setupCustomlocalize(this.hass);
-    const schema = computeSchema(
-      this.hass!.localize,
-      customLocalize,
-      this.hass!.config.version
-    );
+    const schema = computeSchema(this.hass!.localize, customLocalize);
 
     return html`
       <ha-form

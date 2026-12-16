@@ -9,7 +9,7 @@ import { computeAppearanceFormSchema } from "../../shared/config/appearance-conf
 import { MushroomBaseElement } from "../../utils/base-element";
 import { GENERIC_LABELS } from "../../utils/form/generic-fields";
 import { HaFormSchema } from "../../utils/form/ha-form";
-import { computeNameSchema } from "../../utils/form/name-schema";
+import { NAME_SCHEMA } from "../../utils/form/name-schema";
 import {
   MEDIA_PLAYER_CARD_EDITOR_NAME,
   MEDIA_PLAYER_ENTITY_DOMAINS,
@@ -29,74 +29,72 @@ export const MEDIA_LABELS = [
   "volume_controls",
 ];
 
-const computeSchema = memoizeOne(
-  (localize: LocalizeFunc, version: string): HaFormSchema[] => [
-    {
-      name: "entity",
-      selector: { entity: { domain: MEDIA_PLAYER_ENTITY_DOMAINS } },
-    },
-    computeNameSchema(version),
-    {
-      type: "grid",
-      name: "",
-      schema: [
-        {
-          name: "icon",
-          selector: { icon: {} },
-          context: { icon_entity: "entity" },
-        },
-        { name: "icon_color", selector: { ui_color: {} } },
-      ],
-    },
-    ...computeAppearanceFormSchema(localize),
-    {
-      type: "grid",
-      name: "",
-      schema: [
-        { name: "use_media_info", selector: { boolean: {} } },
-        { name: "show_volume_level", selector: { boolean: {} } },
-      ],
-    },
-    {
-      type: "grid",
-      name: "",
-      schema: [
-        {
-          name: "volume_controls",
-          selector: {
-            select: {
-              options: MEDIA_PLAYER_VOLUME_CONTROLS.map((control) => ({
-                value: control,
-                label: localize(
-                  `editor.card.media-player.volume_controls_list.${control}`
-                ),
-              })),
-              mode: "list",
-              multiple: true,
-            },
+const computeSchema = memoizeOne((localize: LocalizeFunc): HaFormSchema[] => [
+  {
+    name: "entity",
+    selector: { entity: { domain: MEDIA_PLAYER_ENTITY_DOMAINS } },
+  },
+  NAME_SCHEMA,
+  {
+    type: "grid",
+    name: "",
+    schema: [
+      {
+        name: "icon",
+        selector: { icon: {} },
+        context: { icon_entity: "entity" },
+      },
+      { name: "icon_color", selector: { ui_color: {} } },
+    ],
+  },
+  ...computeAppearanceFormSchema(localize),
+  {
+    type: "grid",
+    name: "",
+    schema: [
+      { name: "use_media_info", selector: { boolean: {} } },
+      { name: "show_volume_level", selector: { boolean: {} } },
+    ],
+  },
+  {
+    type: "grid",
+    name: "",
+    schema: [
+      {
+        name: "volume_controls",
+        selector: {
+          select: {
+            options: MEDIA_PLAYER_VOLUME_CONTROLS.map((control) => ({
+              value: control,
+              label: localize(
+                `editor.card.media-player.volume_controls_list.${control}`
+              ),
+            })),
+            mode: "list",
+            multiple: true,
           },
         },
-        {
-          name: "media_controls",
-          selector: {
-            select: {
-              options: MEDIA_LAYER_MEDIA_CONTROLS.map((control) => ({
-                value: control,
-                label: localize(
-                  `editor.card.media-player.media_controls_list.${control}`
-                ),
-              })),
-              mode: "list",
-              multiple: true,
-            },
+      },
+      {
+        name: "media_controls",
+        selector: {
+          select: {
+            options: MEDIA_LAYER_MEDIA_CONTROLS.map((control) => ({
+              value: control,
+              label: localize(
+                `editor.card.media-player.media_controls_list.${control}`
+              ),
+            })),
+            mode: "list",
+            multiple: true,
           },
         },
-        { name: "collapsible_controls", selector: { boolean: {} } },
-      ],
-    },
-    ...computeActionsFormSchema(),
-  ]
-);
+      },
+      { name: "collapsible_controls", selector: { boolean: {} } },
+    ],
+  },
+  ...computeActionsFormSchema(),
+]);
 
 @customElement(MEDIA_PLAYER_CARD_EDITOR_NAME)
 export class MediaCardEditor
@@ -130,7 +128,7 @@ export class MediaCardEditor
     }
 
     const customLocalize = setupCustomlocalize(this.hass!);
-    const schema = computeSchema(customLocalize, this.hass.config.version);
+    const schema = computeSchema(customLocalize);
 
     return html`
       <ha-form

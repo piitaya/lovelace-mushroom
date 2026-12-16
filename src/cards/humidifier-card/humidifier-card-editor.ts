@@ -9,7 +9,7 @@ import { computeAppearanceFormSchema } from "../../shared/config/appearance-conf
 import { MushroomBaseElement } from "../../utils/base-element";
 import { GENERIC_LABELS } from "../../utils/form/generic-fields";
 import { HaFormSchema } from "../../utils/form/ha-form";
-import { computeNameSchema } from "../../utils/form/name-schema";
+import { NAME_SCHEMA } from "../../utils/form/name-schema";
 import {
   HUMIDIFIER_CARD_EDITOR_NAME,
   HUMIDIFIER_ENTITY_DOMAINS,
@@ -21,37 +21,35 @@ import {
 
 const HUMIDIFIER_FIELDS = ["show_target_humidity_control"];
 
-const computeSchema = memoizeOne(
-  (localize: LocalizeFunc, version: string): HaFormSchema[] => [
-    {
-      name: "entity",
-      selector: { entity: { domain: HUMIDIFIER_ENTITY_DOMAINS } },
-    },
-    computeNameSchema(version),
-    {
-      type: "grid",
-      name: "",
-      schema: [
-        {
-          name: "icon",
-          selector: { icon: {} },
-          context: { icon_entity: "entity" },
-        },
-        { name: "icon_color", selector: { ui_color: {} } },
-      ],
-    },
-    ...computeAppearanceFormSchema(localize),
-    {
-      type: "grid",
-      name: "",
-      schema: [
-        { name: "show_target_humidity_control", selector: { boolean: {} } },
-        { name: "collapsible_controls", selector: { boolean: {} } },
-      ],
-    },
-    ...computeActionsFormSchema(),
-  ]
-);
+const computeSchema = memoizeOne((localize: LocalizeFunc): HaFormSchema[] => [
+  {
+    name: "entity",
+    selector: { entity: { domain: HUMIDIFIER_ENTITY_DOMAINS } },
+  },
+  NAME_SCHEMA,
+  {
+    type: "grid",
+    name: "",
+    schema: [
+      {
+        name: "icon",
+        selector: { icon: {} },
+        context: { icon_entity: "entity" },
+      },
+      { name: "icon_color", selector: { ui_color: {} } },
+    ],
+  },
+  ...computeAppearanceFormSchema(localize),
+  {
+    type: "grid",
+    name: "",
+    schema: [
+      { name: "show_target_humidity_control", selector: { boolean: {} } },
+      { name: "collapsible_controls", selector: { boolean: {} } },
+    ],
+  },
+  ...computeActionsFormSchema(),
+]);
 
 @customElement(HUMIDIFIER_CARD_EDITOR_NAME)
 export class HumidifierCardEditor
@@ -85,7 +83,7 @@ export class HumidifierCardEditor
     }
 
     const customLocalize = setupCustomlocalize(this.hass);
-    const schema = computeSchema(customLocalize, this.hass.config.version);
+    const schema = computeSchema(customLocalize);
 
     return html`
       <ha-form

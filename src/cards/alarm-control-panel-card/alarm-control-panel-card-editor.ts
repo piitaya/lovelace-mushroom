@@ -10,7 +10,7 @@ import { MushroomBaseElement } from "../../utils/base-element";
 import { GENERIC_LABELS } from "../../utils/form/generic-fields";
 import { HaFormSchema } from "../../utils/form/ha-form";
 import { UiAction } from "../../utils/form/ha-selector";
-import { computeNameSchema } from "../../utils/form/name-schema";
+import { NAME_SCHEMA } from "../../utils/form/name-schema";
 import {
   AlarmControlPanelCardConfig,
   alarmControlPanelCardCardConfigStruct,
@@ -38,16 +38,12 @@ const states = [
 ];
 
 const computeSchema = memoizeOne(
-  (
-    localize: LocalizeFunc,
-    customLocalize: LocalizeFunc,
-    version: string
-  ): HaFormSchema[] => [
+  (localize: LocalizeFunc, customLocalize: LocalizeFunc): HaFormSchema[] => [
     {
       name: "entity",
       selector: { entity: { domain: ALARM_CONTROl_PANEL_ENTITY_DOMAINS } },
     },
-    computeNameSchema(version),
+    NAME_SCHEMA,
     {
       name: "icon",
       selector: { icon: {} },
@@ -86,11 +82,7 @@ export class SwitchCardEditor
     }
 
     const customLocalize = setupCustomlocalize(this.hass!);
-    const schema = computeSchema(
-      this.hass!.localize,
-      customLocalize,
-      this.hass!.config.version
-    );
+    const schema = computeSchema(this.hass!.localize, customLocalize);
 
     return html`
       <ha-form
