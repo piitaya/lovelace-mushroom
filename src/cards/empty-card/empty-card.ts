@@ -5,6 +5,7 @@ import {
   LovelaceCardEditor,
   type LovelaceGridOptions,
 } from "../../ha";
+import { loadTranslations } from "../../localize";
 import { MushroomBaseElement } from "../../utils/base-element";
 import { registerCustomCard } from "../../utils/custom-cards";
 import { EMPTY_CARD_EDITOR_NAME, EMPTY_CARD_NAME } from "./const";
@@ -21,7 +22,7 @@ export class EmptyCard extends MushroomBaseElement implements LovelaceCard {
   @property({ type: Boolean }) public preview = false;
 
   public static async getConfigElement(): Promise<LovelaceCardEditor> {
-    await import("./empty-card-editor");
+    await Promise.all([import("./empty-card-editor"), loadTranslations()]);
     return document.createElement(EMPTY_CARD_EDITOR_NAME) as LovelaceCardEditor;
   }
 

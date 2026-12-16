@@ -1,85 +1,47 @@
 import { IntlMessageFormat } from "intl-messageformat";
+import { ReactiveController, ReactiveControllerHost } from "lit";
 import { HomeAssistant } from "./ha";
-import * as ar from "./translations/ar.json";
-import * as bg from "./translations/bg.json";
-import * as ca from "./translations/ca.json";
-import * as cs from "./translations/cs.json";
-import * as da from "./translations/da.json";
-import * as de from "./translations/de.json";
-import * as el from "./translations/el.json";
 import * as en from "./translations/en.json";
-import * as es from "./translations/es.json";
-import * as fi from "./translations/fi.json";
-import * as fr from "./translations/fr.json";
-import * as he from "./translations/he.json";
-import * as hu from "./translations/hu.json";
-import * as id from "./translations/id.json";
-import * as it from "./translations/it.json";
-import * as ko_KR from "./translations/ko-KR.json";
-import * as nb from "./translations/nb.json";
-import * as nl from "./translations/nl.json";
-import * as pl from "./translations/pl.json";
-import * as pt_BR from "./translations/pt-BR.json";
-import * as pt_PT from "./translations/pt-PT.json";
-import * as ro from "./translations/ro.json";
-import * as ru from "./translations/ru.json";
-import * as sk from "./translations/sk.json";
-import * as sl from "./translations/sl.json";
-import * as sr from "./translations/sr.json";
-import * as sr_Latn from "./translations/sr-Latn.json";
-import * as sv from "./translations/sv.json";
-import * as tr from "./translations/tr.json";
-import * as uk from "./translations/uk.json";
-import * as vi from "./translations/vi.json";
-import * as zh_Hans from "./translations/zh-Hans.json";
-import * as zh_Hant from "./translations/zh-Hant.json";
 
-const languages: Record<string, unknown> = {
-  ar,
-  bg,
-  ca,
-  cs,
-  da,
-  de,
-  el,
-  en,
-  es,
-  fi,
-  fr,
-  he,
-  hu,
-  id,
-  it,
-  "ko-KR": ko_KR,
-  nb,
-  nl,
-  pl,
-  "pt-BR": pt_BR,
-  "pt-PT": pt_PT,
-  ro,
-  ru,
-  sl,
-  sk,
-  sr,
-  "sr-Latn": sr_Latn,
-  sv,
-  tr,
-  uk,
-  vi,
-  "zh-Hans": zh_Hans,
-  "zh-Hant": zh_Hant,
-};
+const DEFAULT_LANGUAGE = "en";
 
-const DEFAULT_LANG = "en";
+const loaders = import.meta.glob<Record<string, unknown>>(
+  ["./translations/*.json", "!./translations/en.json"],
+  { import: "default" }
+);
 
-function getTranslatedString(key: string, lang: string): string | undefined {
+const languages: Record<string, unknown> = { en };
+
+const loading = new Map<string, Promise<void>>();
+
+export function loadTranslations(
+  language: string = document.documentElement.lang
+): Promise<void> | undefined {
+  const loader = loaders[`./translations/${language}.json`];
+  if (!loader || language in languages) {
+    return undefined;
+  }
+  let promise = loading.get(language);
+  if (!promise) {
+    promise = loader().then(
+      (translations) => {
+        languages[language] = translations;
+      },
+      (err) => {
+        languages[language] = {};
+        console.error(`Failed to load "${language}" translations`, err);
+      }
+    );
+    loading.set(language, promise);
+  }
+  return promise;
+}
+
+function getTranslatedString(key: string, language: string): unknown {
   try {
     return key
       .split(".")
-      .reduce(
-        (o, i) => (o as Record<string, unknown>)[i],
-        languages[lang]
-      ) as string;
+      .reduce((o, i) => (o as Record<string, unknown>)[i], languages[language]);
   } catch (_) {
     return undefined;
   }
@@ -87,12 +49,11 @@ function getTranslatedString(key: string, lang: string): string | undefined {
 
 export function findTranslation(
   keys: string[],
-  hass?: HomeAssistant
+  language: string
 ): string | undefined {
-  const lang = hass?.locale.language ?? DEFAULT_LANG;
-  for (const language of new Set([lang, DEFAULT_LANG])) {
+  for (const lang of new Set([language, DEFAULT_LANGUAGE])) {
     for (const key of keys) {
-      const translated = getTranslatedString(key, language);
+      const translated = getTranslatedString(key, lang);
       if (translated && typeof translated === "string") {
         return translated;
       }
@@ -101,23 +62,64 @@ export function findTranslation(
   return undefined;
 }
 
-export default function setupCustomlocalize(hass?: HomeAssistant) {
-  return function (key: string, argObject: Record<string, any> = {}) {
-    const lang = hass?.locale.language ?? DEFAULT_LANG;
+export type LocalizeFunc = (
+  key: string,
+  argObject?: Record<string, any>
+) => string;
 
-    let translated = getTranslatedString(key, lang);
-    if (!translated) translated = getTranslatedString(key, DEFAULT_LANG);
-
+const createLocalize =
+  (language: string): LocalizeFunc =>
+  (key, argObject = {}) => {
+    const translated = findTranslation([key], language);
     if (!translated) return key;
     try {
-      const translatedMessage = new IntlMessageFormat(translated, lang);
+      const translatedMessage = new IntlMessageFormat(translated, language);
       return translatedMessage.format<string>(argObject) as string;
     } catch (e) {
       console.error(
-        `Error formatting message for key "${key}" with lang "${lang}":`,
+        `Error formatting message for key "${key}" with lang "${language}":`,
         e
       );
       return translated;
     }
   };
+
+export type TranslationsHost = ReactiveControllerHost & {
+  hass?: HomeAssistant;
+};
+
+export class TranslationsController implements ReactiveController {
+  public language = DEFAULT_LANGUAGE;
+
+  public localize = createLocalize(DEFAULT_LANGUAGE);
+
+  private _hassLanguage?: string;
+
+  constructor(protected _host: TranslationsHost) {
+    _host.addController(this);
+  }
+
+  public hostUpdate(): void {
+    const language = this._host.hass?.language;
+    if (!language || language === this._hassLanguage) {
+      return;
+    }
+    this._hassLanguage = language;
+    const loaded = loadTranslations(language);
+    if (!loaded) {
+      this._setLanguage(language);
+      return;
+    }
+    loaded.then(() => {
+      if (this._hassLanguage === language) {
+        this._setLanguage(language);
+        this._host.requestUpdate();
+      }
+    });
+  }
+
+  private _setLanguage(language: string): void {
+    this.language = language;
+    this.localize = createLocalize(language);
+  }
 }

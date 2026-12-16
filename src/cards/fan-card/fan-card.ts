@@ -21,6 +21,7 @@ import {
   LovelaceCard,
   LovelaceCardEditor,
 } from "../../ha";
+import { loadTranslations } from "../../localize";
 import "../../shared/badge-icon";
 import "../../shared/button";
 import "../../shared/card";
@@ -63,7 +64,7 @@ export class FanCard
   implements LovelaceCard
 {
   public static async getConfigElement(): Promise<LovelaceCardEditor> {
-    await import("./fan-card-editor");
+    await Promise.all([import("./fan-card-editor"), loadTranslations()]);
     return document.createElement(FAN_CARD_EDITOR_NAME) as LovelaceCardEditor;
   }
 

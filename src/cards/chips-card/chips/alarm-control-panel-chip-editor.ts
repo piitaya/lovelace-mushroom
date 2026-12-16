@@ -2,7 +2,7 @@ import { html, LitElement, nothing } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import { fireEvent, HomeAssistant } from "../../../ha";
 import { computeActionsFormSchema } from "../../../shared/config/actions-config";
-import { editorTranslations } from "../../../utils/form/editor-translations";
+import { EditorTranslationsController } from "../../../utils/form/editor-translations";
 import { HaFormSchema } from "../../../utils/form/ha-form";
 import { UiAction } from "../../../utils/form/ha-selector";
 import { NAME_SCHEMA } from "../../../utils/form/name-schema";
@@ -58,7 +58,7 @@ export class AlarmControlPanelChipEditor
     this._config = config;
   }
 
-  private _translations = editorTranslations(() => this.hass);
+  private _translations = new EditorTranslationsController(this);
 
   protected render() {
     if (!this.hass || !this._config) {

@@ -18,6 +18,7 @@ import {
   UpdateEntity,
   updateIsInstalling,
 } from "../../ha";
+import { loadTranslations } from "../../localize";
 import "../../shared/badge-icon";
 import "../../shared/card";
 import "../../shared/shape-icon";
@@ -50,7 +51,7 @@ export class UpdateCard
   implements LovelaceCard
 {
   public static async getConfigElement(): Promise<LovelaceCardEditor> {
-    await import("./update-card-editor");
+    await Promise.all([import("./update-card-editor"), loadTranslations()]);
     return document.createElement(
       UPDATE_CARD_EDITOR_NAME
     ) as LovelaceCardEditor;

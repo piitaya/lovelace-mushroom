@@ -2,7 +2,7 @@ import { html, LitElement, nothing } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import { assert } from "superstruct";
 import { fireEvent, LovelaceBadgeEditor, type HomeAssistant } from "../../ha";
-import { editorTranslations } from "../../utils/form/editor-translations";
+import { EditorTranslationsController } from "../../utils/form/editor-translations";
 import { HaFormSchema } from "../../utils/form/ha-form";
 import {
   TemplateBadgeConfig,
@@ -80,7 +80,10 @@ export class MushroomTemplateBadgeEditor
     this._config = config;
   }
 
-  private _translations = editorTranslations(() => this.hass, "badge.template");
+  private _translations = new EditorTranslationsController(
+    this,
+    "badge.template"
+  );
 
   protected render() {
     if (!this.hass || !this._config) {

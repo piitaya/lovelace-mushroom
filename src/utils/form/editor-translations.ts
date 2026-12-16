@@ -1,48 +1,62 @@
-import { HomeAssistant } from "../../ha";
-import { findTranslation } from "../../localize";
+import memoizeOne from "memoize-one";
+import {
+  findTranslation,
+  TranslationsController,
+  TranslationsHost,
+} from "../../localize";
 import { HaFormSchema } from "./ha-form";
 
 const GENERIC_TYPE = "card.generic";
 
-export interface EditorTranslations {
-  computeLabel: (schema: HaFormSchema) => string;
-  computeHelper: (schema: HaFormSchema) => string | undefined;
-  localizeValue: (key: string) => string;
-}
+export class EditorTranslationsController extends TranslationsController {
+  constructor(
+    host: TranslationsHost,
+    private _type?: string
+  ) {
+    super(host);
+  }
 
-export const editorTranslations = (
-  getHass: () => HomeAssistant | undefined,
-  type?: string
-): EditorTranslations => {
-  const bases = (type ? [type, GENERIC_TYPE] : [GENERIC_TYPE]).map(
-    (base) => `editor.${base}`
-  );
+  public get computeLabel() {
+    return this._form(this.language).computeLabel;
+  }
 
-  const find = (key: string): string | undefined =>
-    findTranslation(
-      bases.map((base) => `${base}.${key}`),
-      getHass()
-    );
+  public get computeHelper() {
+    return this._form(this.language).computeHelper;
+  }
 
-  return {
-    computeLabel: (schema) => {
-      if (schema.type === "expandable") {
-        return find(`sections.${schema.name}.name`) ?? "";
-      }
-      return (
-        find(`data.${schema.name}`) ??
-        getHass()?.localize(
-          `ui.panel.lovelace.editor.card.generic.${schema.name}`
-        ) ??
-        ""
+  public get localizeValue() {
+    return this._form(this.language).localizeValue;
+  }
+
+  private _form = memoizeOne((language: string) => {
+    const types = this._type ? [this._type, GENERIC_TYPE] : [GENERIC_TYPE];
+
+    const find = (key: string): string | undefined =>
+      findTranslation(
+        types.map((type) => `editor.${type}.${key}`),
+        language
       );
-    },
-    computeHelper: (schema) => {
-      if (schema.type === "expandable") {
-        return find(`sections.${schema.name}.description`);
-      }
-      return find(`data_description.${schema.name}`);
-    },
-    localizeValue: (key) => find(`selector.${key}`) ?? "",
-  };
-};
+
+    return {
+      computeLabel: (schema: HaFormSchema): string => {
+        if (schema.type === "expandable") {
+          return find(`sections.${schema.name}.name`) ?? "";
+        }
+        return (
+          find(`data.${schema.name}`) ??
+          this._host.hass?.localize(
+            `ui.panel.lovelace.editor.card.generic.${schema.name}`
+          ) ??
+          ""
+        );
+      },
+      computeHelper: (schema: HaFormSchema): string | undefined => {
+        if (schema.type === "expandable") {
+          return find(`sections.${schema.name}.description`);
+        }
+        return find(`data_description.${schema.name}`);
+      },
+      localizeValue: (key: string): string => find(`selector.${key}`) ?? "",
+    };
+  });
+}

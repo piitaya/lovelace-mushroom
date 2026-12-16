@@ -4,7 +4,7 @@ import { guard } from "lit/directives/guard.js";
 import { keyed } from "lit/directives/keyed.js";
 import type { SortableEvent } from "sortablejs";
 import { fireEvent, sortableStyles } from "../../ha";
-import setupCustomlocalize from "../../localize";
+import { TranslationsController } from "../../localize";
 import { MushroomBaseElement } from "../../utils/base-element";
 import { getChipElementClass } from "../../utils/lovelace/chip-element-editor";
 import { CHIP_LIST, LovelaceChipConfig } from "../../utils/lovelace/chip/types";
@@ -35,6 +35,8 @@ export class ChipsCardEditorChips extends MushroomBaseElement {
 
   @state() private _selectorKey = 0;
 
+  private _translations = new TranslationsController(this);
+
   private _sortable?;
 
   public connectedCallback() {
@@ -52,7 +54,7 @@ export class ChipsCardEditorChips extends MushroomBaseElement {
       return nothing;
     }
 
-    const customLocalize = setupCustomlocalize(this.hass);
+    const customLocalize = this._translations.localize;
 
     return html`
       <h3>
@@ -168,9 +170,8 @@ export class ChipsCardEditorChips extends MushroomBaseElement {
 
   private async _createSortable() {
     if (!Sortable) {
-      const sortableImport = await import(
-        "sortablejs/modular/sortable.core.esm"
-      );
+      const sortableImport =
+        await import("sortablejs/modular/sortable.core.esm");
 
       Sortable = sortableImport.Sortable;
       Sortable.mount(sortableImport.OnSpill);
@@ -249,14 +250,14 @@ export class ChipsCardEditorChips extends MushroomBaseElement {
   }
 
   private _renderChipLabel(chipConf: LovelaceChipConfig): string {
-    const customLocalize = setupCustomlocalize(this.hass);
+    const customLocalize = this._translations.localize;
     return customLocalize(`editor.chip.chip-picker.types.${chipConf.type}`);
   }
 
   private _renderChipSecondary(
     chipConf: LovelaceChipConfig
   ): string | undefined {
-    const customLocalize = setupCustomlocalize(this.hass);
+    const customLocalize = this._translations.localize;
     if ("entity" in chipConf && chipConf.entity) {
       return `${this.getEntityName(chipConf.entity) ?? chipConf.entity ?? ""}`;
     }

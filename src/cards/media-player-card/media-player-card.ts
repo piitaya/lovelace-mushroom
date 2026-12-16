@@ -21,6 +21,7 @@ import {
   LovelaceCardEditor,
   MediaPlayerEntity,
 } from "../../ha";
+import { loadTranslations } from "../../localize";
 import "../../shared/badge-icon";
 import "../../shared/card";
 import "../../shared/shape-avatar";
@@ -67,7 +68,10 @@ export class MediaPlayerCard
   implements LovelaceCard
 {
   public static async getConfigElement(): Promise<LovelaceCardEditor> {
-    await import("./media-player-card-editor");
+    await Promise.all([
+      import("./media-player-card-editor"),
+      loadTranslations(),
+    ]);
     return document.createElement(
       MEDIA_PLAYER_CARD_EDITOR_NAME
     ) as LovelaceCardEditor;

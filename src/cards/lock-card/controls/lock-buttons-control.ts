@@ -8,7 +8,7 @@ import {
   LOCK_SUPPORT_OPEN,
   supportsFeature,
 } from "../../../ha";
-import setupCustomlocalize from "../../../localize";
+import { TranslationsController } from "../../../localize";
 import { isActionPending, isLocked, isUnlocked } from "../utils";
 
 interface LockButton {
@@ -57,6 +57,8 @@ export class LockButtonsControl extends LitElement {
 
   @property({ type: Boolean }) public fill: boolean = false;
 
+  private _translations = new TranslationsController(this);
+
   private callService(e: CustomEvent) {
     e.stopPropagation();
     const entry = (e.target! as any).entry as LockButton;
@@ -67,7 +69,7 @@ export class LockButtonsControl extends LitElement {
 
   protected render(): TemplateResult {
     const rtl = computeRTL(this.hass);
-    const customLocalize = setupCustomlocalize(this.hass!);
+    const customLocalize = this._translations.localize;
 
     return html`
       <mushroom-button-group .fill=${this.fill} ?rtl=${rtl}

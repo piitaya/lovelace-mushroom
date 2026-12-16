@@ -4,7 +4,7 @@ import { assert } from "superstruct";
 import { LovelaceCardEditor, fireEvent } from "../../ha";
 import { ALIGNMENTS } from "../../shared/config/appearance-config";
 import { MushroomBaseElement } from "../../utils/base-element";
-import { editorTranslations } from "../../utils/form/editor-translations";
+import { EditorTranslationsController } from "../../utils/form/editor-translations";
 import { HaFormSchema } from "../../utils/form/ha-form";
 import { UiAction } from "../../utils/form/ha-selector";
 import { TITLE_CARD_EDITOR_NAME } from "./const";
@@ -52,7 +52,7 @@ export class TitleCardEditor
     this._config = config;
   }
 
-  private _translations = editorTranslations(() => this.hass, "card.title");
+  private _translations = new EditorTranslationsController(this, "card.title");
 
   protected render() {
     if (!this.hass || !this._config) {

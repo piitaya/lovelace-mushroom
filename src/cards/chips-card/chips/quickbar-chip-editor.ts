@@ -1,7 +1,7 @@
 import { html, LitElement, nothing } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import { fireEvent, HomeAssistant } from "../../../ha";
-import { editorTranslations } from "../../../utils/form/editor-translations";
+import { EditorTranslationsController } from "../../../utils/form/editor-translations";
 import { HaFormSchema } from "../../../utils/form/ha-form";
 import { computeChipEditorComponentName } from "../../../utils/lovelace/chip/chip-element";
 import {
@@ -40,7 +40,7 @@ export class QuickBarChipEditor
     this._config = config;
   }
 
-  private _translations = editorTranslations(() => this.hass);
+  private _translations = new EditorTranslationsController(this);
 
   protected render() {
     if (!this.hass || !this._config) {
