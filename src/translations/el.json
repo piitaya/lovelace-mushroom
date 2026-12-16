@@ -1,5 +1,12 @@
 {
   "editor": {
+    "badge": {
+      "template": {
+        "data": {
+          "content": "Περιεχόμενο"
+        }
+      }
+    },
     "card": {
       "alarm-control-panel": {
         "data": {
@@ -8,11 +15,11 @@
         "selector": {
           "states": {
             "options": {
-              "armed_home": "Οπλισμός εντός",
               "armed_away": "Οπλισμός ως Εκτός σπιτιού",
+              "armed_custom_bypass": "Προσαρμοσμένη παράκαμψη",
+              "armed_home": "Οπλισμός εντός",
               "armed_night": "Οπλισμός νυκτός",
-              "armed_vacation": "Οπλισμός διακοπών",
-              "armed_custom_bypass": "Προσαρμοσμένη παράκαμψη"
+              "armed_vacation": "Οπλισμός διακοπών"
             }
           }
         }
@@ -20,6 +27,21 @@
       "chips": {
         "data": {
           "alignment": "Ευθυγράμμιση"
+        }
+      },
+      "climate": {
+        "selector": {
+          "hvac_modes": {
+            "options": {
+              "auto": "Αυτόματο",
+              "cool": "Ψύξη",
+              "dry": "Ξηρός",
+              "fan_only": "Μόνο ανεμιστήρας",
+              "heat": "Θέρμανση",
+              "heat_cool": "Θέρμανση/Ψύξη",
+              "off": "Ανενεργό"
+            }
+          }
         }
       },
       "cover": {
@@ -36,20 +58,22 @@
       },
       "generic": {
         "data": {
+          "content_info": "Περιεχόμενο",
+          "icon_animation": "Κίνηση εικονιδίου όταν είναι ενεργό;",
           "icon_color": "Χρώμα εικονιδίου",
           "layout": "Διάταξη",
           "primary_info": "Πρωτεύουσες πληροφορίες",
           "secondary_info": "Δευτερεύουσες πληροφορίες",
-          "content_info": "Περιεχόμενο",
-          "use_entity_picture": "Χρήση εικόνας οντότητας;",
-          "icon_animation": "Κίνηση εικονιδίου όταν είναι ενεργό;"
+          "use_entity_picture": "Χρήση εικόνας οντότητας;"
         },
         "selector": {
-          "layout": {
+          "alignment": {
             "options": {
-              "default": "Προεπιλεγμένη διάταξη",
-              "horizontal": "Οριζόντια διάταξη",
-              "vertical": "Κάθετη διάταξη"
+              "center": "Στοίχιση στο κέντρο",
+              "default": "Προεπιλεγμένη στοίχιση",
+              "end": "Στοίχιση δεξιά",
+              "justify": "Πλήρης στοίχιση",
+              "start": "Στοίχιση αριστερά"
             }
           },
           "info": {
@@ -62,15 +86,20 @@
               "state": "Κατάσταση"
             }
           },
-          "alignment": {
+          "layout": {
             "options": {
-              "center": "Στοίχιση στο κέντρο",
-              "default": "Προεπιλεγμένη στοίχιση",
-              "end": "Στοίχιση δεξιά",
-              "justify": "Πλήρης στοίχιση",
-              "start": "Στοίχιση αριστερά"
+              "default": "Προεπιλεγμένη διάταξη",
+              "horizontal": "Οριζόντια διάταξη",
+              "vertical": "Κάθετη διάταξη"
             }
           }
+        }
+      },
+      "legacy-template": {
+        "data": {
+          "multiline_secondary": "Δευτερεύουσες πολλαπλών γραμμών;",
+          "primary": "Πρωτεύουσες πληροφορίες",
+          "secondary": "Δευτερεύουσες πληροφορίες"
         }
       },
       "light": {
@@ -110,15 +139,15 @@
       },
       "template": {
         "data": {
-          "primary": "Πρωτεύουσες πληροφορίες",
-          "secondary": "Δευτερεύουσες πληροφορίες",
-          "multiline_secondary": "Δευτερεύουσες πολλαπλών γραμμών;",
           "content": "Περιεχόμενο",
           "content_layout": "Διάταξη περιεχομένου",
           "features_position": "Θέση χαρακτηριστικών",
-          "icon_tap_action": "Συμπεριφορά πατήματος εικονιδίου",
+          "icon_double_tap_action": "Συμπεριφορά διπλού πατήματος εικονιδίου",
           "icon_hold_action": "Συμπεριφορά πατήματος και κρατήματος εικονιδίου",
-          "icon_double_tap_action": "Συμπεριφορά διπλού πατήματος εικονιδίου"
+          "icon_tap_action": "Συμπεριφορά πατήματος εικονιδίου",
+          "multiline_secondary": "Δευτερεύουσες πολλαπλών γραμμών;",
+          "primary": "Πρωτεύουσες πληροφορίες",
+          "secondary": "Δευτερεύουσες πληροφορίες"
         },
         "selector": {
           "content_layout": {
@@ -140,8 +169,8 @@
       },
       "title": {
         "data": {
-          "title": "Τίτλος",
-          "subtitle": "Υπότιτλος"
+          "subtitle": "Υπότιτλος",
+          "title": "Τίτλος"
         }
       },
       "update": {
@@ -156,11 +185,11 @@
         "selector": {
           "commands": {
             "options": {
-              "start_pause": "Εναρξη/Παύση",
-              "stop": "Στοπ",
-              "locate": "Εντοπισμός",
               "clean_spot": "Καθαρό σημείο",
-              "return_home": "Επιστροφή στη βάση"
+              "locate": "Εντοπισμός",
+              "return_home": "Επιστροφή στη βάση",
+              "start_pause": "Εναρξη/Παύση",
+              "stop": "Στοπ"
             }
           }
         }
@@ -169,35 +198,6 @@
         "data": {
           "show_conditions": "Συνθήκες;",
           "show_temperature": "Θερμοκρασία;"
-        }
-      },
-      "legacy-template": {
-        "data": {
-          "primary": "Πρωτεύουσες πληροφορίες",
-          "secondary": "Δευτερεύουσες πληροφορίες",
-          "multiline_secondary": "Δευτερεύουσες πολλαπλών γραμμών;"
-        }
-      },
-      "climate": {
-        "selector": {
-          "hvac_modes": {
-            "options": {
-              "auto": "Αυτόματο",
-              "heat_cool": "Θέρμανση/Ψύξη",
-              "heat": "Θέρμανση",
-              "cool": "Ψύξη",
-              "dry": "Ξηρός",
-              "fan_only": "Μόνο ανεμιστήρας",
-              "off": "Ανενεργό"
-            }
-          }
-        }
-      }
-    },
-    "badge": {
-      "template": {
-        "data": {
-          "content": "Περιεχόμενο"
         }
       }
     },

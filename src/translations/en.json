@@ -3,6 +3,18 @@
     "not_found": "Entity not found"
   },
   "editor": {
+    "badge": {
+      "template": {
+        "data": {
+          "content": "Content",
+          "label": "Label"
+        },
+        "data_description": {
+          "area": "Used in templates",
+          "entity": "Used in templates and interactions"
+        }
+      }
+    },
     "card": {
       "alarm-control-panel": {
         "data": {
@@ -11,11 +23,11 @@
         "selector": {
           "states": {
             "options": {
-              "armed_home": "Arm home",
               "armed_away": "Arm away",
+              "armed_custom_bypass": "Custom bypass",
+              "armed_home": "Arm home",
               "armed_night": "Arm night",
-              "armed_vacation": "Arm vacation",
-              "armed_custom_bypass": "Custom bypass"
+              "armed_vacation": "Arm vacation"
             }
           }
         }
@@ -34,11 +46,11 @@
           "hvac_modes": {
             "options": {
               "auto": "Auto",
-              "heat_cool": "Heat/Cool",
-              "heat": "Heat",
               "cool": "Cool",
               "dry": "Dry",
               "fan_only": "Fan only",
+              "heat": "Heat",
+              "heat_cool": "Heat/Cool",
               "off": "Off"
             }
           }
@@ -62,12 +74,33 @@
         }
       },
       "generic": {
+        "data": {
+          "area": "Area",
+          "collapsible_controls": "Collapse controls when off",
+          "color": "Color",
+          "content_info": "Content",
+          "fill_container": "Fill container",
+          "icon_animation": "Animate icon when active?",
+          "icon_color": "Icon color",
+          "icon_type": "Icon type",
+          "layout": "Layout",
+          "picture": "Picture",
+          "primary_info": "Primary information",
+          "secondary_info": "Secondary information",
+          "use_entity_picture": "Use entity picture?"
+        },
+        "data_description": {
+          "picture": "If set, it will replace the icon."
+        },
         "sections": {
-          "context": {
-            "name": "Context"
+          "badge": {
+            "name": "Badge"
           },
           "content": {
             "name": "Content"
+          },
+          "context": {
+            "name": "Context"
           },
           "features": {
             "name": "Features"
@@ -77,35 +110,24 @@
           },
           "layout": {
             "name": "Layout"
-          },
-          "badge": {
-            "name": "Badge"
           }
         },
-        "data": {
-          "color": "Color",
-          "icon_color": "Icon color",
-          "layout": "Layout",
-          "fill_container": "Fill container",
-          "primary_info": "Primary information",
-          "secondary_info": "Secondary information",
-          "icon_type": "Icon type",
-          "content_info": "Content",
-          "use_entity_picture": "Use entity picture?",
-          "collapsible_controls": "Collapse controls when off",
-          "icon_animation": "Animate icon when active?",
-          "picture": "Picture",
-          "area": "Area"
-        },
-        "data_description": {
-          "picture": "If set, it will replace the icon."
-        },
         "selector": {
-          "layout": {
+          "alignment": {
             "options": {
-              "default": "Default layout",
-              "horizontal": "Horizontal layout",
-              "vertical": "Vertical layout"
+              "center": "Center",
+              "default": "Default alignment",
+              "end": "End",
+              "justify": "Justify",
+              "start": "Start"
+            }
+          },
+          "icon_type": {
+            "options": {
+              "default": "Default type",
+              "entity-picture": "Entity picture",
+              "icon": "Icon",
+              "none": "None"
             }
           },
           "info": {
@@ -118,21 +140,11 @@
               "state": "State"
             }
           },
-          "icon_type": {
+          "layout": {
             "options": {
-              "default": "Default type",
-              "entity-picture": "Entity picture",
-              "icon": "Icon",
-              "none": "None"
-            }
-          },
-          "alignment": {
-            "options": {
-              "center": "Center",
-              "default": "Default alignment",
-              "end": "End",
-              "justify": "Justify",
-              "start": "Start"
+              "default": "Default layout",
+              "horizontal": "Horizontal layout",
+              "vertical": "Vertical layout"
             }
           }
         }
@@ -140,6 +152,18 @@
       "humidifier": {
         "data": {
           "show_target_humidity_control": "Humidity control?"
+        }
+      },
+      "legacy-template": {
+        "data": {
+          "badge_color": "Badge color",
+          "badge_icon": "Badge icon",
+          "multiline_secondary": "Allow multiline secondary information",
+          "primary": "Primary information",
+          "secondary": "Secondary information"
+        },
+        "data_description": {
+          "entity": "Used in templates and interactions"
         }
       },
       "light": {
@@ -203,15 +227,15 @@
           "badge_color": "Badge color",
           "badge_icon": "Badge icon",
           "badge_text": "Badge text",
-          "primary": "Primary information",
-          "secondary": "Secondary information",
-          "multiline_secondary": "Allow multiline secondary information",
           "content": "Content",
           "content_layout": "Content layout",
           "features_position": "Features position",
-          "icon_tap_action": "Icon tap behavior",
+          "icon_double_tap_action": "Icon double tap behavior",
           "icon_hold_action": "Icon hold behavior",
-          "icon_double_tap_action": "Icon double tap behavior"
+          "icon_tap_action": "Icon tap behavior",
+          "multiline_secondary": "Allow multiline secondary information",
+          "primary": "Primary information",
+          "secondary": "Secondary information"
         },
         "data_description": {
           "area": "Used in templates and features",
@@ -240,11 +264,11 @@
       },
       "title": {
         "data": {
-          "title": "Title",
-          "subtitle": "Subtitle",
           "alignment": "Alignment",
-          "title_tap_action": "Title tap action",
-          "subtitle_tap_action": "Subtitle tap action"
+          "subtitle": "Subtitle",
+          "subtitle_tap_action": "Subtitle tap action",
+          "title": "Title",
+          "title_tap_action": "Title tap action"
         }
       },
       "update": {
@@ -259,12 +283,12 @@
         "selector": {
           "commands": {
             "options": {
-              "on_off": "Turn on/off",
-              "start_pause": "Start/pause",
-              "stop": "Stop",
-              "locate": "Locate",
               "clean_spot": "Clean spot",
-              "return_home": "Return home"
+              "locate": "Locate",
+              "on_off": "Turn on/off",
+              "return_home": "Return home",
+              "start_pause": "Start/pause",
+              "stop": "Stop"
             }
           }
         }
@@ -273,30 +297,6 @@
         "data": {
           "show_conditions": "Conditions?",
           "show_temperature": "Temperature?"
-        }
-      },
-      "legacy-template": {
-        "data": {
-          "primary": "Primary information",
-          "secondary": "Secondary information",
-          "badge_icon": "Badge icon",
-          "badge_color": "Badge color",
-          "multiline_secondary": "Allow multiline secondary information"
-        },
-        "data_description": {
-          "entity": "Used in templates and interactions"
-        }
-      }
-    },
-    "badge": {
-      "template": {
-        "data": {
-          "label": "Label",
-          "content": "Content"
-        },
-        "data_description": {
-          "entity": "Used in templates and interactions",
-          "area": "Used in templates"
         }
       }
     },
@@ -330,10 +330,10 @@
     }
   },
   "migration": {
-    "title": "Card updated",
     "description": "Your card’s configuration has been migrated to the new version. You can find more information about the changes in {link}.",
+    "ok": "Ok",
     "post": "the GitHub post",
     "revert": "Revert",
-    "ok": "Ok"
+    "title": "Card updated"
   }
 }

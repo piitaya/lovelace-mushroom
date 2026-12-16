@@ -3,6 +3,14 @@
     "not_found": "未找到實體"
   },
   "editor": {
+    "badge": {
+      "template": {
+        "data": {
+          "content": "內容",
+          "label": "標籤"
+        }
+      }
+    },
     "card": {
       "alarm-control-panel": {
         "data": {
@@ -11,11 +19,11 @@
         "selector": {
           "states": {
             "options": {
-              "armed_home": "在家警戒",
               "armed_away": "離家警戒",
+              "armed_custom_bypass": "警戒模式狀態",
+              "armed_home": "在家警戒",
               "armed_night": "夜間警戒",
-              "armed_vacation": "度假警戒",
-              "armed_custom_bypass": "警戒模式狀態"
+              "armed_vacation": "度假警戒"
             }
           }
         }
@@ -34,11 +42,11 @@
           "hvac_modes": {
             "options": {
               "auto": "自動",
-              "heat_cool": "暖氣/冷氣",
-              "heat": "暖氣",
               "cool": "冷氣",
               "dry": "除濕",
               "fan_only": "僅送風",
+              "heat": "暖氣",
+              "heat_cool": "暖氣/冷氣",
               "off": "關閉"
             }
           }
@@ -59,24 +67,34 @@
       },
       "generic": {
         "data": {
+          "collapsible_controls": "關閉時隱藏控制項",
           "color": "顏色",
-          "icon_color": "圖示顏色",
-          "layout": "佈局",
+          "content_info": "內容",
           "fill_container": "填滿容器",
+          "icon_animation": "啟動時使用動態圖示?",
+          "icon_color": "圖示顏色",
+          "icon_type": "圖示樣式",
+          "layout": "佈局",
           "primary_info": "主要訊息",
           "secondary_info": "次要訊息",
-          "icon_type": "圖示樣式",
-          "content_info": "內容",
-          "use_entity_picture": "使用實體圖片?",
-          "collapsible_controls": "關閉時隱藏控制項",
-          "icon_animation": "啟動時使用動態圖示?"
+          "use_entity_picture": "使用實體圖片?"
         },
         "selector": {
-          "layout": {
+          "alignment": {
             "options": {
-              "default": "預設佈局",
-              "horizontal": "水平佈局",
-              "vertical": "垂直佈局"
+              "center": "居中對齊",
+              "default": "預設對齊",
+              "end": "居右對齊",
+              "justify": "兩端對齊",
+              "start": "居左對齊"
+            }
+          },
+          "icon_type": {
+            "options": {
+              "default": "預設樣式",
+              "entity-picture": "實體圖片",
+              "icon": "圖示",
+              "none": "無"
             }
           },
           "info": {
@@ -89,21 +107,11 @@
               "state": "狀態"
             }
           },
-          "icon_type": {
+          "layout": {
             "options": {
-              "default": "預設樣式",
-              "entity-picture": "實體圖片",
-              "icon": "圖示",
-              "none": "無"
-            }
-          },
-          "alignment": {
-            "options": {
-              "center": "居中對齊",
-              "default": "預設對齊",
-              "end": "居右對齊",
-              "justify": "兩端對齊",
-              "start": "居左對齊"
+              "default": "預設佈局",
+              "horizontal": "水平佈局",
+              "vertical": "垂直佈局"
             }
           }
         }
@@ -111,6 +119,15 @@
       "humidifier": {
         "data": {
           "show_target_humidity_control": "溼度控制?"
+        }
+      },
+      "legacy-template": {
+        "data": {
+          "badge_color": "角標顏色",
+          "badge_icon": "角標圖示",
+          "multiline_secondary": "多行次要訊息?",
+          "primary": "主要訊息",
+          "secondary": "次要訊息"
         }
       },
       "light": {
@@ -172,15 +189,15 @@
         "data": {
           "badge_color": "角標顏色",
           "badge_icon": "角標圖示",
-          "primary": "主要訊息",
-          "secondary": "次要訊息",
-          "multiline_secondary": "多行次要訊息?",
           "content": "內容",
           "content_layout": "內容佈局",
           "features_position": "特色位置",
-          "icon_tap_action": "點擊圖示作用",
+          "icon_double_tap_action": "雙擊圖示作用",
           "icon_hold_action": "按住圖示作用",
-          "icon_double_tap_action": "雙擊圖示作用"
+          "icon_tap_action": "點擊圖示作用",
+          "multiline_secondary": "多行次要訊息?",
+          "primary": "主要訊息",
+          "secondary": "次要訊息"
         },
         "selector": {
           "content_layout": {
@@ -203,10 +220,10 @@
       },
       "title": {
         "data": {
-          "title": "標題",
           "subtitle": "副標題",
-          "title_tap_action": "標題點擊動作",
-          "subtitle_tap_action": "副標題點擊動作"
+          "subtitle_tap_action": "副標題點擊動作",
+          "title": "標題",
+          "title_tap_action": "標題點擊動作"
         }
       },
       "update": {
@@ -221,12 +238,12 @@
         "selector": {
           "commands": {
             "options": {
-              "on_off": "開啟、關閉",
-              "start_pause": "開始/暫停",
-              "stop": "停止清掃",
-              "locate": "尋找",
               "clean_spot": "局部清掃",
-              "return_home": "回充"
+              "locate": "尋找",
+              "on_off": "開啟、關閉",
+              "return_home": "回充",
+              "start_pause": "開始/暫停",
+              "stop": "停止清掃"
             }
           }
         }
@@ -235,23 +252,6 @@
         "data": {
           "show_conditions": "狀況?",
           "show_temperature": "溫度?"
-        }
-      },
-      "legacy-template": {
-        "data": {
-          "primary": "主要訊息",
-          "secondary": "次要訊息",
-          "badge_icon": "角標圖示",
-          "badge_color": "角標顏色",
-          "multiline_secondary": "多行次要訊息?"
-        }
-      }
-    },
-    "badge": {
-      "template": {
-        "data": {
-          "label": "標籤",
-          "content": "內容"
         }
       }
     },

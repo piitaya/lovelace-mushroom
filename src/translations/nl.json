@@ -3,6 +3,14 @@
     "not_found": "Entiteit niet gevonden"
   },
   "editor": {
+    "badge": {
+      "template": {
+        "data": {
+          "content": "Inhoud",
+          "label": "Label"
+        }
+      }
+    },
     "card": {
       "alarm-control-panel": {
         "data": {
@@ -11,11 +19,11 @@
         "selector": {
           "states": {
             "options": {
-              "armed_home": "Schakel in op thuis",
               "armed_away": "Schakel in op afwezig",
+              "armed_custom_bypass": "Aangepaste overbrugging",
+              "armed_home": "Schakel in op thuis",
               "armed_night": "Schakel in op nacht",
-              "armed_vacation": "Schakel in op vakantie",
-              "armed_custom_bypass": "Aangepaste overbrugging"
+              "armed_vacation": "Schakel in op vakantie"
             }
           }
         }
@@ -34,11 +42,11 @@
           "hvac_modes": {
             "options": {
               "auto": "Automatisch",
-              "heat_cool": "Verwarmen/koelen",
-              "heat": "Verwarmen",
               "cool": "Koelen",
               "dry": "Drogen",
               "fan_only": "Alleen ventilator",
+              "heat": "Verwarmen",
+              "heat_cool": "Verwarmen/koelen",
               "off": "Uit"
             }
           }
@@ -63,24 +71,34 @@
       },
       "generic": {
         "data": {
+          "collapsible_controls": "Bedieningselementen verbergen wanneer uitgeschakeld",
           "color": "Kleur",
-          "icon_color": "Icoon kleur",
-          "layout": "Lay-out",
+          "content_info": "Inhoud",
           "fill_container": "Vul container",
+          "icon_animation": "Icoon animeren indien actief?",
+          "icon_color": "Icoon kleur",
+          "icon_type": "Icoon type",
+          "layout": "Lay-out",
           "primary_info": "Primaire informatie",
           "secondary_info": "Secundaire informatie",
-          "icon_type": "Icoon type",
-          "content_info": "Inhoud",
-          "use_entity_picture": "Gebruik afbeelding van entiteit?",
-          "collapsible_controls": "Bedieningselementen verbergen wanneer uitgeschakeld",
-          "icon_animation": "Icoon animeren indien actief?"
+          "use_entity_picture": "Gebruik afbeelding van entiteit?"
         },
         "selector": {
-          "layout": {
+          "alignment": {
             "options": {
-              "default": "Standaard lay-out",
-              "horizontal": "Horizontale lay-out",
-              "vertical": "Verticale lay-out"
+              "center": "Midden",
+              "default": "Standaard uitlijning",
+              "end": "Einde",
+              "justify": "Uitlijnen",
+              "start": "Begin"
+            }
+          },
+          "icon_type": {
+            "options": {
+              "default": "Standaard icoon type",
+              "entity-picture": "Entiteit afbeelding",
+              "icon": "Icoon",
+              "none": "Geen"
             }
           },
           "info": {
@@ -93,21 +111,11 @@
               "state": "Staat"
             }
           },
-          "icon_type": {
+          "layout": {
             "options": {
-              "default": "Standaard icoon type",
-              "entity-picture": "Entiteit afbeelding",
-              "icon": "Icoon",
-              "none": "Geen"
-            }
-          },
-          "alignment": {
-            "options": {
-              "center": "Midden",
-              "default": "Standaard uitlijning",
-              "end": "Einde",
-              "justify": "Uitlijnen",
-              "start": "Begin"
+              "default": "Standaard lay-out",
+              "horizontal": "Horizontale lay-out",
+              "vertical": "Verticale lay-out"
             }
           }
         }
@@ -115,6 +123,15 @@
       "humidifier": {
         "data": {
           "show_target_humidity_control": "Vochtigheid bediening?"
+        }
+      },
+      "legacy-template": {
+        "data": {
+          "badge_color": "Badge kleur",
+          "badge_icon": "Badge icoon",
+          "multiline_secondary": "Secundaire informatie op meerdere regels tonen?",
+          "primary": "Primaire informatie",
+          "secondary": "Secundaire informatie"
         }
       },
       "light": {
@@ -176,15 +193,15 @@
         "data": {
           "badge_color": "Badge kleur",
           "badge_icon": "Badge icoon",
-          "primary": "Primaire informatie",
-          "secondary": "Secundaire informatie",
-          "multiline_secondary": "Secundaire informatie op meerdere regels tonen?",
           "content": "Inhoud",
           "content_layout": "Inhoudsindeling",
           "features_position": "Positie van functies",
-          "icon_tap_action": "Tikgedrag icoon",
+          "icon_double_tap_action": "Dubbeltikgedrag icoon",
           "icon_hold_action": "Vasthoudgedrag icoon",
-          "icon_double_tap_action": "Dubbeltikgedrag icoon"
+          "icon_tap_action": "Tikgedrag icoon",
+          "multiline_secondary": "Secundaire informatie op meerdere regels tonen?",
+          "primary": "Primaire informatie",
+          "secondary": "Secundaire informatie"
         },
         "selector": {
           "content_layout": {
@@ -207,10 +224,10 @@
       },
       "title": {
         "data": {
-          "title": "Titel",
           "subtitle": "Ondertitel",
-          "title_tap_action": "Titel tik actie",
-          "subtitle_tap_action": "Ondertitel tik actie"
+          "subtitle_tap_action": "Ondertitel tik actie",
+          "title": "Titel",
+          "title_tap_action": "Titel tik actie"
         }
       },
       "update": {
@@ -225,12 +242,12 @@
         "selector": {
           "commands": {
             "options": {
-              "on_off": "Zet aan/uit",
-              "start_pause": "Start/Pauze",
-              "stop": "Stop",
-              "locate": "Zoek",
               "clean_spot": "Maak plek schoon",
-              "return_home": "Terugkeren"
+              "locate": "Zoek",
+              "on_off": "Zet aan/uit",
+              "return_home": "Terugkeren",
+              "start_pause": "Start/Pauze",
+              "stop": "Stop"
             }
           }
         }
@@ -239,23 +256,6 @@
         "data": {
           "show_conditions": "Weersomstandigheden?",
           "show_temperature": "Temperatuur?"
-        }
-      },
-      "legacy-template": {
-        "data": {
-          "primary": "Primaire informatie",
-          "secondary": "Secundaire informatie",
-          "badge_icon": "Badge icoon",
-          "badge_color": "Badge kleur",
-          "multiline_secondary": "Secundaire informatie op meerdere regels tonen?"
-        }
-      }
-    },
-    "badge": {
-      "template": {
-        "data": {
-          "label": "Label",
-          "content": "Inhoud"
         }
       }
     },

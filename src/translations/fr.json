@@ -6,12 +6,12 @@
     "badge": {
       "template": {
         "data": {
-          "label": "Libellé",
-          "content": "Contenu"
+          "content": "Contenu",
+          "label": "Libellé"
         },
         "data_description": {
-          "entity": "Utilisée dans les modèles et les interactions",
-          "area": "Utilisée dans les modèles"
+          "area": "Utilisée dans les modèles",
+          "entity": "Utilisée dans les modèles et les interactions"
         }
       }
     },
@@ -23,11 +23,11 @@
         "selector": {
           "states": {
             "options": {
-              "armed_home": "Activer (présence)",
               "armed_away": "Activer (absence)",
+              "armed_custom_bypass": "Contournement personnalisé",
+              "armed_home": "Activer (présence)",
               "armed_night": "Activer (nuit)",
-              "armed_vacation": "Activer (vacances)",
-              "armed_custom_bypass": "Contournement personnalisé"
+              "armed_vacation": "Activer (vacances)"
             }
           }
         }
@@ -46,11 +46,11 @@
           "hvac_modes": {
             "options": {
               "auto": "Auto",
-              "heat_cool": "Chauffage/Climatisation",
-              "heat": "Chauffage",
               "cool": "Climatisation",
               "dry": "Déshumidification",
               "fan_only": "Ventilation uniquement",
+              "heat": "Chauffage",
+              "heat_cool": "Chauffage/Climatisation",
               "off": "Éteint"
             }
           }
@@ -74,12 +74,33 @@
         }
       },
       "generic": {
+        "data": {
+          "area": "Pièce",
+          "collapsible_controls": "Reduire les contrôles quand éteint",
+          "color": "Couleur",
+          "content_info": "Contenu",
+          "fill_container": "Remplir le conteneur",
+          "icon_animation": "Animation de l'icône ?",
+          "icon_color": "Couleur de l'icône",
+          "icon_type": "Type d'icône",
+          "layout": "Disposition",
+          "picture": "Image",
+          "primary_info": "Information principale",
+          "secondary_info": "Information secondaire",
+          "use_entity_picture": "Utiliser l'image de l'entité ?"
+        },
+        "data_description": {
+          "picture": "Si définie, elle remplacera l'icône."
+        },
         "sections": {
-          "context": {
-            "name": "Contexte"
+          "badge": {
+            "name": "Badge"
           },
           "content": {
             "name": "Contenu"
+          },
+          "context": {
+            "name": "Contexte"
           },
           "features": {
             "name": "Fonctionnalités"
@@ -89,35 +110,24 @@
           },
           "layout": {
             "name": "Disposition"
-          },
-          "badge": {
-            "name": "Badge"
           }
         },
-        "data": {
-          "color": "Couleur",
-          "icon_color": "Couleur de l'icône",
-          "layout": "Disposition",
-          "fill_container": "Remplir le conteneur",
-          "primary_info": "Information principale",
-          "secondary_info": "Information secondaire",
-          "icon_type": "Type d'icône",
-          "content_info": "Contenu",
-          "use_entity_picture": "Utiliser l'image de l'entité ?",
-          "collapsible_controls": "Reduire les contrôles quand éteint",
-          "icon_animation": "Animation de l'icône ?",
-          "picture": "Image",
-          "area": "Pièce"
-        },
-        "data_description": {
-          "picture": "Si définie, elle remplacera l'icône."
-        },
         "selector": {
-          "layout": {
+          "alignment": {
             "options": {
-              "default": "Disposition par défault",
-              "horizontal": "Disposition horizontale",
-              "vertical": "Disposition verticale"
+              "center": "Centré",
+              "default": "Alignement par défaut",
+              "end": "Fin",
+              "justify": "Justifié",
+              "start": "Début"
+            }
+          },
+          "icon_type": {
+            "options": {
+              "default": "Type par défaut",
+              "entity-picture": "Image de l'entité",
+              "icon": "Icône",
+              "none": "Aucune"
             }
           },
           "info": {
@@ -130,21 +140,11 @@
               "state": "État"
             }
           },
-          "icon_type": {
+          "layout": {
             "options": {
-              "default": "Type par défaut",
-              "entity-picture": "Image de l'entité",
-              "icon": "Icône",
-              "none": "Aucune"
-            }
-          },
-          "alignment": {
-            "options": {
-              "center": "Centré",
-              "default": "Alignement par défaut",
-              "end": "Fin",
-              "justify": "Justifié",
-              "start": "Début"
+              "default": "Disposition par défault",
+              "horizontal": "Disposition horizontale",
+              "vertical": "Disposition verticale"
             }
           }
         }
@@ -152,6 +152,18 @@
       "humidifier": {
         "data": {
           "show_target_humidity_control": "Contrôle d'humidité ?"
+        }
+      },
+      "legacy-template": {
+        "data": {
+          "badge_color": "Couleur du badge",
+          "badge_icon": "Icône du badge",
+          "multiline_secondary": "Autoriser les informations secondaires sur plusieurs lignes",
+          "primary": "Information principale",
+          "secondary": "Information secondaire"
+        },
+        "data_description": {
+          "entity": "Utilisé dans les modèles et les interactions"
         }
       },
       "light": {
@@ -215,15 +227,15 @@
           "badge_color": "Couleur du badge",
           "badge_icon": "Icône du badge",
           "badge_text": "Texte du badge",
-          "primary": "Information principale",
-          "secondary": "Information secondaire",
-          "multiline_secondary": "Autoriser les informations secondaires sur plusieurs lignes",
           "content": "Contenu",
           "content_layout": "Disposition du contenu",
           "features_position": "Position des fonctionnalités",
-          "icon_tap_action": "Action à l'appui sur l'icône",
+          "icon_double_tap_action": "Action au double appui sur l'icône",
           "icon_hold_action": "Action à l'appui long sur l'icône",
-          "icon_double_tap_action": "Action au double appui sur l'icône"
+          "icon_tap_action": "Action à l'appui sur l'icône",
+          "multiline_secondary": "Autoriser les informations secondaires sur plusieurs lignes",
+          "primary": "Information principale",
+          "secondary": "Information secondaire"
         },
         "data_description": {
           "area": "Utilisée dans les modèles et les fonctionnalités",
@@ -252,11 +264,11 @@
       },
       "title": {
         "data": {
-          "title": "Titre",
-          "subtitle": "Sous-titre",
           "alignment": "Alignement",
-          "title_tap_action": "Appui sur le titre",
-          "subtitle_tap_action": "Appui sur le sous-titre"
+          "subtitle": "Sous-titre",
+          "subtitle_tap_action": "Appui sur le sous-titre",
+          "title": "Titre",
+          "title_tap_action": "Appui sur le titre"
         }
       },
       "update": {
@@ -271,12 +283,12 @@
         "selector": {
           "commands": {
             "options": {
-              "on_off": "Allumer/Éteindre",
-              "start_pause": "Démarrer/Interrompre",
-              "stop": "Arrêter",
-              "locate": "Localiser",
               "clean_spot": "Nettoyer un point spécifique",
-              "return_home": "Retourner à la base"
+              "locate": "Localiser",
+              "on_off": "Allumer/Éteindre",
+              "return_home": "Retourner à la base",
+              "start_pause": "Démarrer/Interrompre",
+              "stop": "Arrêter"
             }
           }
         }
@@ -285,18 +297,6 @@
         "data": {
           "show_conditions": "Conditions ?",
           "show_temperature": "Température ?"
-        }
-      },
-      "legacy-template": {
-        "data": {
-          "primary": "Information principale",
-          "secondary": "Information secondaire",
-          "badge_icon": "Icône du badge",
-          "badge_color": "Couleur du badge",
-          "multiline_secondary": "Autoriser les informations secondaires sur plusieurs lignes"
-        },
-        "data_description": {
-          "entity": "Utilisé dans les modèles et les interactions"
         }
       }
     },

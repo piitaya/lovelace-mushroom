@@ -6,12 +6,12 @@
     "badge": {
       "template": {
         "data": {
-          "label": "Rótulo",
-          "content": "Conteúdo"
+          "content": "Conteúdo",
+          "label": "Rótulo"
         },
         "data_description": {
-          "entity": "Usada em modelos e interações",
-          "area": "Usada em modelos"
+          "area": "Usada em modelos",
+          "entity": "Usada em modelos e interações"
         }
       }
     },
@@ -23,11 +23,11 @@
         "selector": {
           "states": {
             "options": {
-              "armed_home": "Armar em casa",
               "armed_away": "Armar ausente",
+              "armed_custom_bypass": "Bypass personalizado",
+              "armed_home": "Armar em casa",
               "armed_night": "Armar noite",
-              "armed_vacation": "Armar férias",
-              "armed_custom_bypass": "Bypass personalizado"
+              "armed_vacation": "Armar férias"
             }
           }
         }
@@ -45,11 +45,11 @@
         "selector": {
           "hvac_modes": {
             "options": {
-              "heat_cool": "Aquecer/Resfriar",
-              "heat": "Aquecer",
               "cool": "Resfriar",
               "dry": "Secar",
               "fan_only": "Apenas ventilar",
+              "heat": "Aquecer",
+              "heat_cool": "Aquecer/Resfriar",
               "off": "Desligado"
             }
           }
@@ -73,12 +73,33 @@
         }
       },
       "generic": {
+        "data": {
+          "area": "Área",
+          "collapsible_controls": "Recolher controles quando desligado",
+          "color": "Cor",
+          "content_info": "Conteúdo",
+          "fill_container": "Preencher espaço",
+          "icon_animation": "Animar ícone quando ativo?",
+          "icon_color": "Cor do ícone",
+          "icon_type": "Tipo do ícone",
+          "layout": "Layout",
+          "picture": "Imagem",
+          "primary_info": "Informação primária",
+          "secondary_info": "Informação secundária",
+          "use_entity_picture": "Usar imagem da entidade?"
+        },
+        "data_description": {
+          "picture": "Se definida, irá substituir o ícone."
+        },
         "sections": {
-          "context": {
-            "name": "Contexto"
+          "badge": {
+            "name": "Badge"
           },
           "content": {
             "name": "Conteúdo"
+          },
+          "context": {
+            "name": "Contexto"
           },
           "features": {
             "name": "Recursos"
@@ -88,35 +109,24 @@
           },
           "layout": {
             "name": "Layout"
-          },
-          "badge": {
-            "name": "Badge"
           }
         },
-        "data": {
-          "color": "Cor",
-          "icon_color": "Cor do ícone",
-          "layout": "Layout",
-          "fill_container": "Preencher espaço",
-          "primary_info": "Informação primária",
-          "secondary_info": "Informação secundária",
-          "icon_type": "Tipo do ícone",
-          "content_info": "Conteúdo",
-          "use_entity_picture": "Usar imagem da entidade?",
-          "collapsible_controls": "Recolher controles quando desligado",
-          "icon_animation": "Animar ícone quando ativo?",
-          "picture": "Imagem",
-          "area": "Área"
-        },
-        "data_description": {
-          "picture": "Se definida, irá substituir o ícone."
-        },
         "selector": {
-          "layout": {
+          "alignment": {
             "options": {
-              "default": "Layout padrão",
-              "horizontal": "Layout horizontal",
-              "vertical": "Layout vertical"
+              "center": "Centro",
+              "default": "Alinhamento padrão",
+              "end": "Fim",
+              "justify": "Justificado",
+              "start": "Início"
+            }
+          },
+          "icon_type": {
+            "options": {
+              "default": "Tipo padrão",
+              "entity-picture": "Imagem da entidade",
+              "icon": "Ícone",
+              "none": "Nenhum"
             }
           },
           "info": {
@@ -129,21 +139,11 @@
               "state": "Estado"
             }
           },
-          "icon_type": {
+          "layout": {
             "options": {
-              "default": "Tipo padrão",
-              "entity-picture": "Imagem da entidade",
-              "icon": "Ícone",
-              "none": "Nenhum"
-            }
-          },
-          "alignment": {
-            "options": {
-              "center": "Centro",
-              "default": "Alinhamento padrão",
-              "end": "Fim",
-              "justify": "Justificado",
-              "start": "Início"
+              "default": "Layout padrão",
+              "horizontal": "Layout horizontal",
+              "vertical": "Layout vertical"
             }
           }
         }
@@ -151,6 +151,18 @@
       "humidifier": {
         "data": {
           "show_target_humidity_control": "Controle de umidade?"
+        }
+      },
+      "legacy-template": {
+        "data": {
+          "badge_color": "Cor do badge",
+          "badge_icon": "Ícone do badge",
+          "multiline_secondary": "Permitir informação secundária em várias linhas",
+          "primary": "Informação primária",
+          "secondary": "Informação secundária"
+        },
+        "data_description": {
+          "entity": "Usada em modelos e interações"
         }
       },
       "light": {
@@ -214,15 +226,15 @@
           "badge_color": "Cor do badge",
           "badge_icon": "Ícone do badge",
           "badge_text": "Texto do badge",
-          "primary": "Informação primária",
-          "secondary": "Informação secundária",
-          "multiline_secondary": "Permitir informação secundária em várias linhas",
           "content": "Conteúdo",
           "content_layout": "Layout do conteúdo",
           "features_position": "Posição dos recursos",
-          "icon_tap_action": "Comportamento ao tocar no ícone",
+          "icon_double_tap_action": "Comportamento ao tocar duas vezes no ícone",
           "icon_hold_action": "Comportamento ao manter o ícone pressionado",
-          "icon_double_tap_action": "Comportamento ao tocar duas vezes no ícone"
+          "icon_tap_action": "Comportamento ao tocar no ícone",
+          "multiline_secondary": "Permitir informação secundária em várias linhas",
+          "primary": "Informação primária",
+          "secondary": "Informação secundária"
         },
         "data_description": {
           "area": "Usada em modelos e recursos",
@@ -251,11 +263,11 @@
       },
       "title": {
         "data": {
-          "title": "Título",
-          "subtitle": "Legenda",
           "alignment": "Alinhamento",
-          "title_tap_action": "Ação de toque no título",
-          "subtitle_tap_action": "Ação de toque na legenda"
+          "subtitle": "Legenda",
+          "subtitle_tap_action": "Ação de toque na legenda",
+          "title": "Título",
+          "title_tap_action": "Ação de toque no título"
         }
       },
       "update": {
@@ -270,12 +282,12 @@
         "selector": {
           "commands": {
             "options": {
-              "on_off": "Ligar/Desligar",
-              "start_pause": "Iniciar/pausar",
-              "stop": "Parar",
-              "locate": "Localizar",
               "clean_spot": "Limpar local",
-              "return_home": "Voltar para a base"
+              "locate": "Localizar",
+              "on_off": "Ligar/Desligar",
+              "return_home": "Voltar para a base",
+              "start_pause": "Iniciar/pausar",
+              "stop": "Parar"
             }
           }
         }
@@ -284,18 +296,6 @@
         "data": {
           "show_conditions": "Condições?",
           "show_temperature": "Temperatura?"
-        }
-      },
-      "legacy-template": {
-        "data": {
-          "primary": "Informação primária",
-          "secondary": "Informação secundária",
-          "badge_icon": "Ícone do badge",
-          "badge_color": "Cor do badge",
-          "multiline_secondary": "Permitir informação secundária em várias linhas"
-        },
-        "data_description": {
-          "entity": "Usada em modelos e interações"
         }
       }
     },

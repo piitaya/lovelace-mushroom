@@ -3,6 +3,14 @@
     "not_found": "Nie znaleziono encji"
   },
   "editor": {
+    "badge": {
+      "template": {
+        "data": {
+          "content": "Zawartość",
+          "label": "Etykieta"
+        }
+      }
+    },
     "card": {
       "alarm-control-panel": {
         "data": {
@@ -11,11 +19,11 @@
         "selector": {
           "states": {
             "options": {
-              "armed_home": "Uzbrój (w domu)",
               "armed_away": "Uzbrój (poza domem)",
+              "armed_custom_bypass": "Niestandardowy bypass",
+              "armed_home": "Uzbrój (w domu)",
               "armed_night": "Uzbrój (noc)",
-              "armed_vacation": "Uzbrój (tryb wakacyjny)",
-              "armed_custom_bypass": "Niestandardowy bypass"
+              "armed_vacation": "Uzbrój (tryb wakacyjny)"
             }
           }
         }
@@ -34,11 +42,11 @@
           "hvac_modes": {
             "options": {
               "auto": "auto",
-              "heat_cool": "grzanie/chłodzenie",
-              "heat": "grzanie",
               "cool": "chłodzenie",
               "dry": "osuszanie",
               "fan_only": "tylko wentylator",
+              "heat": "grzanie",
+              "heat_cool": "grzanie/chłodzenie",
               "off": "wyłączono"
             }
           }
@@ -60,24 +68,34 @@
       },
       "generic": {
         "data": {
+          "collapsible_controls": "Zwiń sterowanie, jeśli wyłączone",
           "color": "Kolor",
-          "icon_color": "Kolor ikony",
-          "layout": "Układ",
+          "content_info": "Zawartość",
           "fill_container": "Wypełnij zawartością",
+          "icon_animation": "Animować, gdy aktywny?",
+          "icon_color": "Kolor ikony",
+          "icon_type": "Typ ikony",
+          "layout": "Układ",
           "primary_info": "Informacje główne",
           "secondary_info": "Informacje drugorzędne",
-          "icon_type": "Typ ikony",
-          "content_info": "Zawartość",
-          "use_entity_picture": "Użyć obrazu encji?",
-          "collapsible_controls": "Zwiń sterowanie, jeśli wyłączone",
-          "icon_animation": "Animować, gdy aktywny?"
+          "use_entity_picture": "Użyć obrazu encji?"
         },
         "selector": {
-          "layout": {
+          "alignment": {
             "options": {
-              "default": "Układ domyślny",
-              "horizontal": "Układ poziomy",
-              "vertical": "Układ pionowy"
+              "center": "Wyśrodkowanie",
+              "default": "Wyrównanie domyślne",
+              "end": "Wyrównanie do prawej",
+              "justify": "Justowanie",
+              "start": "Wyrównanie do lewej"
+            }
+          },
+          "icon_type": {
+            "options": {
+              "default": "Domyślny typ",
+              "entity-picture": "Obraz encji",
+              "icon": "Ikona",
+              "none": "Brak"
             }
           },
           "info": {
@@ -90,21 +108,11 @@
               "state": "Stan"
             }
           },
-          "icon_type": {
+          "layout": {
             "options": {
-              "default": "Domyślny typ",
-              "entity-picture": "Obraz encji",
-              "icon": "Ikona",
-              "none": "Brak"
-            }
-          },
-          "alignment": {
-            "options": {
-              "center": "Wyśrodkowanie",
-              "default": "Wyrównanie domyślne",
-              "end": "Wyrównanie do prawej",
-              "justify": "Justowanie",
-              "start": "Wyrównanie do lewej"
+              "default": "Układ domyślny",
+              "horizontal": "Układ poziomy",
+              "vertical": "Układ pionowy"
             }
           }
         }
@@ -112,6 +120,15 @@
       "humidifier": {
         "data": {
           "show_target_humidity_control": "Sterowanie wilgotnością?"
+        }
+      },
+      "legacy-template": {
+        "data": {
+          "badge_color": "Kolor odznaki",
+          "badge_icon": "Ikona odznaki",
+          "multiline_secondary": "Drugorzędne wielowierszowe?",
+          "primary": "Informacje główne",
+          "secondary": "Informacje drugorzędne"
         }
       },
       "light": {
@@ -173,15 +190,15 @@
         "data": {
           "badge_color": "Kolor odznaki",
           "badge_icon": "Ikona odznaki",
-          "primary": "Informacje główne",
-          "secondary": "Informacje drugorzędne",
-          "multiline_secondary": "Drugorzędne wielowierszowe?",
           "content": "Zawartość",
           "content_layout": "Układ treści",
           "features_position": "Pozycja funkcji",
-          "icon_tap_action": "Zachowanie po kliknięciu ikony",
+          "icon_double_tap_action": "Zachowanie po dwukrotnym kliknięciu ikony",
           "icon_hold_action": "Zachowanie po przytrzymaniu ikony",
-          "icon_double_tap_action": "Zachowanie po dwukrotnym kliknięciu ikony"
+          "icon_tap_action": "Zachowanie po kliknięciu ikony",
+          "multiline_secondary": "Drugorzędne wielowierszowe?",
+          "primary": "Informacje główne",
+          "secondary": "Informacje drugorzędne"
         },
         "selector": {
           "content_layout": {
@@ -204,10 +221,10 @@
       },
       "title": {
         "data": {
-          "title": "Tytuł",
           "subtitle": "Podtytuł",
-          "title_tap_action": "Akcja na tytule",
-          "subtitle_tap_action": "Akcja na podtytule"
+          "subtitle_tap_action": "Akcja na podtytule",
+          "title": "Tytuł",
+          "title_tap_action": "Akcja na tytule"
         }
       },
       "update": {
@@ -222,12 +239,12 @@
         "selector": {
           "commands": {
             "options": {
-              "on_off": "Włącz/Wyłącz",
-              "start_pause": "Start/Wstrzymaj",
-              "stop": "Zatrzymaj",
-              "locate": "Zlokalizuj",
               "clean_spot": "Wyczyść miejsce",
-              "return_home": "Powrót do bazy"
+              "locate": "Zlokalizuj",
+              "on_off": "Włącz/Wyłącz",
+              "return_home": "Powrót do bazy",
+              "start_pause": "Start/Wstrzymaj",
+              "stop": "Zatrzymaj"
             }
           }
         }
@@ -236,23 +253,6 @@
         "data": {
           "show_conditions": "Warunki?",
           "show_temperature": "Temperatura?"
-        }
-      },
-      "legacy-template": {
-        "data": {
-          "primary": "Informacje główne",
-          "secondary": "Informacje drugorzędne",
-          "badge_icon": "Ikona odznaki",
-          "badge_color": "Kolor odznaki",
-          "multiline_secondary": "Drugorzędne wielowierszowe?"
-        }
-      }
-    },
-    "badge": {
-      "template": {
-        "data": {
-          "label": "Etykieta",
-          "content": "Zawartość"
         }
       }
     },

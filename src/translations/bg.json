@@ -1,5 +1,12 @@
 {
   "editor": {
+    "badge": {
+      "template": {
+        "data": {
+          "content": "Съдържание"
+        }
+      }
+    },
     "card": {
       "alarm-control-panel": {
         "data": {
@@ -8,11 +15,11 @@
         "selector": {
           "states": {
             "options": {
-              "armed_home": "Под охрана - вкъщи",
               "armed_away": "Под охрана",
+              "armed_custom_bypass": "Потребителски байпас",
+              "armed_home": "Под охрана - вкъщи",
               "armed_night": "Под охрана - нощ",
-              "armed_vacation": "Под охрана - ваканция",
-              "armed_custom_bypass": "Потребителски байпас"
+              "armed_vacation": "Под охрана - ваканция"
             }
           }
         }
@@ -30,11 +37,11 @@
         "selector": {
           "hvac_modes": {
             "options": {
-              "heat_cool": "Отопление / Охлаждане",
-              "heat": "Отопление",
               "cool": "Охлаждане",
               "dry": "Изсушаване",
               "fan_only": "Вентилация",
+              "heat": "Отопление",
+              "heat_cool": "Отопление / Охлаждане",
               "off": "Изключено"
             }
           }
@@ -55,23 +62,33 @@
       },
       "generic": {
         "data": {
-          "icon_color": "Цвят на икона",
-          "layout": "Оформление",
+          "collapsible_controls": "Свий контролите при изключен",
+          "content_info": "Съдържание",
           "fill_container": "Изпълване на контейнера",
+          "icon_animation": "Анимирай иконата при активен?",
+          "icon_color": "Цвят на икона",
+          "icon_type": "Тип на икона",
+          "layout": "Оформление",
           "primary_info": "Първостепенна информация",
           "secondary_info": "Второстепенна информация",
-          "icon_type": "Тип на икона",
-          "content_info": "Съдържание",
-          "use_entity_picture": "Използвай снимката на обекта?",
-          "collapsible_controls": "Свий контролите при изключен",
-          "icon_animation": "Анимирай иконата при активен?"
+          "use_entity_picture": "Използвай снимката на обекта?"
         },
         "selector": {
-          "layout": {
+          "alignment": {
             "options": {
-              "default": "Основно оформление",
-              "horizontal": "Хоризонтално оформление",
-              "vertical": "Вертикално оформление"
+              "center": "Център",
+              "default": "Основно подравняване",
+              "end": "Край",
+              "justify": "Подравнен",
+              "start": "Старт"
+            }
+          },
+          "icon_type": {
+            "options": {
+              "default": "Основен тип",
+              "entity-picture": "Картина на обекта",
+              "icon": "Икона",
+              "none": "Липсва"
             }
           },
           "info": {
@@ -84,21 +101,11 @@
               "state": "Състояние"
             }
           },
-          "icon_type": {
+          "layout": {
             "options": {
-              "default": "Основен тип",
-              "entity-picture": "Картина на обекта",
-              "icon": "Икона",
-              "none": "Липсва"
-            }
-          },
-          "alignment": {
-            "options": {
-              "center": "Център",
-              "default": "Основно подравняване",
-              "end": "Край",
-              "justify": "Подравнен",
-              "start": "Старт"
+              "default": "Основно оформление",
+              "horizontal": "Хоризонтално оформление",
+              "vertical": "Вертикално оформление"
             }
           }
         }
@@ -106,6 +113,15 @@
       "humidifier": {
         "data": {
           "show_target_humidity_control": "Контрол на влажността?"
+        }
+      },
+      "legacy-template": {
+        "data": {
+          "badge_color": "Цвят на значка",
+          "badge_icon": "Икона на значка",
+          "multiline_secondary": "Много-редова второстепенна информация?",
+          "primary": "Първостепенна информация",
+          "secondary": "Второстепенна информация"
         }
       },
       "light": {
@@ -153,15 +169,15 @@
         "data": {
           "badge_color": "Цвят на значка",
           "badge_icon": "Икона на значка",
-          "primary": "Първостепенна информация",
-          "secondary": "Второстепенна информация",
-          "multiline_secondary": "Много-редова второстепенна информация?",
           "content": "Съдържание",
           "content_layout": "Оформление на съдържанието",
           "features_position": "Позиция на функциите",
-          "icon_tap_action": "Поведение на докосване на иконата",
+          "icon_double_tap_action": "Поведение при двойно докосване на иконата",
           "icon_hold_action": "Поведение при задържане на икона",
-          "icon_double_tap_action": "Поведение при двойно докосване на иконата"
+          "icon_tap_action": "Поведение на докосване на иконата",
+          "multiline_secondary": "Много-редова второстепенна информация?",
+          "primary": "Първостепенна информация",
+          "secondary": "Второстепенна информация"
         },
         "selector": {
           "content_layout": {
@@ -183,8 +199,8 @@
       },
       "title": {
         "data": {
-          "title": "Заглавие",
-          "subtitle": "Подзаглавие"
+          "subtitle": "Подзаглавие",
+          "title": "Заглавие"
         }
       },
       "update": {
@@ -199,12 +215,12 @@
         "selector": {
           "commands": {
             "options": {
-              "on_off": "Вкл./Изкл.",
-              "start_pause": "Старт/Пауза",
-              "stop": "Стоп",
-              "locate": "Намерете",
               "clean_spot": "Чисто място",
-              "return_home": "Връщане вкъщи"
+              "locate": "Намерете",
+              "on_off": "Вкл./Изкл.",
+              "return_home": "Връщане вкъщи",
+              "start_pause": "Старт/Пауза",
+              "stop": "Стоп"
             }
           }
         }
@@ -213,22 +229,6 @@
         "data": {
           "show_conditions": "Условия?",
           "show_temperature": "Температура?"
-        }
-      },
-      "legacy-template": {
-        "data": {
-          "primary": "Първостепенна информация",
-          "secondary": "Второстепенна информация",
-          "badge_icon": "Икона на значка",
-          "badge_color": "Цвят на значка",
-          "multiline_secondary": "Много-редова второстепенна информация?"
-        }
-      }
-    },
-    "badge": {
-      "template": {
-        "data": {
-          "content": "Съдържание"
         }
       }
     },

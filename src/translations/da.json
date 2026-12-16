@@ -3,6 +3,14 @@
     "not_found": "Enhed ikke fundet"
   },
   "editor": {
+    "badge": {
+      "template": {
+        "data": {
+          "content": "Indhold",
+          "label": "Label"
+        }
+      }
+    },
     "card": {
       "alarm-control-panel": {
         "data": {
@@ -11,11 +19,11 @@
         "selector": {
           "states": {
             "options": {
-              "armed_home": "Tilkobl hjemme",
               "armed_away": "Tilkobl ude",
+              "armed_custom_bypass": "Brugerdefineret bypass",
+              "armed_home": "Tilkobl hjemme",
               "armed_night": "Tilkoblet nat",
-              "armed_vacation": "Tilkobl ferie",
-              "armed_custom_bypass": "Brugerdefineret bypass"
+              "armed_vacation": "Tilkobl ferie"
             }
           }
         }
@@ -34,11 +42,11 @@
           "hvac_modes": {
             "options": {
               "auto": "Auto",
-              "heat_cool": "Opvarm/køl",
-              "heat": "Opvarmning",
               "cool": "Afkøling",
               "dry": "Tørring",
               "fan_only": "Kun blæser",
+              "heat": "Opvarmning",
+              "heat_cool": "Opvarm/køl",
               "off": "Fra"
             }
           }
@@ -59,24 +67,34 @@
       },
       "generic": {
         "data": {
+          "collapsible_controls": "Skjul kontroller når slukket",
           "color": "Farve",
-          "icon_color": "Ikon farve",
-          "layout": "Layout",
+          "content_info": "Indhold",
           "fill_container": "Fyld container",
+          "icon_animation": "Animér ikon når aktiv?",
+          "icon_color": "Ikon farve",
+          "icon_type": "Ikon type",
+          "layout": "Layout",
           "primary_info": "Primær information",
           "secondary_info": "Sekundær information",
-          "icon_type": "Ikon type",
-          "content_info": "Indhold",
-          "use_entity_picture": "Brug enhedsbillede?",
-          "collapsible_controls": "Skjul kontroller når slukket",
-          "icon_animation": "Animér ikon når aktiv?"
+          "use_entity_picture": "Brug enhedsbillede?"
         },
         "selector": {
-          "layout": {
+          "alignment": {
             "options": {
-              "default": "Standard layout",
-              "horizontal": "Horisontal layout",
-              "vertical": "Vertikal layout"
+              "center": "Centrer",
+              "default": "Standard justering",
+              "end": "Slut",
+              "justify": "Lige margener",
+              "start": "Start"
+            }
+          },
+          "icon_type": {
+            "options": {
+              "default": "Standard type",
+              "entity-picture": "Enhedsbillede",
+              "icon": "Ikon",
+              "none": "Ingen"
             }
           },
           "info": {
@@ -89,21 +107,11 @@
               "state": "Status"
             }
           },
-          "icon_type": {
+          "layout": {
             "options": {
-              "default": "Standard type",
-              "entity-picture": "Enhedsbillede",
-              "icon": "Ikon",
-              "none": "Ingen"
-            }
-          },
-          "alignment": {
-            "options": {
-              "center": "Centrer",
-              "default": "Standard justering",
-              "end": "Slut",
-              "justify": "Lige margener",
-              "start": "Start"
+              "default": "Standard layout",
+              "horizontal": "Horisontal layout",
+              "vertical": "Vertikal layout"
             }
           }
         }
@@ -111,6 +119,15 @@
       "humidifier": {
         "data": {
           "show_target_humidity_control": "Luftfugtighedskontrol?"
+        }
+      },
+      "legacy-template": {
+        "data": {
+          "badge_color": "Badge farve",
+          "badge_icon": "Badge ikon",
+          "multiline_secondary": "Multi-linje sekundær?",
+          "primary": "Primær information",
+          "secondary": "Sekundær information"
         }
       },
       "light": {
@@ -172,15 +189,15 @@
         "data": {
           "badge_color": "Badge farve",
           "badge_icon": "Badge ikon",
-          "primary": "Primær information",
-          "secondary": "Sekundær information",
-          "multiline_secondary": "Multi-linje sekundær?",
           "content": "Indhold",
           "content_layout": "Indholdslayout",
           "features_position": "Placering af funktioner",
-          "icon_tap_action": "Adfærd for tryk på ikon",
+          "icon_double_tap_action": "Ikonets adfærd ved dobbelttryk",
           "icon_hold_action": "Ikonets adfærd ved konstant tryk",
-          "icon_double_tap_action": "Ikonets adfærd ved dobbelttryk"
+          "icon_tap_action": "Adfærd for tryk på ikon",
+          "multiline_secondary": "Multi-linje sekundær?",
+          "primary": "Primær information",
+          "secondary": "Sekundær information"
         },
         "selector": {
           "content_layout": {
@@ -203,10 +220,10 @@
       },
       "title": {
         "data": {
-          "title": "Titel",
           "subtitle": "Undertitel",
-          "title_tap_action": "Title tryk handling",
-          "subtitle_tap_action": "Undertitel tryk handling"
+          "subtitle_tap_action": "Undertitel tryk handling",
+          "title": "Titel",
+          "title_tap_action": "Title tryk handling"
         }
       },
       "update": {
@@ -221,12 +238,12 @@
         "selector": {
           "commands": {
             "options": {
-              "on_off": "Slå til/fra",
-              "start_pause": "Start/pause",
-              "stop": "Stop",
-              "locate": "Lokalisér",
               "clean_spot": "Rengør område",
-              "return_home": "Retur til ladestation"
+              "locate": "Lokalisér",
+              "on_off": "Slå til/fra",
+              "return_home": "Retur til ladestation",
+              "start_pause": "Start/pause",
+              "stop": "Stop"
             }
           }
         }
@@ -235,23 +252,6 @@
         "data": {
           "show_conditions": "Vejrforhold?",
           "show_temperature": "Temperatur?"
-        }
-      },
-      "legacy-template": {
-        "data": {
-          "primary": "Primær information",
-          "secondary": "Sekundær information",
-          "badge_icon": "Badge ikon",
-          "badge_color": "Badge farve",
-          "multiline_secondary": "Multi-linje sekundær?"
-        }
-      }
-    },
-    "badge": {
-      "template": {
-        "data": {
-          "label": "Label",
-          "content": "Indhold"
         }
       }
     },

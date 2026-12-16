@@ -6,12 +6,12 @@
     "badge": {
       "template": {
         "data": {
-          "label": "Nápis",
-          "content": "Obsah"
+          "content": "Obsah",
+          "label": "Nápis"
         },
         "data_description": {
-          "entity": "Používa sa v šablónach a interakciách",
-          "area": "Používa sa v šablónach"
+          "area": "Používa sa v šablónach",
+          "entity": "Používa sa v šablónach a interakciách"
         }
       }
     },
@@ -23,11 +23,11 @@
         "selector": {
           "states": {
             "options": {
-              "armed_home": "Zaistiť doma",
               "armed_away": "Zaistiť pri odchode",
+              "armed_custom_bypass": "Prispôsobené vylúčenie",
+              "armed_home": "Zaistiť doma",
               "armed_night": "Zaistiť na noc",
-              "armed_vacation": "Zaistiť na dovolenku",
-              "armed_custom_bypass": "Prispôsobené vylúčenie"
+              "armed_vacation": "Zaistiť na dovolenku"
             }
           }
         }
@@ -46,11 +46,11 @@
           "hvac_modes": {
             "options": {
               "auto": "Auto",
-              "heat_cool": "Vykurovanie / Chladenie",
-              "heat": "Kúrenie",
               "cool": "Chladenie",
               "dry": "Sušenie",
               "fan_only": "Iba ventilátor",
+              "heat": "Kúrenie",
+              "heat_cool": "Vykurovanie / Chladenie",
               "off": "Neaktívny"
             }
           }
@@ -74,12 +74,33 @@
         }
       },
       "generic": {
+        "data": {
+          "area": "Oblasť",
+          "collapsible_controls": "Zbaliť ovládacie prvky, keď je vypnuté",
+          "color": "Farba",
+          "content_info": "Obsah",
+          "fill_container": "Vyplniť priestor",
+          "icon_animation": "Animovať ikonu, keď je aktívna?",
+          "icon_color": "Farba ikony",
+          "icon_type": "Typ ikony",
+          "layout": "Rozloženie",
+          "picture": "Obrázok",
+          "primary_info": "Základné info",
+          "secondary_info": "Doplnkové info",
+          "use_entity_picture": "Použiť obrázok entity?"
+        },
+        "data_description": {
+          "picture": "Ak je nastavené, nahradí ikonu."
+        },
         "sections": {
-          "context": {
-            "name": "Kontext"
+          "badge": {
+            "name": "Odznak"
           },
           "content": {
             "name": "Obsah"
+          },
+          "context": {
+            "name": "Kontext"
           },
           "features": {
             "name": "Funkcie"
@@ -89,35 +110,24 @@
           },
           "layout": {
             "name": "Rozloženie"
-          },
-          "badge": {
-            "name": "Odznak"
           }
         },
-        "data": {
-          "color": "Farba",
-          "icon_color": "Farba ikony",
-          "layout": "Rozloženie",
-          "fill_container": "Vyplniť priestor",
-          "primary_info": "Základné info",
-          "secondary_info": "Doplnkové info",
-          "icon_type": "Typ ikony",
-          "content_info": "Obsah",
-          "use_entity_picture": "Použiť obrázok entity?",
-          "collapsible_controls": "Zbaliť ovládacie prvky, keď je vypnuté",
-          "icon_animation": "Animovať ikonu, keď je aktívna?",
-          "picture": "Obrázok",
-          "area": "Oblasť"
-        },
-        "data_description": {
-          "picture": "Ak je nastavené, nahradí ikonu."
-        },
         "selector": {
-          "layout": {
+          "alignment": {
             "options": {
-              "default": "Predvolené rozloženie",
-              "horizontal": "Vodorovné rozloženie",
-              "vertical": "Zvislé rozloženie"
+              "center": "Stred",
+              "default": "Predvolené zarovnanie",
+              "end": "Koniec",
+              "justify": "Vyplniť",
+              "start": "Začiatok"
+            }
+          },
+          "icon_type": {
+            "options": {
+              "default": "Predvolený typ",
+              "entity-picture": "Obrázok entity",
+              "icon": "Ikona",
+              "none": "Žiadny"
             }
           },
           "info": {
@@ -130,21 +140,11 @@
               "state": "Stav"
             }
           },
-          "icon_type": {
+          "layout": {
             "options": {
-              "default": "Predvolený typ",
-              "entity-picture": "Obrázok entity",
-              "icon": "Ikona",
-              "none": "Žiadny"
-            }
-          },
-          "alignment": {
-            "options": {
-              "center": "Stred",
-              "default": "Predvolené zarovnanie",
-              "end": "Koniec",
-              "justify": "Vyplniť",
-              "start": "Začiatok"
+              "default": "Predvolené rozloženie",
+              "horizontal": "Vodorovné rozloženie",
+              "vertical": "Zvislé rozloženie"
             }
           }
         }
@@ -152,6 +152,18 @@
       "humidifier": {
         "data": {
           "show_target_humidity_control": "Ovládanie vlhkosti?"
+        }
+      },
+      "legacy-template": {
+        "data": {
+          "badge_color": "Farba odznaku",
+          "badge_icon": "Ikona odznaku",
+          "multiline_secondary": "Povoliť viacriadkové doplnkové informácie",
+          "primary": "Základné info",
+          "secondary": "Doplnkové info"
+        },
+        "data_description": {
+          "entity": "Používa sa v šablónach a interakciách"
         }
       },
       "light": {
@@ -215,15 +227,15 @@
           "badge_color": "Farba odznaku",
           "badge_icon": "Ikona odznaku",
           "badge_text": "Text odznaku",
-          "primary": "Základné info",
-          "secondary": "Doplnkové info",
-          "multiline_secondary": "Povoliť viacriadkové doplnkové informácie",
           "content": "Obsah",
           "content_layout": "Rozloženie obsahu",
           "features_position": "Poloha funkcií",
-          "icon_tap_action": "Správanie klepnutia na ikonu",
+          "icon_double_tap_action": "Správanie dvojitého klepnutia na ikonu",
           "icon_hold_action": "Správanie pri podržaní ikony",
-          "icon_double_tap_action": "Správanie dvojitého klepnutia na ikonu"
+          "icon_tap_action": "Správanie klepnutia na ikonu",
+          "multiline_secondary": "Povoliť viacriadkové doplnkové informácie",
+          "primary": "Základné info",
+          "secondary": "Doplnkové info"
         },
         "data_description": {
           "area": "Používa sa v šablónach a funkciách",
@@ -252,11 +264,11 @@
       },
       "title": {
         "data": {
-          "title": "Nadpis",
-          "subtitle": "Podnadpis",
           "alignment": "Zarovnanie",
-          "title_tap_action": "Akcia klepnutia na názov",
-          "subtitle_tap_action": "Akcia klepnutia na titulky"
+          "subtitle": "Podnadpis",
+          "subtitle_tap_action": "Akcia klepnutia na titulky",
+          "title": "Nadpis",
+          "title_tap_action": "Akcia klepnutia na názov"
         }
       },
       "update": {
@@ -271,12 +283,12 @@
         "selector": {
           "commands": {
             "options": {
-              "on_off": "Zapnúť/Vypnúť",
-              "start_pause": "Štart/pauza",
-              "stop": "Zastaviť",
-              "locate": "Lokalizovať",
               "clean_spot": "Vyčistiť miesto",
-              "return_home": "Návrat domov"
+              "locate": "Lokalizovať",
+              "on_off": "Zapnúť/Vypnúť",
+              "return_home": "Návrat domov",
+              "start_pause": "Štart/pauza",
+              "stop": "Zastaviť"
             }
           }
         }
@@ -285,18 +297,6 @@
         "data": {
           "show_conditions": "Zobraziť podmienky?",
           "show_temperature": "Zobraziť teplotu?"
-        }
-      },
-      "legacy-template": {
-        "data": {
-          "primary": "Základné info",
-          "secondary": "Doplnkové info",
-          "badge_icon": "Ikona odznaku",
-          "badge_color": "Farba odznaku",
-          "multiline_secondary": "Povoliť viacriadkové doplnkové informácie"
-        },
-        "data_description": {
-          "entity": "Používa sa v šablónach a interakciách"
         }
       }
     },
