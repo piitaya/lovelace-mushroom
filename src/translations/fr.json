@@ -74,7 +74,6 @@
         }
       },
       "generic": {
-        "entity": "Entité",
         "sections": {
           "context": {
             "name": "Contexte"
@@ -156,7 +155,6 @@
         }
       },
       "light": {
-        "incompatible_controls": "Certains contrôles peuvent ne pas être affichés si votre lumière ne supporte pas la fonctionnalité.",
         "data": {
           "show_brightness_control": "Contrôle de luminosité ?",
           "show_color_control": "Contrôle de la couleur ?",
@@ -212,10 +210,6 @@
         }
       },
       "template": {
-        "badge": "Badge",
-        "entity_extra": "Utilisée pour les modèles et les actions",
-        "layout": "Disposition",
-        "picture": "Image (remplacera l'icône)",
         "data": {
           "area": "Pièce",
           "badge_color": "Couleur du badge",
@@ -288,7 +282,6 @@
         }
       },
       "weather": {
-        "show_conditons": "Conditions ?",
         "data": {
           "show_conditions": "Conditions ?",
           "show_temperature": "Température ?"
@@ -333,13 +326,6 @@
       },
       "sub_element_editor": {
         "title": "Éditeur de \"chip\""
-      }
-    },
-    "form": {
-      "color_picker": {
-        "values": {
-          "default": "Couleur par défaut"
-        }
       }
     }
   },

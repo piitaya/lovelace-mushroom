@@ -73,7 +73,6 @@
         }
       },
       "generic": {
-        "entity": "Entidade",
         "sections": {
           "context": {
             "name": "Contexto"
@@ -155,7 +154,6 @@
         }
       },
       "light": {
-        "incompatible_controls": "Alguns controles podem não ser exibidos se sua luz não suportar o recurso.",
         "data": {
           "show_brightness_control": "Controle de brilho?",
           "show_color_control": "Controle de cor?",
@@ -211,10 +209,6 @@
         }
       },
       "template": {
-        "badge": "Badge",
-        "entity_extra": "Usado em modelos e ações",
-        "layout": "Layout",
-        "picture": "Imagem (irá substituir o ícone)",
         "data": {
           "area": "Área",
           "badge_color": "Cor do badge",
@@ -331,13 +325,6 @@
       },
       "sub_element_editor": {
         "title": "Editor de chip"
-      }
-    },
-    "form": {
-      "color_picker": {
-        "values": {
-          "default": "Cor padrão"
-        }
       }
     }
   },

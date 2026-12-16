@@ -74,7 +74,6 @@
         }
       },
       "generic": {
-        "entity": "Entitet",
         "sections": {
           "context": {
             "name": "Kontext"
@@ -156,7 +155,6 @@
         }
       },
       "light": {
-        "incompatible_controls": "Kontroller som inte stöds av enheten kommer inte visas.",
         "data": {
           "show_brightness_control": "Styr ljushet?",
           "show_color_control": "Styr färg?",
@@ -212,10 +210,6 @@
         }
       },
       "template": {
-        "badge": "Emblem",
-        "entity_extra": "Används i mallar och åtgärder",
-        "layout": "Layout",
-        "picture": "Bild (ersätter ikonen)",
         "data": {
           "area": "Område",
           "badge_color": "Färg på märke",
@@ -332,13 +326,6 @@
       },
       "sub_element_editor": {
         "title": "Chipredigerare"
-      }
-    },
-    "form": {
-      "color_picker": {
-        "values": {
-          "default": "Standardfärg"
-        }
       }
     }
   },

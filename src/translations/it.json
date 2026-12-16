@@ -114,7 +114,6 @@
         }
       },
       "light": {
-        "incompatible_controls": "Alcuni controlli potrebbero non essere mostrati se la tua luce non li supporta.",
         "data": {
           "show_brightness_control": "Controllo luminosità",
           "show_color_control": "Controllo colore",
@@ -170,8 +169,6 @@
         }
       },
       "template": {
-        "entity_extra": "Usato in templates ed azioni",
-        "picture": "Immagine (sostituirà l'icona)",
         "data": {
           "badge_color": "Colore del badge",
           "badge_icon": "Icona del badge",
@@ -283,13 +280,6 @@
       },
       "sub_element_editor": {
         "title": "Editor di chip"
-      }
-    },
-    "form": {
-      "color_picker": {
-        "values": {
-          "default": "Colore predefinito"
-        }
       }
     }
   }

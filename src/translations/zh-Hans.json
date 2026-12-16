@@ -74,7 +74,6 @@
         }
       },
       "generic": {
-        "entity": "实体",
         "sections": {
           "context": {
             "name": "关联信息"
@@ -156,7 +155,6 @@
         }
       },
       "light": {
-        "incompatible_controls": "设备不支持的控制器将不会显示。",
         "data": {
           "show_brightness_control": "亮度控制?",
           "show_color_control": "颜色控制?",
@@ -212,10 +210,6 @@
         }
       },
       "template": {
-        "badge": "徽章",
-        "entity_extra": "用于模板和动作",
-        "layout": "布局",
-        "picture": "图片 (将会替代图标)",
         "data": {
           "area": "区域",
           "badge_color": "徽标颜色",
@@ -332,13 +326,6 @@
       },
       "sub_element_editor": {
         "title": "Chip 编辑"
-      }
-    },
-    "form": {
-      "color_picker": {
-        "values": {
-          "default": "默认颜色"
-        }
       }
     }
   },

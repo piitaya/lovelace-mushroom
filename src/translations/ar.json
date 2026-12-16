@@ -105,7 +105,6 @@
         }
       },
       "light": {
-        "incompatible_controls": "قد لا يتم عرض بعض عناصر التحكم إذا كان الضوء الخاص بك لا يدعم الميزة.",
         "data": {
           "show_brightness_control": "التحكم في السطوع؟",
           "show_color_control": "التحكم في اللون؟",
@@ -161,8 +160,6 @@
         }
       },
       "template": {
-        "entity_extra": "تستخدم في القوالب والإجراءات",
-        "picture": "صورة (ستحل محل الأيقونة)",
         "data": {
           "badge_color": "لون الشارة",
           "badge_icon": "أيقونة الشارة",
@@ -275,13 +272,6 @@
       },
       "sub_element_editor": {
         "title": "محرر الرقاقة"
-      }
-    },
-    "form": {
-      "color_picker": {
-        "values": {
-          "default": "اللون الإفتراضي"
-        }
       }
     }
   }

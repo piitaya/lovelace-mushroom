@@ -114,7 +114,6 @@
         }
       },
       "light": {
-        "incompatible_controls": "Alguns controls no es mostraran si l'entitat no suporta eixa funció.",
         "data": {
           "show_brightness_control": "Control de brillantor?",
           "show_color_control": "Control de color?",
@@ -170,8 +169,6 @@
         }
       },
       "template": {
-        "entity_extra": "Utilitzats en plantilles i accions",
-        "picture": "Imatge (reemplaçarà la icona)",
         "data": {
           "badge_color": "Color de la insígnia",
           "badge_icon": "Icona de la insígnia",
@@ -283,13 +280,6 @@
       },
       "sub_element_editor": {
         "title": "Editor de xips"
-      }
-    },
-    "form": {
-      "color_picker": {
-        "values": {
-          "default": "Color per defecte"
-        }
       }
     }
   }

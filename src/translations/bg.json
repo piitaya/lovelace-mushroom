@@ -109,7 +109,6 @@
         }
       },
       "light": {
-        "incompatible_controls": "Някои опции могат да бъдат скрити при условие че осветителното тяло не поддържа фунцията.",
         "data": {
           "show_brightness_control": "Контрол на яркостта?",
           "show_color_control": "Контрол на цвета?",
@@ -151,8 +150,6 @@
         }
       },
       "template": {
-        "entity_extra": "Използван в шаблони и действия",
-        "picture": "Картина (ще замени иконата)",
         "data": {
           "badge_color": "Цвят на значка",
           "badge_icon": "Икона на значка",
@@ -259,13 +256,6 @@
       },
       "sub_element_editor": {
         "title": "Чип редактор"
-      }
-    },
-    "form": {
-      "color_picker": {
-        "values": {
-          "default": "Основен цвят"
-        }
       }
     }
   }

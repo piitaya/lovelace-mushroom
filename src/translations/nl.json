@@ -118,7 +118,6 @@
         }
       },
       "light": {
-        "incompatible_controls": "Sommige bedieningselementen worden mogelijk niet weergegeven als uw lamp deze functie niet ondersteunt.",
         "data": {
           "show_brightness_control": "Helderheidsbediening?",
           "show_color_control": "Kleur bediening?",
@@ -174,8 +173,6 @@
         }
       },
       "template": {
-        "entity_extra": "Gebruikt in sjablonen en acties",
-        "picture": "Afbeelding (zal het icoon vervangen)",
         "data": {
           "badge_color": "Badge kleur",
           "badge_icon": "Badge icoon",
@@ -287,13 +284,6 @@
       },
       "sub_element_editor": {
         "title": "Chip-editor"
-      }
-    },
-    "form": {
-      "color_picker": {
-        "values": {
-          "default": "Standaard kleur"
-        }
       }
     }
   }

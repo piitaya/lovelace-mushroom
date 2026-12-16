@@ -114,7 +114,6 @@
         }
       },
       "light": {
-        "incompatible_controls": "Nogle kontroller vises muligvis ikke, hvis dit lys ikke understøtter funktionen.",
         "data": {
           "show_brightness_control": "Lysstyrkekontrol?",
           "show_color_control": "Farvekontrol?",
@@ -170,8 +169,6 @@
         }
       },
       "template": {
-        "entity_extra": "Anvendes i skabeloner og handlinger",
-        "picture": "Billede (erstatter ikonet)",
         "data": {
           "badge_color": "Badge farve",
           "badge_icon": "Badge ikon",
@@ -283,13 +280,6 @@
       },
       "sub_element_editor": {
         "title": "Chip-editor"
-      }
-    },
-    "form": {
-      "color_picker": {
-        "values": {
-          "default": "Standardfarve"
-        }
       }
     }
   }

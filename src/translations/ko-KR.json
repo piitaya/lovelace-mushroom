@@ -110,7 +110,6 @@
         }
       },
       "light": {
-        "incompatible_controls": "조명이 기능을 지원하지 않는 경우 일부 컨트롤이 표시되지 않을 수 있습니다.",
         "data": {
           "show_brightness_control": "밝기 컨트롤 표시",
           "show_color_control": "색 컨트롤 표시",
@@ -152,8 +151,6 @@
         }
       },
       "template": {
-        "entity_extra": "템플릿 및 작업에 사용",
-        "picture": "그림 (아이콘 대체)",
         "data": {
           "badge_color": "뱃지 색",
           "badge_icon": "뱃지 아이콘",
@@ -263,13 +260,6 @@
       },
       "sub_element_editor": {
         "title": "칩 에디터"
-      }
-    },
-    "form": {
-      "color_picker": {
-        "values": {
-          "default": "기본 색"
-        }
       }
     }
   }

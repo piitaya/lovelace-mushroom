@@ -112,7 +112,6 @@
         }
       },
       "light": {
-        "incompatible_controls": "Nekateri kontrolniki morda ne bodo prikazani, če vaša luč ne podpira te funkcije.",
         "data": {
           "show_brightness_control": "Nadzor svetlosti?",
           "show_color_control": "Nadzor barv?",
@@ -168,8 +167,6 @@
         }
       },
       "template": {
-        "entity_extra": "Uporablja se v predlogah in dejanjih",
-        "picture": "Slika (nadomestila bo ikono)",
         "data": {
           "badge_color": "Barva značke",
           "badge_icon": "Ikona značke",
@@ -279,13 +276,6 @@
       },
       "sub_element_editor": {
         "title": "Urejevalnik čipov"
-      }
-    },
-    "form": {
-      "color_picker": {
-        "values": {
-          "default": "Privzeta barva"
-        }
       }
     }
   }

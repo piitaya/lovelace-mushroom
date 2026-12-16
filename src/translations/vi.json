@@ -62,7 +62,6 @@
         }
       },
       "generic": {
-        "entity": "Thực thể",
         "sections": {
           "context": {
             "name": "Ngữ cảnh"
@@ -144,7 +143,6 @@
         }
       },
       "light": {
-        "incompatible_controls": "Một số điều khiển sẽ không được hiển thị nếu đèn của bạn không hỗ trợ tính năng đó.",
         "data": {
           "show_brightness_control": "Điều khiển độ sáng?",
           "show_color_control": "Điều khiển màu sắc?",
@@ -200,8 +198,6 @@
         }
       },
       "template": {
-        "badge": "Huy hiệu",
-        "layout": "Bố cục",
         "data": {
           "area": "Khu vực",
           "badge_color": "Màu huy hiệu",
@@ -329,13 +325,6 @@
       },
       "sub_element_editor": {
         "title": "Trình soạn phỉnh"
-      }
-    },
-    "form": {
-      "color_picker": {
-        "values": {
-          "default": "Màu mặc định"
-        }
       }
     }
   },

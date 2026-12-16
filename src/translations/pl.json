@@ -115,7 +115,6 @@
         }
       },
       "light": {
-        "incompatible_controls": "Niektóre funkcje są niewidoczne, jeśli światło ich nie obsługuje.",
         "data": {
           "show_brightness_control": "Sterowanie jasnością?",
           "show_color_control": "Sterowanie kolorami?",
@@ -171,8 +170,6 @@
         }
       },
       "template": {
-        "entity_extra": "Używane w szablonach i akcjach",
-        "picture": "Obraz (zamiast ikony)",
         "data": {
           "badge_color": "Kolor odznaki",
           "badge_icon": "Ikona odznaki",
@@ -284,13 +281,6 @@
       },
       "sub_element_editor": {
         "title": "Edytor czipów"
-      }
-    },
-    "form": {
-      "color_picker": {
-        "values": {
-          "default": "Domyślny kolor"
-        }
       }
     }
   }

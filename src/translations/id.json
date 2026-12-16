@@ -114,7 +114,6 @@
         }
       },
       "light": {
-        "incompatible_controls": "Beberapa kontrol mungkin tidak ditampilkan jika lampu Anda tidak mendukung fitur tersebut.",
         "data": {
           "show_brightness_control": "Kontrol kecerahan?",
           "show_color_control": "Kontrol warna?",
@@ -170,8 +169,6 @@
         }
       },
       "template": {
-        "entity_extra": "Digunakan dalam templat dan tindakan",
-        "picture": "Gambar (akan menggantikan ikon)",
         "data": {
           "badge_color": "Warna lencana",
           "badge_icon": "Ikon lencana",
@@ -283,13 +280,6 @@
       },
       "sub_element_editor": {
         "title": "Editor cip"
-      }
-    },
-    "form": {
-      "color_picker": {
-        "values": {
-          "default": "Warna bawaan"
-        }
       }
     }
   }

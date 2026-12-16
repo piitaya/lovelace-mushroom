@@ -113,7 +113,6 @@
         }
       },
       "light": {
-        "incompatible_controls": "Některé ovládací prvky se nemusí zobrazit, pokud vaše světlo tuto funkci nepodporuje.",
         "data": {
           "show_brightness_control": "Ovládání jasu?",
           "show_color_control": "Ovládání barvy světla?",
@@ -169,8 +168,6 @@
         }
       },
       "template": {
-        "entity_extra": "Použito v šablonách a akcích",
-        "picture": "Obrázek (nahradí ikonu)",
         "data": {
           "badge_color": "Barva odznaku",
           "badge_icon": "Ikona odznaku",
@@ -281,13 +278,6 @@
       },
       "sub_element_editor": {
         "title": "Editor tlačítek"
-      }
-    },
-    "form": {
-      "color_picker": {
-        "values": {
-          "default": "Výchozí barva"
-        }
       }
     }
   }

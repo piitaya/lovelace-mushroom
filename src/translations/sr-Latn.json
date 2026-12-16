@@ -74,7 +74,6 @@
         }
       },
       "generic": {
-        "entity": "Entitet",
         "sections": {
           "context": {
             "name": "Kontekst"
@@ -156,7 +155,6 @@
         }
       },
       "light": {
-        "incompatible_controls": "Pojedine kontrole možda neće biti prikazane ukoliko ih vaše svetlo ne podržava.",
         "data": {
           "show_brightness_control": "Kontrola osvetljenosti?",
           "show_color_control": "Kontrola boje?",
@@ -212,8 +210,6 @@
         }
       },
       "template": {
-        "badge": "Bedž",
-        "layout": "Raspored",
         "data": {
           "area": "Prostorija",
           "badge_color": "Boja bedža",
@@ -330,13 +326,6 @@
       },
       "sub_element_editor": {
         "title": "Editor čipova"
-      }
-    },
-    "form": {
-      "color_picker": {
-        "values": {
-          "default": "Podrazumevana boja"
-        }
       }
     }
   },

@@ -48,7 +48,6 @@
         }
       },
       "fan": {
-        "icon_animation": "Animare pictograma la activare?",
         "data": {
           "show_oscillate_control": "Comandă oscilație?",
           "show_percentage_control": "Comandă procent?"
@@ -109,7 +108,6 @@
         }
       },
       "light": {
-        "incompatible_controls": "Unele comenzi ar putea să nu fie afișate dacă lumina nu suportă această caracteristică.",
         "data": {
           "show_brightness_control": "Comandă pentru strălucire?",
           "show_color_control": "Comandă pentru culoare?",
@@ -151,8 +149,6 @@
         }
       },
       "template": {
-        "entity_extra": "Folosită în șabloane și acțiuni",
-        "picture": "Imagine (inlocuiește pictograma)",
         "data": {
           "badge_color": "Culoare insignă",
           "badge_icon": "Pictogramă insignă",
@@ -258,13 +254,6 @@
       },
       "sub_element_editor": {
         "title": "Editor jeton"
-      }
-    },
-    "form": {
-      "color_picker": {
-        "values": {
-          "default": "Culoare implicită"
-        }
       }
     }
   }

@@ -113,7 +113,6 @@
         }
       },
       "light": {
-        "incompatible_controls": "Azok a vezérlők nem lesznek megjelenítve, amelyeket a fényforrás nem támogat.",
         "data": {
           "show_brightness_control": "Fényerő vezérlő",
           "show_color_control": "Szín vezérlő",
@@ -169,8 +168,6 @@
         }
       },
       "template": {
-        "entity_extra": "Műveletek és sablonok használatakor",
-        "picture": "Kép (lecseréli az ikont)",
         "data": {
           "badge_color": "Jelvény szín",
           "badge_icon": "Jelvény ikon",
@@ -281,13 +278,6 @@
       },
       "sub_element_editor": {
         "title": "Chip szerkesztő"
-      }
-    },
-    "form": {
-      "color_picker": {
-        "values": {
-          "default": "Alapértelmezett szín"
-        }
       }
     }
   }

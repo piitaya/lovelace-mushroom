@@ -118,7 +118,6 @@
         }
       },
       "light": {
-        "incompatible_controls": "Kullandığınız lamba bu özellikleri desteklemiyorsa bazı kontroller görüntülenemeyebilir.",
         "data": {
           "show_brightness_control": "Parlaklık kontrolü?",
           "show_color_control": "Renk kontrolü?",
@@ -174,8 +173,6 @@
         }
       },
       "template": {
-        "entity_extra": "Şablonlarda ve eylemlerde kullanılsın",
-        "picture": "Resim (ikonun yerine geçecek)",
         "data": {
           "badge_color": "Rozet rengi",
           "badge_icon": "Rozet simgesi",
@@ -287,13 +284,6 @@
       },
       "sub_element_editor": {
         "title": "Chip düzenleyici"
-      }
-    },
-    "form": {
-      "color_picker": {
-        "values": {
-          "default": "Varsayılan renk"
-        }
       }
     }
   }

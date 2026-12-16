@@ -113,7 +113,6 @@
         }
       },
       "light": {
-        "incompatible_controls": "Noen kontroller vises kanskje ikke hvis lyset ditt ikke støtter denne funksjonen.",
         "data": {
           "show_brightness_control": "Lysstyrkekontroll?",
           "show_color_control": "Fargekontroll?",
@@ -169,8 +168,6 @@
         }
       },
       "template": {
-        "entity_extra": "Brukes i maler og handlinger",
-        "picture": "Bilde (erstatter ikonet)",
         "data": {
           "badge_color": "Badge farge",
           "badge_icon": "Badge ikon",
@@ -282,13 +279,6 @@
       },
       "sub_element_editor": {
         "title": "Chip redaktør"
-      }
-    },
-    "form": {
-      "color_picker": {
-        "values": {
-          "default": "Standard farge"
-        }
       }
     }
   }

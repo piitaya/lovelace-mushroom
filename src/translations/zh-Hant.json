@@ -114,7 +114,6 @@
         }
       },
       "light": {
-        "incompatible_controls": "不會顯示裝置不支援的控制。",
         "data": {
           "show_brightness_control": "亮度控制?",
           "show_color_control": "色彩控制?",
@@ -170,8 +169,6 @@
         }
       },
       "template": {
-        "entity_extra": "用於模板與動作",
-        "picture": "圖片 (將會取代圖示)",
         "data": {
           "badge_color": "角標顏色",
           "badge_icon": "角標圖示",
@@ -283,13 +280,6 @@
       },
       "sub_element_editor": {
         "title": "小卡片編輯器"
-      }
-    },
-    "form": {
-      "color_picker": {
-        "values": {
-          "default": "預設顏色"
-        }
       }
     }
   }

@@ -74,7 +74,6 @@
         }
       },
       "generic": {
-        "entity": "Entita",
         "sections": {
           "context": {
             "name": "Kontext"
@@ -156,7 +155,6 @@
         }
       },
       "light": {
-        "incompatible_controls": "Niektoré ovládacie prvky sa nemusia zobraziť, pokiaľ ich svetlo nepodporuje.",
         "data": {
           "show_brightness_control": "Ovládanie jasu?",
           "show_color_control": "Ovládanie farby?",
@@ -212,10 +210,6 @@
         }
       },
       "template": {
-        "badge": "Odznak",
-        "entity_extra": "Použitá v šablónach a akciách",
-        "layout": "Rozloženie",
-        "picture": "Obrázok (nahrádza ikonu)",
         "data": {
           "area": "Oblasť",
           "badge_color": "Farba odznaku",
@@ -332,13 +326,6 @@
       },
       "sub_element_editor": {
         "title": "Editor štítkov"
-      }
-    },
-    "form": {
-      "color_picker": {
-        "values": {
-          "default": "Predvolená farba"
-        }
       }
     }
   },

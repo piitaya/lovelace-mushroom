@@ -55,7 +55,6 @@
         "no_config_options": "Эта карточка не имеет опций конфигурации."
       },
       "fan": {
-        "icon_animation": "Анимировать иконку когда включено?",
         "data": {
           "show_direction_control": "Направление?",
           "show_oscillate_control": "Oscillate control?",
@@ -119,7 +118,6 @@
         }
       },
       "light": {
-        "incompatible_controls": "Некоторые элементы управления могут не отображаться, если ваш светильник не поддерживает эти функции.",
         "data": {
           "show_brightness_control": "Управлять яркостью?",
           "show_color_control": "Управлять цветом?",
@@ -175,8 +173,6 @@
         }
       },
       "template": {
-        "entity_extra": "Используется в шаблонах и действиях",
-        "picture": "Изображение (заменить иконку)",
         "data": {
           "badge_color": "Цвет значка",
           "badge_icon": "Иконка значка",
@@ -289,13 +285,6 @@
       },
       "sub_element_editor": {
         "title": "Редактор мини-карточек"
-      }
-    },
-    "form": {
-      "color_picker": {
-        "values": {
-          "default": "Цвет по умолчанию"
-        }
       }
     }
   }

@@ -74,7 +74,6 @@
         }
       },
       "generic": {
-        "entity": "Ентитет",
         "sections": {
           "context": {
             "name": "Контекст"
@@ -156,7 +155,6 @@
         }
       },
       "light": {
-        "incompatible_controls": "Поједине контроле можда неће бити приказане уколико их ваше светло не подржава.",
         "data": {
           "show_brightness_control": "Контрола осветљености?",
           "show_color_control": "Контрола боје?",
@@ -212,8 +210,6 @@
         }
       },
       "template": {
-        "badge": "Беџ",
-        "layout": "Распоред",
         "data": {
           "area": "Просторија",
           "badge_color": "Боја беџа",
@@ -330,13 +326,6 @@
       },
       "sub_element_editor": {
         "title": "Едитор чипова"
-      }
-    },
-    "form": {
-      "color_picker": {
-        "values": {
-          "default": "Подразумевана боја"
-        }
       }
     }
   },

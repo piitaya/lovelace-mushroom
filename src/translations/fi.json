@@ -113,7 +113,6 @@
         }
       },
       "light": {
-        "incompatible_controls": "Jotkin toiminnot eivät näy, jos valaisimesi ei tue niitä.",
         "data": {
           "show_brightness_control": "Kirkkauden säätö?",
           "show_color_control": "Värin säätö?",
@@ -169,8 +168,6 @@
         }
       },
       "template": {
-        "entity_extra": "Käytetään malleissa ja toiminnoissa",
-        "picture": "Kuva (korvaa kuvakkeen)",
         "data": {
           "badge_color": "Merkin väri",
           "badge_icon": "Merkin kuvake",
@@ -282,13 +279,6 @@
       },
       "sub_element_editor": {
         "title": "Merkkieditori"
-      }
-    },
-    "form": {
-      "color_picker": {
-        "values": {
-          "default": "Oletusväri"
-        }
       }
     }
   }

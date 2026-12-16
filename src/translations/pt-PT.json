@@ -114,7 +114,6 @@
         }
       },
       "light": {
-        "incompatible_controls": "Alguns controlos podem não ser exibidos se a luz não suportar a funcionalidade.",
         "data": {
           "show_brightness_control": "Controlo de brilho?",
           "show_color_control": "Controlo de cor?",
@@ -170,8 +169,6 @@
         }
       },
       "template": {
-        "entity_extra": "Usado em modelos e ações",
-        "picture": "Imagem (irá substituir o ícone)",
         "data": {
           "badge_color": "Cor do crachá",
           "badge_icon": "Icóne do crachá",
@@ -283,13 +280,6 @@
       },
       "sub_element_editor": {
         "title": "Editor de fichas"
-      }
-    },
-    "form": {
-      "color_picker": {
-        "values": {
-          "default": "Cor padrão"
-        }
       }
     }
   }

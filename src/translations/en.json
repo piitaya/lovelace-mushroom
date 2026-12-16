@@ -62,7 +62,6 @@
         }
       },
       "generic": {
-        "entity": "Entity",
         "sections": {
           "context": {
             "name": "Context"
@@ -144,7 +143,6 @@
         }
       },
       "light": {
-        "incompatible_controls": "Some controls may not be displayed if your light does not support the feature.",
         "data": {
           "show_brightness_control": "Brightness control?",
           "show_color_control": "Color control?",
@@ -200,8 +198,6 @@
         }
       },
       "template": {
-        "badge": "Badge",
-        "layout": "Layout",
         "data": {
           "area": "Area",
           "badge_color": "Badge color",
@@ -330,13 +326,6 @@
       },
       "sub_element_editor": {
         "title": "Chip editor"
-      }
-    },
-    "form": {
-      "color_picker": {
-        "values": {
-          "default": "Default color"
-        }
       }
     }
   },
