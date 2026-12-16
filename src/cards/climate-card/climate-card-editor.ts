@@ -1,8 +1,7 @@
 import { html, nothing } from "lit";
 import { customElement, state } from "lit/decorators.js";
-import memoizeOne from "memoize-one";
 import { assert } from "superstruct";
-import { LocalizeFunc, LovelaceCardEditor, fireEvent } from "../../ha";
+import { LovelaceCardEditor, fireEvent } from "../../ha";
 import { computeActionsFormSchema } from "../../shared/config/actions-config";
 import { computeAppearanceFormSchema } from "../../shared/config/appearance-config";
 import { MushroomBaseElement } from "../../utils/base-element";
@@ -16,7 +15,9 @@ import {
 } from "./climate-card-config";
 import { CLIMATE_CARD_EDITOR_NAME, CLIMATE_ENTITY_DOMAINS } from "./const";
 
-const computeSchema = memoizeOne((localize: LocalizeFunc): HaFormSchema[] => [
+const HVAC_MODE_OPTION_PREFIX = "hvac_modes.options.";
+
+const SCHEMA: HaFormSchema[] = [
   {
     name: "entity",
     selector: { entity: { domain: CLIMATE_ENTITY_DOMAINS } },
@@ -36,14 +37,10 @@ const computeSchema = memoizeOne((localize: LocalizeFunc): HaFormSchema[] => [
         name: "hvac_modes",
         selector: {
           select: {
-            options: HVAC_MODES.map((mode) => ({
-              value: mode,
-              label: localize(
-                `component.climate.entity_component._.state.${mode}`
-              ),
-            })),
+            options: HVAC_MODES,
             mode: "dropdown",
             multiple: true,
+            translation_key: "hvac_modes",
           },
         },
       },
@@ -52,7 +49,7 @@ const computeSchema = memoizeOne((localize: LocalizeFunc): HaFormSchema[] => [
     ],
   },
   ...computeActionsFormSchema(),
-]);
+];
 
 @customElement(CLIMATE_CARD_EDITOR_NAME)
 export class ClimateCardEditor
@@ -68,20 +65,29 @@ export class ClimateCardEditor
 
   private _translations = editorTranslations(() => this.hass, "card.climate");
 
+  private _localizeValue = (key: string) => {
+    const translated = this._translations.localizeValue(key);
+    if (translated || !key.startsWith(HVAC_MODE_OPTION_PREFIX)) {
+      return translated;
+    }
+    const mode = key.slice(HVAC_MODE_OPTION_PREFIX.length);
+    return this.hass!.localize(
+      `component.climate.entity_component._.state.${mode}`
+    );
+  };
+
   protected render() {
     if (!this.hass || !this._config) {
       return nothing;
     }
 
-    const schema = computeSchema(this.hass!.localize);
-
     return html`
       <ha-form
         .hass=${this.hass}
         .data=${this._config}
-        .schema=${schema}
+        .schema=${SCHEMA}
         .computeLabel=${this._translations.computeLabel}
-        .localizeValue=${this._translations.localizeValue}
+        .localizeValue=${this._localizeValue}
         @value-changed=${this._valueChanged}
       ></ha-form>
     `;

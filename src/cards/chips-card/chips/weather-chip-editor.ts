@@ -1,6 +1,5 @@
 import { html, LitElement, nothing } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
-import memoizeOne from "memoize-one";
 import { fireEvent, HomeAssistant } from "../../../ha";
 import { computeActionsFormSchema } from "../../../shared/config/actions-config";
 import { editorTranslations } from "../../../utils/form/editor-translations";
@@ -20,7 +19,7 @@ const actions: UiAction[] = [
   "none",
 ];
 
-const computeSchema = memoizeOne((): HaFormSchema[] => [
+const SCHEMA: HaFormSchema[] = [
   { name: "entity", selector: { entity: { domain: WEATHER_ENTITY_DOMAINS } } },
   {
     type: "grid",
@@ -31,7 +30,7 @@ const computeSchema = memoizeOne((): HaFormSchema[] => [
     ],
   },
   ...computeActionsFormSchema(actions),
-]);
+];
 
 @customElement(computeChipEditorComponentName("weather"))
 export class WeatherChipEditor
@@ -53,13 +52,11 @@ export class WeatherChipEditor
       return nothing;
     }
 
-    const schema = computeSchema();
-
     return html`
       <ha-form
         .hass=${this.hass}
         .data=${this._config}
-        .schema=${schema}
+        .schema=${SCHEMA}
         .computeLabel=${this._translations.computeLabel}
         @value-changed=${this._valueChanged}
       ></ha-form>
