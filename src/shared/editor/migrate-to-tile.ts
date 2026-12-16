@@ -1,6 +1,7 @@
 import { css, html, LitElement, nothing } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import {
+  atLeastVersion,
   fireEvent,
   type HomeAssistant,
   type LovelaceCardConfig,
@@ -37,7 +38,11 @@ export class MigrateToTile extends LitElement {
   }
 
   protected render() {
-    if (!this.hass || !this.config) {
+    if (
+      !this.hass ||
+      !this.config ||
+      !atLeastVersion(this.hass.config.version, 2027, 1)
+    ) {
       return nothing;
     }
 
@@ -54,11 +59,7 @@ export class MigrateToTile extends LitElement {
             <ha-button size="small" @click=${this._cancel}>
               ${customLocalize("tile_migration.cancel")}
             </ha-button>
-            <ha-button
-              size="small"
-              variant="danger"
-              @click=${this._migrate}
-            >
+            <ha-button size="small" variant="danger" @click=${this._migrate}>
               ${customLocalize("tile_migration.confirm")}
             </ha-button>
           </div>

@@ -17,7 +17,7 @@ const TILE_VACUUM_COMMANDS = [
  *   commands → feature: vacuum-commands (with commands list)
  *
  * Not mapped (no tile equivalent):
- *   commands: "on_off" - the vacuum-commands feature has no on/off command
+ *   commands: "on_off" - vacuum on/off is deprecated in HA
  *   icon_animation     - not supported by tile card
  */
 export function migrateVacuumCard(config: LovelaceCardConfig): TileCardConfig {

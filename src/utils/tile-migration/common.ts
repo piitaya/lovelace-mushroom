@@ -1,16 +1,22 @@
-import { ActionConfig, EntityNameItem, LovelaceCardConfig } from "../../ha";
+import {
+  ActionConfig,
+  EntityContent,
+  EntityContentPart,
+  EntityNameItem,
+  LovelaceCardConfig,
+} from "../../ha";
 import { LovelaceCardFeatureConfig } from "../../ha/panels/lovelace/card-features/types";
+import { Info } from "../info";
 
 export interface TileCardConfig extends LovelaceCardConfig {
   type: "tile";
   entity?: string;
-  name?: string | EntityNameItem | EntityNameItem[];
+  primary?: EntityContent;
+  secondary?: EntityContent;
   icon?: string;
   color?: string;
   show_entity_picture?: boolean;
   vertical?: boolean;
-  hide_state?: boolean;
-  state_content?: string | string[];
   tap_action?: ActionConfig;
   hold_action?: ActionConfig;
   double_tap_action?: ActionConfig;
@@ -38,23 +44,58 @@ export function wrapInCombine(
   ];
 }
 
+const DEFAULT_NAME_CONTENT: EntityContentPart[] = [
+  { type: "name", name: "parent_device" },
+  { type: "name", name: "device" },
+  { type: "name", name: "entity" },
+];
+
+function nameToContent(
+  name: string | EntityNameItem | EntityNameItem[]
+): EntityContent {
+  if (typeof name === "string") return name;
+  return (Array.isArray(name) ? name : [name]).map((item) =>
+    item.type === "text"
+      ? { type: "text", text: item.text }
+      : { type: "name", name: item.type }
+  );
+}
+
+function infoToContent(
+  info: Info,
+  name: string | EntityNameItem | EntityNameItem[] | undefined
+): EntityContent {
+  switch (info) {
+    case "name":
+      return name ? nameToContent(name) : DEFAULT_NAME_CONTENT;
+    case "state":
+      return [{ type: "state" }];
+    case "last-changed":
+      return [{ type: "state", state: "last_changed" }];
+    case "last-updated":
+      return [{ type: "state", state: "last_updated" }];
+    case "none":
+      return [];
+  }
+}
+
 /**
  * Migrate common mushroom card config fields to native tile card config.
  *
  * Mapped:
  *   entity         → entity
- *   name           → name
+ *   name           → primary or secondary, wherever the name is shown
+ *   primary_info   → primary
+ *   secondary_info → secondary
  *   icon           → icon (when icon_type is "icon" or default)
  *   icon_type      → show_entity_picture (when "entity-picture")
  *   icon_color     → color
  *   layout         → vertical (when "vertical")
- *   secondary_info → state_content / hide_state
  *   tap_action     → tap_action
  *   hold_action    → hold_action
  *   double_tap_action → double_tap_action
  *
  * Not mapped:
- *   primary_info   - tile card always shows entity name as primary
  *   fill_container - handled by grid_options in tile card
  *   icon_type:"none" - tile card always shows an icon
  */
@@ -72,7 +113,6 @@ export function migrateCommonConfig(
   if (config.visibility) result.visibility = config.visibility;
 
   if (config.entity) result.entity = config.entity;
-  if (config.name) result.name = config.name;
 
   // Icon
   if (config.icon_type === "entity-picture") {
@@ -87,21 +127,15 @@ export function migrateCommonConfig(
   // Layout
   if (config.layout === "vertical") result.vertical = true;
 
-  // Secondary info → state_content
-  switch (config.secondary_info) {
-    case "last-changed":
-      result.state_content = "last-changed";
-      break;
-    case "last-updated":
-      result.state_content = "last-updated";
-      break;
-    case "none":
-      result.hide_state = true;
-      break;
-    case "name":
-      result.state_content = "name";
-      break;
-    // "state" is the default — no change needed
+  // Mushroom "state" keeps the tile default secondary, which adds domain
+  // content like brightness or position.
+  const primaryInfo: Info = config.primary_info ?? "name";
+  const secondaryInfo: Info = config.secondary_info ?? "state";
+  if (primaryInfo !== "name" || config.name) {
+    result.primary = infoToContent(primaryInfo, config.name);
+  }
+  if (secondaryInfo !== "state") {
+    result.secondary = infoToContent(secondaryInfo, config.name);
   }
 
   // Actions

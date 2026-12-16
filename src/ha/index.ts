@@ -17,6 +17,7 @@ export * from "./common/util/render-status";
 export * from "./data/climate";
 export * from "./data/cover";
 export * from "./data/entity";
+export * from "./data/entity_content";
 export * from "./data/entity_name";
 export * from "./data/fan";
 export * from "./data/humidifier";

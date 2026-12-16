@@ -1,4 +1,4 @@
-import { LovelaceCardConfig } from "../../ha";
+import { EntityContentPart, LovelaceCardConfig } from "../../ha";
 import { LovelaceCardFeatureConfig } from "../../ha/panels/lovelace/card-features/types";
 import { migrateCommonConfig, TileCardConfig, wrapInCombine } from "./common";
 
@@ -15,9 +15,11 @@ const PLAYBACK_CONTROLS: Record<string, string> = {
  * Media Player Card → Tile Card Migration
  *
  * Mapped:
- *   use_media_info                   → state_content: append "media_title",
- *                                       "media_artist"
- *   show_volume_level                → state_content: append "volume_level"
+ *   use_media_info                   → secondary: append "media_title",
+ *                                       "media_artist" attributes when the
+ *                                       secondary line shows the state
+ *   show_volume_level                → secondary: append "volume_level"
+ *                                       attribute, same condition
  *   media_controls                   → feature: media-player-playback (with
  *                                       controls)
  *   volume_controls (volume_set)     → feature: media-player-volume-slider
@@ -34,23 +36,18 @@ export function migrateMediaPlayerCard(
   const result = migrateCommonConfig(config);
   const features: LovelaceCardFeatureConfig[] = [];
 
-  // Build state_content by appending media-specific entries to whatever
-  // migrateCommonConfig produced from secondary_info.
-  const extraContent: string[] = [];
+  const extraContent: EntityContentPart[] = [];
   if (config.use_media_info) {
-    extraContent.push("media_title", "media_artist");
+    extraContent.push(
+      { type: "attribute", attribute: "media_title" },
+      { type: "attribute", attribute: "media_artist" }
+    );
   }
   if (config.show_volume_level) {
-    extraContent.push("volume_level");
+    extraContent.push({ type: "attribute", attribute: "volume_level" });
   }
-  if (extraContent.length > 0) {
-    const existing = result.state_content;
-    const base = Array.isArray(existing)
-      ? existing
-      : existing
-        ? [existing]
-        : [];
-    result.state_content = [...base, ...extraContent];
+  if (extraContent.length > 0 && result.secondary === undefined) {
+    result.secondary = [{ type: "state" }, ...extraContent];
   }
 
   // media_controls → playback feature
