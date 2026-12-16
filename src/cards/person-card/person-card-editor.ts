@@ -11,7 +11,6 @@ import { GENERIC_LABELS } from "../../utils/form/generic-fields";
 import { HaFormSchema } from "../../utils/form/ha-form";
 import { UiAction } from "../../utils/form/ha-selector";
 import { computeNameSchema } from "../../utils/form/name-schema";
-import { loadHaComponents } from "../../utils/loader";
 import { PERSON_CARD_EDITOR_NAME, PERSON_ENTITY_DOMAINS } from "./const";
 import { PersonCardConfig, personCardConfigStruct } from "./person-card-config";
 
@@ -44,11 +43,6 @@ export class SwitchCardEditor
   implements LovelaceCardEditor
 {
   @state() private _config?: PersonCardConfig;
-
-  connectedCallback() {
-    super.connectedCallback();
-    void loadHaComponents();
-  }
 
   public setConfig(config: PersonCardConfig): void {
     assert(config, personCardConfigStruct);

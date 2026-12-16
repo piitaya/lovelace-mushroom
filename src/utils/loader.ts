@@ -1,16 +1,7 @@
-// Hack to load ha-components needed for editor
-export const loadHaComponents = () => {
-  if (
-    !customElements.get("ha-form") ||
-    !customElements.get("hui-card-features-editor")
-  ) {
+// Only the tile card editor loads the card features editor before Home Assistant 2027.1
+export const loadCardFeaturesEditor = () => {
+  if (!customElements.get("hui-card-features-editor")) {
     (customElements.get("hui-tile-card") as any)?.getConfigElement();
-  }
-  if (!customElements.get("ha-entity-picker")) {
-    (customElements.get("hui-entities-card") as any)?.getConfigElement();
-  }
-  if (!customElements.get("ha-card-conditions-editor")) {
-    (customElements.get("hui-conditional-card") as any)?.getConfigElement();
   }
 };
 

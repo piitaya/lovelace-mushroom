@@ -10,7 +10,6 @@ import { MushroomBaseElement } from "../../utils/base-element";
 import { GENERIC_LABELS } from "../../utils/form/generic-fields";
 import { HaFormSchema } from "../../utils/form/ha-form";
 import { computeNameSchema } from "../../utils/form/name-schema";
-import { loadHaComponents } from "../../utils/loader";
 import { LOCK_CARD_EDITOR_NAME, LOCK_ENTITY_DOMAINS } from "./const";
 import { LockCardConfig, lockCardConfigStruct } from "./lock-card-config";
 
@@ -34,11 +33,6 @@ export class LockCardEditor
   implements LovelaceCardEditor
 {
   @state() private _config?: LockCardConfig;
-
-  connectedCallback() {
-    super.connectedCallback();
-    void loadHaComponents();
-  }
 
   public setConfig(config: LockCardConfig): void {
     assert(config, lockCardConfigStruct);

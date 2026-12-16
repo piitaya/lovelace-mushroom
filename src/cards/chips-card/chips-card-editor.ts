@@ -25,7 +25,6 @@ import { entityNameStruct } from "../../shared/config/entity-config";
 import { lovelaceCardConfigStruct } from "../../shared/config/lovelace-card-config";
 import { computeAlignmentOptions } from "../../shared/config/appearance-config";
 import { MushroomBaseElement } from "../../utils/base-element";
-import { loadHaComponents } from "../../utils/loader";
 import { LovelaceChipConfig } from "../../utils/lovelace/chip/types";
 import {
   EditDetailElementEvent,
@@ -166,11 +165,6 @@ export class ChipsCardEditor
   @state() private _config?: ChipsCardConfig;
 
   @state() private _subElementEditorConfig?: SubElementEditorConfig;
-
-  connectedCallback() {
-    super.connectedCallback();
-    void loadHaComponents();
-  }
 
   public setConfig(config: ChipsCardConfig): void {
     assert(config, cardConfigStruct);

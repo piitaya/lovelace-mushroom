@@ -10,7 +10,6 @@ import { MushroomBaseElement } from "../../utils/base-element";
 import { GENERIC_LABELS } from "../../utils/form/generic-fields";
 import { HaFormSchema } from "../../utils/form/ha-form";
 import { computeNameSchema } from "../../utils/form/name-schema";
-import { loadHaComponents } from "../../utils/loader";
 import { FAN_CARD_EDITOR_NAME, FAN_ENTITY_DOMAINS } from "./const";
 import { FanCardConfig, fanCardConfigStruct } from "./fan-card-config";
 
@@ -59,11 +58,6 @@ export class FanCardEditor
   implements LovelaceCardEditor
 {
   @state() private _config?: FanCardConfig;
-
-  connectedCallback() {
-    super.connectedCallback();
-    void loadHaComponents();
-  }
 
   public setConfig(config: FanCardConfig): void {
     assert(config, fanCardConfigStruct);

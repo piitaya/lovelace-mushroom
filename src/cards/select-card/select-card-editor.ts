@@ -11,7 +11,6 @@ import { GENERIC_LABELS } from "../../utils/form/generic-fields";
 import { HaFormSchema } from "../../utils/form/ha-form";
 import { UiAction } from "../../utils/form/ha-selector";
 import { computeNameSchema } from "../../utils/form/name-schema";
-import { loadHaComponents } from "../../utils/loader";
 import { SELECT_CARD_EDITOR_NAME, SELECT_ENTITY_DOMAINS } from "./const";
 import { SelectCardConfig, selectCardConfigStruct } from "./select-card-config";
 
@@ -51,11 +50,6 @@ export class SelectCardEditor
   implements LovelaceCardEditor
 {
   @state() private _config?: SelectCardConfig;
-
-  connectedCallback() {
-    super.connectedCallback();
-    void loadHaComponents();
-  }
 
   public setConfig(config: SelectCardConfig): void {
     assert(config, selectCardConfigStruct);
