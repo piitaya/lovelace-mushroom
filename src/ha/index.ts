@@ -1,4 +1,3 @@
-export * from "./common/config/version";
 export * from "./common/const";
 export * from "./common/dom/fire_event";
 export * from "./common/dom/get_main_window";

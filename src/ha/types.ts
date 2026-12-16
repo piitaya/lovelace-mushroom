@@ -228,7 +228,7 @@ export interface HomeAssistant {
     value?: any
   ): string;
   formatEntityAttributeName(stateObj: HassEntity, attribute: string): string;
-  formatEntityName?(
+  formatEntityName(
     stateObj: HassEntity,
     name: string | EntityNameItem | EntityNameItem[] | undefined,
     options?: EntityNameOptions

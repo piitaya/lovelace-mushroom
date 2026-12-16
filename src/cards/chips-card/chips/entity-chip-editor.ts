@@ -7,40 +7,38 @@ import { computeActionsFormSchema } from "../../../shared/config/actions-config"
 import { computeInfoOptions } from "../../../shared/config/appearance-config";
 import { GENERIC_LABELS } from "../../../utils/form/generic-fields";
 import { HaFormSchema } from "../../../utils/form/ha-form";
-import { computeNameSchema } from "../../../utils/form/name-schema";
+import { NAME_SCHEMA } from "../../../utils/form/name-schema";
 import { computeChipEditorComponentName } from "../../../utils/lovelace/chip/chip-element";
 import { EntityChipConfig } from "../../../utils/lovelace/chip/types";
 import { LovelaceChipEditor } from "../../../utils/lovelace/types";
 
-const computeSchema = memoizeOne(
-  (localize: LocalizeFunc, version: string): HaFormSchema[] => [
-    { name: "entity", selector: { entity: {} } },
-    computeNameSchema(version),
-    {
-      name: "content_info",
-      selector: {
-        select: {
-          options: computeInfoOptions(localize),
-          mode: "dropdown",
-        },
+const computeSchema = memoizeOne((localize: LocalizeFunc): HaFormSchema[] => [
+  { name: "entity", selector: { entity: {} } },
+  NAME_SCHEMA,
+  {
+    name: "content_info",
+    selector: {
+      select: {
+        options: computeInfoOptions(localize),
+        mode: "dropdown",
       },
     },
-    {
-      type: "grid",
-      name: "",
-      schema: [
-        {
-          name: "icon",
-          selector: { icon: {} },
-          context: { icon_entity: "entity" },
-        },
-        { name: "icon_color", selector: { ui_color: {} } },
-      ],
-    },
-    { name: "use_entity_picture", selector: { boolean: {} } },
-    ...computeActionsFormSchema(),
-  ]
-);
+  },
+  {
+    type: "grid",
+    name: "",
+    schema: [
+      {
+        name: "icon",
+        selector: { icon: {} },
+        context: { icon_entity: "entity" },
+      },
+      { name: "icon_color", selector: { ui_color: {} } },
+    ],
+  },
+  { name: "use_entity_picture", selector: { boolean: {} } },
+  ...computeActionsFormSchema(),
+]);
 
 @customElement(computeChipEditorComponentName("entity"))
 export class EntityChipEditor extends LitElement implements LovelaceChipEditor {
@@ -69,7 +67,7 @@ export class EntityChipEditor extends LitElement implements LovelaceChipEditor {
     }
 
     const customLocalize = setupCustomlocalize(this.hass);
-    const schema = computeSchema(customLocalize, this.hass.config.version);
+    const schema = computeSchema(customLocalize);
 
     return html`
       <ha-form

@@ -102,11 +102,7 @@ export class MushroomTemplateCardEditor
   );
 
   private _schema = memoizeOne(
-    (
-      localize: LocalizeFunc,
-      entityId: string | undefined,
-      supportDivider: boolean
-    ) =>
+    (localize: LocalizeFunc, entityId: string | undefined) =>
       [
         {
           name: "context",
@@ -189,9 +185,7 @@ export class MushroomTemplateCardEditor
                 },
               },
             },
-            ...(supportDivider
-              ? ([{ name: "", type: "divider" }] as const)
-              : []),
+            { name: "", type: "divider" },
             {
               name: "icon_tap_action",
               selector: {
@@ -325,11 +319,7 @@ export class MushroomTemplateCardEditor
       return nothing;
     }
 
-    const schema = this._schema(
-      this.hass.localize,
-      this._config.entity,
-      atLeastHaVersion(this.hass.connection.haVersion, 2026, 9)
-    );
+    const schema = this._schema(this.hass.localize, this._config.entity);
     const customLocalize = setupCustomlocalize(this.hass!);
 
     const data = {
