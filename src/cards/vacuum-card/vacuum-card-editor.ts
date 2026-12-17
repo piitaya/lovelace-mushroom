@@ -43,6 +43,26 @@ const SCHEMA: HaFormSchema[] = [
       },
     },
   },
+  {
+    type: "grid",
+    name: "",
+    schema: [
+      { name: "show_fan_speed_control", selector: { boolean: {} } },
+      { name: "show_fan_speed_state", selector: { boolean: {} } },
+    ],
+  },
+  {
+    name: "mode_entity",
+    selector: { entity: { domain: ["select", "input_select"] } },
+  },
+  {
+    type: "grid",
+    name: "",
+    schema: [
+      { name: "show_mode_control", selector: { boolean: {} } },
+      { name: "show_mode_state", selector: { boolean: {} } },
+    ],
+  },
   ...computeActionsFormSchema(),
 ];
 
