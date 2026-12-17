@@ -231,6 +231,7 @@ export class TitleCard extends MushroomBaseElement implements LovelaceCard {
   private async _tryConnectKey(key: TemplateKey): Promise<void> {
     if (
       this._unsubRenderTemplates.get(key) !== undefined ||
+      !this.isConnected ||
       !this.hass ||
       !this._config ||
       !this.isTemplate(key)
@@ -259,6 +260,12 @@ export class TitleCard extends MushroomBaseElement implements LovelaceCard {
       );
       this._unsubRenderTemplates.set(key, sub);
       await sub;
+      if (!this.isConnected) {
+        // The element was removed from the DOM while the subscription was
+        // being set up; drop it again so the detached element and its
+        // template listeners can be garbage-collected.
+        this._tryDisconnectKey(key);
+      }
     } catch (_err) {
       const result = {
         result: this._config[key] ?? "",
