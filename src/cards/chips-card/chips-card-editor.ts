@@ -20,12 +20,11 @@ import {
   HASSDomEvent,
   LovelaceCardEditor,
 } from "../../ha";
-import setupCustomlocalize from "../../localize";
 import { entityNameStruct } from "../../shared/config/entity-config";
 import { lovelaceCardConfigStruct } from "../../shared/config/lovelace-card-config";
-import { computeAlignmentOptions } from "../../shared/config/appearance-config";
+import { ALIGNMENTS } from "../../shared/config/appearance-config";
 import { MushroomBaseElement } from "../../utils/base-element";
-import { loadHaComponents } from "../../utils/loader";
+import { EditorTranslationsController } from "../../utils/form/editor-translations";
 import { LovelaceChipConfig } from "../../utils/lovelace/chip/types";
 import {
   EditDetailElementEvent,
@@ -167,10 +166,7 @@ export class ChipsCardEditor
 
   @state() private _subElementEditorConfig?: SubElementEditorConfig;
 
-  connectedCallback() {
-    super.connectedCallback();
-    void loadHaComponents();
-  }
+  private _translations = new EditorTranslationsController(this);
 
   public setConfig(config: ChipsCardConfig): void {
     assert(config, cardConfigStruct);
@@ -202,24 +198,26 @@ export class ChipsCardEditor
       `;
     }
 
-    const customLocalize = setupCustomlocalize(this.hass);
+    const customLocalize = this._translations.localize;
 
     return html`
       <div class="card-config">
         <ha-selector
           .hass=${this.hass}
           .label="${customLocalize(
-            "editor.card.chips.alignment"
+            "editor.card.chips.data.alignment"
           )} (${this.hass.localize(
             "ui.panel.lovelace.editor.card.config.optional"
           )})"
           .value=${this._config.alignment ?? ""}
           .selector=${{
             select: {
-              options: computeAlignmentOptions(customLocalize),
+              options: ALIGNMENTS,
               mode: "dropdown",
+              translation_key: "alignment",
             },
           }}
+          .localizeValue=${this._translations.localizeValue}
           @value-changed=${this._alignmentChanged}
         ></ha-selector>
       </div>

@@ -1,7 +1,6 @@
 import { css, CSSResultGroup, html, LitElement } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import {
-  atLeastHaVersion,
   HomeAssistant,
   isAvailable,
   supportsFeature,
@@ -21,12 +20,7 @@ export class VacuumFanSpeedControl extends LitElement {
   @property({ attribute: false }) public entity!: VacuumEntity;
 
   _selectChanged(ev) {
-    let value: string | undefined;
-    if (atLeastHaVersion(this.hass.connection.haVersion, 2026, 3)) {
-      value = ev.detail.item.value;
-    } else {
-      value = ev.target.value;
-    }
+    const value: string | undefined = ev.detail.item.value;
 
     if (value && value !== this.entity.attributes.fan_speed) {
       this.hass.callService("vacuum", "set_fan_speed", {
@@ -49,26 +43,6 @@ export class VacuumFanSpeedControl extends LitElement {
     const options: string[] = this.entity.attributes.fan_speed_list ?? [];
     const label = this.hass.formatEntityAttributeName(this.entity, "fan_speed");
 
-    if (atLeastHaVersion(this.hass.connection.haVersion, 2026, 3)) {
-      return html`
-        <ha-control-select-menu
-          show-arrow
-          hide-label
-          .label=${label}
-          .hass=${this.hass}
-          .value=${value}
-          .disabled=${!isAvailable(this.entity)}
-          .options=${options.map((option) => ({
-            value: option,
-            label: this._formatOption(option),
-          }))}
-          @wa-select=${this._selectChanged}
-        >
-          <ha-icon slot="icon" icon="mdi:fan"></ha-icon>
-        </ha-control-select-menu>
-      `;
-    }
-
     return html`
       <ha-control-select-menu
         show-arrow
@@ -77,19 +51,13 @@ export class VacuumFanSpeedControl extends LitElement {
         .hass=${this.hass}
         .value=${value}
         .disabled=${!isAvailable(this.entity)}
-        fixedMenuPosition
-        naturalMenuWidth
-        @closed=${(e) => e.stopPropagation()}
-        @selected=${this._selectChanged}
+        .options=${options.map((option) => ({
+          value: option,
+          label: this._formatOption(option),
+        }))}
+        @wa-select=${this._selectChanged}
       >
         <ha-icon slot="icon" icon="mdi:fan"></ha-icon>
-        ${options.map(
-          (option) => html`
-            <ha-list-item .value=${option}>
-              ${this._formatOption(option)}
-            </ha-list-item>
-          `
-        )}
       </ha-control-select-menu>
     `;
   }

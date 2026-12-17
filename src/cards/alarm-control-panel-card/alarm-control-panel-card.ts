@@ -25,6 +25,7 @@ import {
   AlarmMode,
   setProtectedAlarmControlPanelMode,
 } from "../../ha/data/alarm_control_panel";
+import { loadTranslations } from "../../localize";
 import "../../shared/badge-icon";
 import "../../shared/button";
 import "../../shared/button-group";
@@ -74,7 +75,10 @@ export class AlarmControlPanelCard
   implements LovelaceCard
 {
   public static async getConfigElement(): Promise<LovelaceCardEditor> {
-    await import("./alarm-control-panel-card-editor");
+    await Promise.all([
+      import("./alarm-control-panel-card-editor"),
+      loadTranslations(),
+    ]);
     return document.createElement(
       ALARM_CONTROl_PANEL_CARD_EDITOR_NAME
     ) as LovelaceCardEditor;

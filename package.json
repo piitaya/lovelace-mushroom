@@ -1,11 +1,12 @@
 {
   "name": "mushroom-cards",
-  "version": "5.3.0",
+  "version": "5.5.0",
   "description": "Home Assistant Mushroom Cards",
   "main": "index.js",
   "scripts": {
     "start": "concurrently --kill-others --names build,serve \"vite build --watch\" \"vite preview\"",
     "build": "vite build",
+    "build:split": "vite build --mode split",
     "format": "prettier --write .",
     "start:hass-stable": "docker run --rm -p8123:8123 -v ./.hass_dev:/config homeassistant/home-assistant:stable",
     "start:hass": "docker run --rm -p8123:8123 -v ./.hass_dev:/config homeassistant/home-assistant:beta",

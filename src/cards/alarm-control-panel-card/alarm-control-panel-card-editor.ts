@@ -1,17 +1,14 @@
 import { html, nothing } from "lit";
 import { customElement, state } from "lit/decorators.js";
-import memoizeOne from "memoize-one";
 import { assert } from "superstruct";
-import { LocalizeFunc, LovelaceCardEditor, fireEvent } from "../../ha";
-import setupCustomlocalize from "../../localize";
+import { LovelaceCardEditor, fireEvent } from "../../ha";
 import { computeActionsFormSchema } from "../../shared/config/actions-config";
 import { computeAppearanceFormSchema } from "../../shared/config/appearance-config";
 import { MushroomBaseElement } from "../../utils/base-element";
-import { GENERIC_LABELS } from "../../utils/form/generic-fields";
+import { EditorTranslationsController } from "../../utils/form/editor-translations";
 import { HaFormSchema } from "../../utils/form/ha-form";
 import { UiAction } from "../../utils/form/ha-selector";
-import { computeNameSchema } from "../../utils/form/name-schema";
-import { loadHaComponents } from "../../utils/loader";
+import { NAME_SCHEMA } from "../../utils/form/name-schema";
 import {
   AlarmControlPanelCardConfig,
   alarmControlPanelCardCardConfigStruct,
@@ -38,36 +35,31 @@ const states = [
   "armed_custom_bypass",
 ];
 
-const computeSchema = memoizeOne(
-  (
-    localize: LocalizeFunc,
-    customLocalize: LocalizeFunc,
-    version: string
-  ): HaFormSchema[] => [
-    {
-      name: "entity",
-      selector: { entity: { domain: ALARM_CONTROl_PANEL_ENTITY_DOMAINS } },
+const SCHEMA: HaFormSchema[] = [
+  {
+    name: "entity",
+    selector: { entity: { domain: ALARM_CONTROl_PANEL_ENTITY_DOMAINS } },
+  },
+  NAME_SCHEMA,
+  {
+    name: "icon",
+    selector: { icon: {} },
+    context: { icon_entity: "entity" },
+  },
+  ...computeAppearanceFormSchema(),
+  {
+    name: "states",
+    selector: {
+      select: {
+        mode: "list",
+        multiple: true,
+        options: states,
+        translation_key: "states",
+      },
     },
-    computeNameSchema(version),
-    {
-      name: "icon",
-      selector: { icon: {} },
-      context: { icon_entity: "entity" },
-    },
-    ...computeAppearanceFormSchema(customLocalize),
-    {
-      type: "multi_select",
-      name: "states",
-      options: states.map((state) => [
-        state,
-        localize(
-          `ui.card.alarm_control_panel.${state.replace("armed", "arm")}`
-        ),
-      ]) as [string, string][],
-    },
-    ...computeActionsFormSchema(actions),
-  ]
-);
+  },
+  ...computeActionsFormSchema(actions),
+];
 
 @customElement(ALARM_CONTROl_PANEL_CARD_EDITOR_NAME)
 export class SwitchCardEditor
@@ -75,11 +67,6 @@ export class SwitchCardEditor
   implements LovelaceCardEditor
 {
   @state() private _config?: AlarmControlPanelCardConfig;
-
-  connectedCallback() {
-    super.connectedCallback();
-    void loadHaComponents();
-  }
 
   public setConfig(config: AlarmControlPanelCardConfig): void {
     assert(config, alarmControlPanelCardCardConfigStruct);
@@ -91,40 +78,22 @@ export class SwitchCardEditor
       return nothing;
     }
 
-    const customLocalize = setupCustomlocalize(this.hass!);
-    const schema = computeSchema(
-      this.hass!.localize,
-      customLocalize,
-      this.hass!.config.version
-    );
-
     return html`
       <ha-form
         .hass=${this.hass}
         .data=${this._config}
-        .schema=${schema}
-        .computeLabel=${this._computeLabel}
+        .schema=${SCHEMA}
+        .computeLabel=${this._translations.computeLabel}
+        .localizeValue=${this._translations.localizeValue}
         @value-changed=${this._valueChanged}
       ></ha-form>
     `;
   }
 
-  private _computeLabel = (schema: HaFormSchema) => {
-    const customLocalize = setupCustomlocalize(this.hass!);
-
-    if (GENERIC_LABELS.includes(schema.name)) {
-      return customLocalize(`editor.card.generic.${schema.name}`);
-    }
-    if (schema.name === "states") {
-      return this.hass!.localize(
-        "ui.panel.lovelace.editor.card.alarm-panel.available_states"
-      );
-    }
-
-    return this.hass!.localize(
-      `ui.panel.lovelace.editor.card.generic.${schema.name}`
-    );
-  };
+  private _translations = new EditorTranslationsController(
+    this,
+    "card.alarm-control-panel"
+  );
 
   private _valueChanged(ev: CustomEvent): void {
     fireEvent(this, "config-changed", { config: ev.detail.value });

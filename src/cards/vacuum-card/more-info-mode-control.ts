@@ -1,7 +1,7 @@
 import { HassEntity } from "home-assistant-js-websocket";
 import { css, CSSResultGroup, html, LitElement, nothing } from "lit";
 import { customElement, property } from "lit/decorators.js";
-import { atLeastHaVersion, HomeAssistant, isAvailable } from "../../ha";
+import { HomeAssistant, isAvailable } from "../../ha";
 
 const MORE_INFO_MODE_CONTROL_NAME = "mushroom-vacuum-more-info-mode-control";
 
@@ -22,13 +22,7 @@ export class VacuumMoreInfoModeControl extends LitElement {
   private _selectChanged(ev) {
     const stateObj = this._stateObj;
     if (!this.hass || !stateObj) return;
-    const value: string | undefined = atLeastHaVersion(
-      this.hass.connection.haVersion,
-      2026,
-      3
-    )
-      ? ev.detail.item.value
-      : ev.target.value;
+    const value: string | undefined = ev.detail.item.value;
 
     if (value && value !== stateObj.state) {
       this.hass.callService(stateObj.entity_id.split(".")[0], "select_option", {
@@ -47,43 +41,19 @@ export class VacuumMoreInfoModeControl extends LitElement {
       ? this.hass.formatEntityName(stateObj, { type: "entity" })
       : stateObj.attributes.friendly_name;
 
-    if (atLeastHaVersion(this.hass.connection.haVersion, 2026, 3)) {
-      return html`
-        <ha-control-select-menu
-          .label=${label}
-          .hass=${this.hass}
-          .value=${stateObj.state}
-          .disabled=${!isAvailable(stateObj)}
-          .options=${options.map((option) => ({
-            value: option,
-            label: this.hass!.formatEntityState(stateObj, option),
-          }))}
-          @wa-select=${this._selectChanged}
-        >
-          <ha-icon slot="icon" icon="mdi:broom"></ha-icon>
-        </ha-control-select-menu>
-      `;
-    }
-
     return html`
       <ha-control-select-menu
         .label=${label}
         .hass=${this.hass}
         .value=${stateObj.state}
         .disabled=${!isAvailable(stateObj)}
-        fixedMenuPosition
-        naturalMenuWidth
-        @closed=${(e) => e.stopPropagation()}
-        @selected=${this._selectChanged}
+        .options=${options.map((option) => ({
+          value: option,
+          label: this.hass!.formatEntityState(stateObj, option),
+        }))}
+        @wa-select=${this._selectChanged}
       >
         <ha-icon slot="icon" icon="mdi:broom"></ha-icon>
-        ${options.map(
-          (option) => html`
-            <ha-list-item .value=${option}>
-              ${this.hass!.formatEntityState(stateObj, option)}
-            </ha-list-item>
-          `
-        )}
       </ha-control-select-menu>
     `;
   }

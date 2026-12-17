@@ -1,14 +1,12 @@
 import { html, LitElement, nothing } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import { fireEvent, HomeAssistant } from "../../../ha";
-import setupCustomlocalize from "../../../localize";
 import { computeActionsFormSchema } from "../../../shared/config/actions-config";
-import { GENERIC_LABELS } from "../../../utils/form/generic-fields";
+import { EditorTranslationsController } from "../../../utils/form/editor-translations";
 import { HaFormSchema } from "../../../utils/form/ha-form";
 import { computeChipEditorComponentName } from "../../../utils/lovelace/chip/chip-element";
 import { TemplateChipConfig } from "../../../utils/lovelace/chip/types";
 import { LovelaceChipEditor } from "../../../utils/lovelace/types";
-import { TEMPLATE_LABELS } from "../../legacy-template-card/legacy-template-card-editor";
 
 const SCHEMA: HaFormSchema[] = [
   { name: "entity", selector: { entity: {} } },
@@ -41,24 +39,21 @@ export class EntityChipEditor extends LitElement implements LovelaceChipEditor {
     this._config = config;
   }
 
-  private _computeLabel = (schema: HaFormSchema) => {
-    const customLocalize = setupCustomlocalize(this.hass!);
+  private _translations = new EditorTranslationsController(
+    this,
+    "card.template"
+  );
 
-    if (schema.name === "entity") {
-      return `${this.hass!.localize(
-        "ui.panel.lovelace.editor.card.generic.entity"
-      )} (${customLocalize("editor.card.template.entity_helper")})`;
-    }
-    if (GENERIC_LABELS.includes(schema.name)) {
-      return customLocalize(`editor.card.generic.${schema.name}`);
-    }
-    if (TEMPLATE_LABELS.includes(schema.name)) {
-      return customLocalize(`editor.card.template.${schema.name}`);
-    }
-    return this.hass!.localize(
-      `ui.panel.lovelace.editor.card.generic.${schema.name}`
-    );
-  };
+  private get _computeLabel() {
+    const { computeLabel, computeHelper } = this._translations;
+    return (schema: HaFormSchema) => {
+      const label = computeLabel(schema);
+      if (schema.name === "entity") {
+        return `${label} (${computeHelper(schema)})`;
+      }
+      return label;
+    };
+  }
 
   protected render() {
     if (!this.hass || !this._config) {

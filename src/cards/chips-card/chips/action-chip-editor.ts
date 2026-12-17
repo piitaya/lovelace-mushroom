@@ -1,10 +1,8 @@
 import { html, LitElement, nothing } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
-import memoizeOne from "memoize-one";
 import { fireEvent, HomeAssistant } from "../../../ha";
-import setupCustomlocalize from "../../../localize";
 import { computeActionsFormSchema } from "../../../shared/config/actions-config";
-import { GENERIC_LABELS } from "../../../utils/form/generic-fields";
+import { EditorTranslationsController } from "../../../utils/form/editor-translations";
 import { HaFormSchema } from "../../../utils/form/ha-form";
 import { UiAction } from "../../../utils/form/ha-selector";
 import { computeChipEditorComponentName } from "../../../utils/lovelace/chip/chip-element";
@@ -20,7 +18,7 @@ const actions: UiAction[] = [
   "none",
 ];
 
-const computeSchema = memoizeOne((): HaFormSchema[] => [
+const SCHEMA: HaFormSchema[] = [
   {
     type: "grid",
     name: "",
@@ -33,7 +31,7 @@ const computeSchema = memoizeOne((): HaFormSchema[] => [
     ],
   },
   ...computeActionsFormSchema(actions),
-]);
+];
 
 @customElement(computeChipEditorComponentName("action"))
 export class EntityChipEditor extends LitElement implements LovelaceChipEditor {
@@ -45,30 +43,19 @@ export class EntityChipEditor extends LitElement implements LovelaceChipEditor {
     this._config = config;
   }
 
-  private _computeLabel = (schema: HaFormSchema) => {
-    const customLocalize = setupCustomlocalize(this.hass!);
-
-    if (GENERIC_LABELS.includes(schema.name)) {
-      return customLocalize(`editor.card.generic.${schema.name}`);
-    }
-    return this.hass!.localize(
-      `ui.panel.lovelace.editor.card.generic.${schema.name}`
-    );
-  };
+  private _translations = new EditorTranslationsController(this);
 
   protected render() {
     if (!this.hass || !this._config) {
       return nothing;
     }
 
-    const schema = computeSchema();
-
     return html`
       <ha-form
         .hass=${this.hass}
         .data=${this._config}
-        .schema=${schema}
-        .computeLabel=${this._computeLabel}
+        .schema=${SCHEMA}
+        .computeLabel=${this._translations.computeLabel}
         @value-changed=${this._valueChanged}
       ></ha-form>
     `;

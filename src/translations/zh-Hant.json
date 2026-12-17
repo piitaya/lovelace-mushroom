@@ -3,45 +3,140 @@
     "not_found": "未找到實體"
   },
   "editor": {
+    "badge": {
+      "template": {
+        "data": {
+          "content": "內容",
+          "label": "標籤"
+        }
+      }
+    },
     "card": {
+      "alarm-control-panel": {
+        "data": {
+          "states": "可用狀態"
+        },
+        "selector": {
+          "states": {
+            "options": {
+              "armed_away": "離家警戒",
+              "armed_custom_bypass": "警戒模式狀態",
+              "armed_home": "在家警戒",
+              "armed_night": "夜間警戒",
+              "armed_vacation": "度假警戒"
+            }
+          }
+        }
+      },
       "chips": {
-        "alignment": "對齊"
+        "data": {
+          "alignment": "對齊"
+        }
       },
       "climate": {
-        "hvac_modes": "空調模式",
-        "show_temperature_control": "溫度控制?"
+        "data": {
+          "hvac_modes": "空調模式",
+          "show_temperature_control": "溫度控制?"
+        },
+        "selector": {
+          "hvac_modes": {
+            "options": {
+              "auto": "自動",
+              "cool": "冷氣",
+              "dry": "除濕",
+              "fan_only": "僅送風",
+              "heat": "暖氣",
+              "heat_cool": "暖氣/冷氣",
+              "off": "關閉"
+            }
+          }
+        }
       },
       "cover": {
-        "show_buttons_control": "按鈕控制?",
-        "show_position_control": "位置控制?",
-        "show_tilt_position_control": "角度控制?"
+        "data": {
+          "show_buttons_control": "按鈕控制?",
+          "show_position_control": "位置控制?",
+          "show_tilt_position_control": "角度控制?"
+        }
       },
       "fan": {
-        "show_oscillate_control": "擺頭控制?",
-        "show_percentage_control": "百分比控制?"
+        "data": {
+          "show_oscillate_control": "擺頭控制?",
+          "show_percentage_control": "百分比控制?"
+        }
       },
       "generic": {
-        "collapsible_controls": "關閉時隱藏控制項",
-        "color": "顏色",
-        "content_info": "內容",
-        "fill_container": "填滿容器",
-        "icon_animation": "啟動時使用動態圖示?",
-        "icon_color": "圖示顏色",
-        "icon_type": "圖示樣式",
-        "layout": "佈局",
-        "primary_info": "主要訊息",
-        "secondary_info": "次要訊息",
-        "use_entity_picture": "使用實體圖片?"
+        "data": {
+          "collapsible_controls": "關閉時隱藏控制項",
+          "color": "顏色",
+          "content_info": "內容",
+          "fill_container": "填滿容器",
+          "icon_animation": "啟動時使用動態圖示?",
+          "icon_color": "圖示顏色",
+          "icon_type": "圖示樣式",
+          "layout": "佈局",
+          "primary_info": "主要訊息",
+          "secondary_info": "次要訊息",
+          "use_entity_picture": "使用實體圖片?"
+        },
+        "selector": {
+          "alignment": {
+            "options": {
+              "center": "居中對齊",
+              "default": "預設對齊",
+              "end": "居右對齊",
+              "justify": "兩端對齊",
+              "start": "居左對齊"
+            }
+          },
+          "icon_type": {
+            "options": {
+              "default": "預設樣式",
+              "entity-picture": "實體圖片",
+              "icon": "圖示",
+              "none": "無"
+            }
+          },
+          "info": {
+            "options": {
+              "default": "預設訊息",
+              "last-changed": "最近變動時間",
+              "last-updated": "最近更新時間",
+              "name": "名稱",
+              "none": "無",
+              "state": "狀態"
+            }
+          },
+          "layout": {
+            "options": {
+              "default": "預設佈局",
+              "horizontal": "水平佈局",
+              "vertical": "垂直佈局"
+            }
+          }
+        }
       },
       "humidifier": {
-        "show_target_humidity_control": "溼度控制?"
+        "data": {
+          "show_target_humidity_control": "溼度控制?"
+        }
+      },
+      "legacy-template": {
+        "data": {
+          "badge_color": "角標顏色",
+          "badge_icon": "角標圖示",
+          "multiline_secondary": "多行次要訊息?",
+          "primary": "主要訊息",
+          "secondary": "次要訊息"
+        }
       },
       "light": {
-        "incompatible_controls": "不會顯示裝置不支援的控制。",
-        "show_brightness_control": "亮度控制?",
-        "show_color_control": "色彩控制?",
-        "show_color_temp_control": "色溫控制?",
-        "use_light_color": "使用燈光顏色"
+        "data": {
+          "show_brightness_control": "亮度控制?",
+          "show_color_control": "色彩控制?",
+          "show_color_temp_control": "色溫控制?",
+          "use_light_color": "使用燈光顏色"
+        }
       },
       "lock": {
         "lock": "上鎖",
@@ -49,62 +144,115 @@
         "unlock": "解鎖"
       },
       "media-player": {
-        "media_controls": "媒體控制",
-        "media_controls_list": {
-          "next": "下一首",
-          "on_off": "開啟、關閉",
-          "play_pause_stop": "播放、暫停、停止",
-          "previous": "上一首",
-          "repeat": "重複播放",
-          "shuffle": "隨機播放"
+        "data": {
+          "media_controls": "媒體控制",
+          "show_volume_level": "顯示音量大小",
+          "use_media_artwork": "使用媒體插圖",
+          "use_media_info": "使用媒體資訊",
+          "volume_controls": "音量控制"
         },
-        "show_volume_level": "顯示音量大小",
-        "use_media_artwork": "使用媒體插圖",
-        "use_media_info": "使用媒體資訊",
-        "volume_controls": "音量控制",
-        "volume_controls_list": {
-          "volume_buttons": "音量按鈕",
-          "volume_mute": "靜音",
-          "volume_set": "音量等級"
+        "selector": {
+          "media_controls": {
+            "options": {
+              "next": "下一首",
+              "on_off": "開啟、關閉",
+              "play_pause_stop": "播放、暫停、停止",
+              "previous": "上一首",
+              "repeat": "重複播放",
+              "shuffle": "隨機播放"
+            }
+          },
+          "volume_controls": {
+            "options": {
+              "volume_buttons": "音量按鈕",
+              "volume_mute": "靜音",
+              "volume_set": "音量等級"
+            }
+          }
         }
       },
       "number": {
-        "display_mode": "顯示模式",
-        "display_mode_list": {
-          "buttons": "按鈕",
-          "default": "預設 (滑桿)",
-          "slider": "滑桿"
+        "data": {
+          "display_mode": "顯示模式"
+        },
+        "selector": {
+          "display_mode": {
+            "options": {
+              "buttons": "按鈕",
+              "default": "預設 (滑桿)",
+              "slider": "滑桿"
+            }
+          }
         }
       },
       "template": {
-        "badge_color": "角標顏色",
-        "badge_icon": "角標圖示",
-        "content": "內容",
-        "entity_extra": "用於模板與動作",
-        "label": "標籤",
-        "multiline_secondary": "多行次要訊息?",
-        "picture": "圖片 (將會取代圖示)",
-        "primary": "主要訊息",
-        "secondary": "次要訊息"
+        "data": {
+          "badge_color": "角標顏色",
+          "badge_icon": "角標圖示",
+          "content": "內容",
+          "content_layout": "內容佈局",
+          "features_position": "特色位置",
+          "icon_double_tap_action": "雙擊圖示作用",
+          "icon_hold_action": "按住圖示作用",
+          "icon_tap_action": "點擊圖示作用",
+          "multiline_secondary": "多行次要訊息?",
+          "primary": "主要訊息",
+          "secondary": "次要訊息"
+        },
+        "selector": {
+          "content_layout": {
+            "options": {
+              "horizontal": "水平",
+              "vertical": "垂直"
+            }
+          },
+          "features_position": {
+            "options": {
+              "bottom": "底部",
+              "inline": "對齊"
+            },
+            "options_description": {
+              "bottom": "顯示所有堆疊功能",
+              "inline": "以兩欄方式顯示功能，從名稱旁邊開始排列"
+            }
+          }
+        }
       },
       "title": {
-        "subtitle": "副標題",
-        "subtitle_tap_action": "副標題點擊動作",
-        "title": "標題",
-        "title_tap_action": "標題點擊動作"
+        "data": {
+          "subtitle": "副標題",
+          "subtitle_tap_action": "副標題點擊動作",
+          "title": "標題",
+          "title_tap_action": "標題點擊動作"
+        }
       },
       "update": {
-        "show_buttons_control": "按鈕控制?"
+        "data": {
+          "show_buttons_control": "按鈕控制?"
+        }
       },
       "vacuum": {
-        "commands": "指令",
-        "commands_list": {
-          "on_off": "開啟、關閉"
+        "data": {
+          "commands": "指令"
+        },
+        "selector": {
+          "commands": {
+            "options": {
+              "clean_spot": "局部清掃",
+              "locate": "尋找",
+              "on_off": "開啟、關閉",
+              "return_home": "回充",
+              "start_pause": "開始/暫停",
+              "stop": "停止清掃"
+            }
+          }
         }
       },
       "weather": {
-        "show_conditions": "狀況?",
-        "show_temperature": "溫度?"
+        "data": {
+          "show_conditions": "狀況?",
+          "show_temperature": "溫度?"
+        }
       }
     },
     "chip": {
@@ -132,47 +280,6 @@
       },
       "sub_element_editor": {
         "title": "小卡片編輯器"
-      }
-    },
-    "form": {
-      "alignment_picker": {
-        "values": {
-          "center": "居中對齊",
-          "default": "預設對齊",
-          "end": "居右對齊",
-          "justify": "兩端對齊",
-          "start": "居左對齊"
-        }
-      },
-      "color_picker": {
-        "values": {
-          "default": "預設顏色"
-        }
-      },
-      "icon_type_picker": {
-        "values": {
-          "default": "預設樣式",
-          "entity-picture": "實體圖片",
-          "icon": "圖示",
-          "none": "無"
-        }
-      },
-      "info_picker": {
-        "values": {
-          "default": "預設訊息",
-          "last-changed": "最近變動時間",
-          "last-updated": "最近更新時間",
-          "name": "名稱",
-          "none": "無",
-          "state": "狀態"
-        }
-      },
-      "layout_picker": {
-        "values": {
-          "default": "預設佈局",
-          "horizontal": "水平佈局",
-          "vertical": "垂直佈局"
-        }
       }
     }
   }

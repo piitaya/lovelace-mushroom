@@ -5,59 +5,174 @@
   "editor": {
     "badge": {
       "template": {
-        "area_helper": "适用于模板",
-        "content": "内容",
-        "entity_helper": "适用于模板与交互",
-        "label": "标签"
+        "data": {
+          "content": "内容",
+          "label": "标签"
+        },
+        "data_description": {
+          "area": "适用于模板",
+          "entity": "适用于模板与交互"
+        }
       }
     },
     "card": {
+      "alarm-control-panel": {
+        "data": {
+          "states": "可用状态"
+        },
+        "selector": {
+          "states": {
+            "options": {
+              "armed_away": "离家警戒",
+              "armed_custom_bypass": "自定义旁路",
+              "armed_home": "在家警戒",
+              "armed_night": "夜间警戒",
+              "armed_vacation": "度假警戒"
+            }
+          }
+        }
+      },
       "chips": {
-        "alignment": "对齐"
+        "data": {
+          "alignment": "对齐"
+        }
       },
       "climate": {
-        "hvac_modes": "空调模式",
-        "show_temperature_control": "温度控制?"
+        "data": {
+          "hvac_modes": "空调模式",
+          "show_temperature_control": "温度控制?"
+        },
+        "selector": {
+          "hvac_modes": {
+            "options": {
+              "auto": "自动",
+              "cool": "制冷",
+              "dry": "除湿",
+              "fan_only": "仅送风",
+              "heat": "制热",
+              "heat_cool": "制热/制冷",
+              "off": "关闭"
+            }
+          }
+        }
       },
       "cover": {
-        "show_buttons_control": "按钮控制?",
-        "show_position_control": "位置控制?",
-        "show_tilt_position_control": "角度控制?"
+        "data": {
+          "show_buttons_control": "按钮控制?",
+          "show_position_control": "位置控制?",
+          "show_tilt_position_control": "角度控制?"
+        }
       },
       "empty": {
         "no_config_options": "这个卡片没有可配置的选项。"
       },
       "fan": {
-        "show_direction_control": "方向控制？",
-        "show_oscillate_control": "摆动控制?",
-        "show_percentage_control": "百分比控制?"
+        "data": {
+          "show_direction_control": "方向控制？",
+          "show_oscillate_control": "摆动控制?",
+          "show_percentage_control": "百分比控制?"
+        }
       },
       "generic": {
-        "area": "区域",
-        "collapsible_controls": "关闭时隐藏控制器",
-        "color": "颜色",
-        "content_info": "内容",
-        "entity": "实体",
-        "fill_container": "填满容器",
-        "icon_animation": "激活时使用动态图标?",
-        "icon_color": "图标颜色",
-        "icon_type": "图标类型",
-        "layout": "布局",
-        "picture": "图片",
-        "picture_helper": "若已设置，将覆盖当前图标。",
-        "primary_info": "首要信息",
-        "secondary_info": "次要信息",
-        "use_entity_picture": "使用实体图片?"
+        "data": {
+          "area": "区域",
+          "collapsible_controls": "关闭时隐藏控制器",
+          "color": "颜色",
+          "content_info": "内容",
+          "fill_container": "填满容器",
+          "icon_animation": "激活时使用动态图标?",
+          "icon_color": "图标颜色",
+          "icon_type": "图标类型",
+          "layout": "布局",
+          "picture": "图片",
+          "primary_info": "首要信息",
+          "secondary_info": "次要信息",
+          "use_entity_picture": "使用实体图片?"
+        },
+        "data_description": {
+          "picture": "若已设置，将覆盖当前图标。"
+        },
+        "sections": {
+          "badge": {
+            "name": "角标"
+          },
+          "content": {
+            "name": "内容"
+          },
+          "context": {
+            "name": "关联信息"
+          },
+          "features": {
+            "name": "功能"
+          },
+          "interactions": {
+            "name": "交互"
+          },
+          "layout": {
+            "name": "布局"
+          }
+        },
+        "selector": {
+          "alignment": {
+            "options": {
+              "center": "居中对齐",
+              "default": "默认",
+              "end": "右对齐",
+              "justify": "两端对齐",
+              "start": "左对齐"
+            }
+          },
+          "icon_type": {
+            "options": {
+              "default": "默认类型",
+              "entity-picture": "实体图片",
+              "icon": "图标",
+              "none": "无"
+            }
+          },
+          "info": {
+            "options": {
+              "default": "默认信息",
+              "last-changed": "变更时间",
+              "last-updated": "更新时间",
+              "name": "名称",
+              "none": "无",
+              "state": "状态"
+            }
+          },
+          "layout": {
+            "options": {
+              "default": "默认布局",
+              "horizontal": "水平布局",
+              "vertical": "垂直布局"
+            }
+          }
+        }
       },
       "humidifier": {
-        "show_target_humidity_control": "湿度控制?"
+        "data": {
+          "show_target_humidity_control": "湿度控制?"
+        }
+      },
+      "legacy-template": {
+        "data": {
+          "badge_color": "徽标颜色",
+          "badge_icon": "徽标图标",
+          "multiline_secondary": "支持多行次要信息",
+          "primary": "首要信息",
+          "secondary": "次要信息"
+        },
+        "data_description": {
+          "entity": "适用于模板与交互"
+        }
       },
       "light": {
-        "incompatible_controls": "设备不支持的控制器将不会显示。",
-        "show_brightness_control": "亮度控制?",
-        "show_color_control": "颜色控制?",
-        "show_color_temp_control": "色温控制?",
-        "use_light_color": "使用灯光颜色"
+        "data": {
+          "show_brightness_control": "亮度控制?",
+          "show_color_control": "颜色控制?",
+          "show_color_temp_control": "色温控制?",
+          "use_light_color": "使用灯光颜色"
+        }
       },
       "lock": {
         "lock": "锁定",
@@ -65,72 +180,124 @@
         "unlock": "解锁"
       },
       "media-player": {
-        "media_controls": "媒体控制",
-        "media_controls_list": {
-          "next": "下一曲",
-          "on_off": "开启/关闭",
-          "play_pause_stop": "播放/暂停/停止",
-          "previous": "上一曲",
-          "repeat": "循环模式",
-          "shuffle": "随机"
+        "data": {
+          "media_controls": "媒体控制",
+          "show_volume_level": "显示音量大小",
+          "use_media_artwork": "使用媒体插图",
+          "use_media_info": "使用媒体信息",
+          "volume_controls": "音量控制"
         },
-        "show_volume_level": "显示音量大小",
-        "use_media_artwork": "使用媒体插图",
-        "use_media_info": "使用媒体信息",
-        "volume_controls": "音量控制",
-        "volume_controls_list": {
-          "volume_buttons": "音量按钮",
-          "volume_mute": "静音",
-          "volume_set": "音量等级"
+        "selector": {
+          "media_controls": {
+            "options": {
+              "next": "下一曲",
+              "on_off": "开启/关闭",
+              "play_pause_stop": "播放/暂停/停止",
+              "previous": "上一曲",
+              "repeat": "循环模式",
+              "shuffle": "随机"
+            }
+          },
+          "volume_controls": {
+            "options": {
+              "volume_buttons": "音量按钮",
+              "volume_mute": "静音",
+              "volume_set": "音量等级"
+            }
+          }
         }
       },
       "number": {
-        "display_mode": "显示模式",
-        "display_mode_list": {
-          "buttons": "按钮",
-          "default": "默认 (滑块)",
-          "slider": "滑块"
+        "data": {
+          "display_mode": "显示模式"
+        },
+        "selector": {
+          "display_mode": {
+            "options": {
+              "buttons": "按钮",
+              "default": "默认 (滑块)",
+              "slider": "滑块"
+            }
+          }
         }
       },
       "template": {
-        "area": "区域",
-        "area_helper": "用于模板和功能中",
-        "badge": "徽章",
-        "badge_color": "徽标颜色",
-        "badge_icon": "徽标图标",
-        "badge_text": "徽章文字",
-        "badge_text_helper": "如果设置了，它将替换图标。",
-        "content": "内容",
-        "entity_extra": "用于模板和动作",
-        "entity_helper": "适用于模板与功能模块",
-        "entity_helper_legacy": "适用于模板与交互",
-        "label": "标签",
-        "layout": "布局",
-        "multiline_secondary": "支持多行次要信息",
-        "multiline_secondary_helper": "为适应文本内容，卡片可能会变高，因此可能无法始终与网格系统保持对齐。",
-        "picture": "图片 (将会替代图标)",
-        "primary": "首要信息",
-        "secondary": "次要信息"
+        "data": {
+          "area": "区域",
+          "badge_color": "徽标颜色",
+          "badge_icon": "徽标图标",
+          "badge_text": "徽章文字",
+          "content": "内容",
+          "content_layout": "内容布局",
+          "features_position": "功能位置",
+          "icon_double_tap_action": "图标双击行为",
+          "icon_hold_action": "图标按住行为",
+          "icon_tap_action": "图标点击行为",
+          "multiline_secondary": "支持多行次要信息",
+          "primary": "首要信息",
+          "secondary": "次要信息"
+        },
+        "data_description": {
+          "area": "用于模板和功能中",
+          "badge_text": "如果设置了，它将替换图标。",
+          "entity": "适用于模板与功能模块",
+          "multiline_secondary": "为适应文本内容，卡片可能会变高，因此可能无法始终与网格系统保持对齐。"
+        },
+        "selector": {
+          "content_layout": {
+            "options": {
+              "horizontal": "水平",
+              "vertical": "垂直"
+            }
+          },
+          "features_position": {
+            "options": {
+              "bottom": "底部",
+              "inline": "内联"
+            },
+            "options_description": {
+              "bottom": "堆叠显示所有功能",
+              "inline": "以两列形式显示功能，从名称旁边开始"
+            }
+          }
+        }
       },
       "title": {
-        "alignment": "路线排列",
-        "subtitle": "子标题",
-        "subtitle_tap_action": "子标题点击动作",
-        "title": "标题",
-        "title_tap_action": "标题点击动作"
+        "data": {
+          "alignment": "路线排列",
+          "subtitle": "子标题",
+          "subtitle_tap_action": "子标题点击动作",
+          "title": "标题",
+          "title_tap_action": "标题点击动作"
+        }
       },
       "update": {
-        "show_buttons_control": "控制按钮?"
+        "data": {
+          "show_buttons_control": "控制按钮?"
+        }
       },
       "vacuum": {
-        "commands": "命令",
-        "commands_list": {
-          "on_off": "开/关"
+        "data": {
+          "commands": "命令"
+        },
+        "selector": {
+          "commands": {
+            "options": {
+              "clean_spot": "清理污渍",
+              "locate": "定位",
+              "on_off": "开/关",
+              "return_home": "返回基站",
+              "start_pause": "启动/暂停",
+              "stop": "停止"
+            }
+          }
         }
       },
       "weather": {
-        "show_conditions": "条件?",
-        "show_temperature": "温度?"
+        "data": {
+          "show_conditions": "条件?",
+          "show_temperature": "温度?"
+        }
       }
     },
     "chip": {
@@ -160,55 +327,6 @@
       "sub_element_editor": {
         "title": "Chip 编辑"
       }
-    },
-    "form": {
-      "alignment_picker": {
-        "values": {
-          "center": "居中对齐",
-          "default": "默认",
-          "end": "右对齐",
-          "justify": "两端对齐",
-          "start": "左对齐"
-        }
-      },
-      "color_picker": {
-        "values": {
-          "default": "默认颜色"
-        }
-      },
-      "icon_type_picker": {
-        "values": {
-          "default": "默认类型",
-          "entity-picture": "实体图片",
-          "icon": "图标",
-          "none": "无"
-        }
-      },
-      "info_picker": {
-        "values": {
-          "default": "默认信息",
-          "last-changed": "变更时间",
-          "last-updated": "更新时间",
-          "name": "名称",
-          "none": "无",
-          "state": "状态"
-        }
-      },
-      "layout_picker": {
-        "values": {
-          "default": "默认布局",
-          "horizontal": "水平布局",
-          "vertical": "垂直布局"
-        }
-      }
-    },
-    "section": {
-      "badge": "角标",
-      "content": "内容",
-      "context": "关联信息",
-      "features": "功能",
-      "interactions": "交互",
-      "layout": "布局"
     }
   },
   "migration": {

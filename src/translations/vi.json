@@ -3,61 +3,176 @@
     "not_found": "Không tìm thấy thực thể"
   },
   "editor": {
-    "section": {
-      "context": "Ngữ cảnh",
-      "content": "Nội dung",
-      "features": "Tính năng",
-      "interactions": "Tương tác",
-      "layout": "Bố cục",
-      "badge": "Huy hiệu"
+    "badge": {
+      "template": {
+        "data": {
+          "content": "Nội dung",
+          "label": "Nhãn"
+        },
+        "data_description": {
+          "area": "Dùng trong bản mẫu",
+          "entity": "Dùng trong bản mẫu và tương tác"
+        }
+      }
     },
     "card": {
+      "alarm-control-panel": {
+        "data": {
+          "states": "Các trạng thái khả dụng"
+        },
+        "selector": {
+          "states": {
+            "options": {
+              "armed_away": "Bảo vệ đi vắng",
+              "armed_custom_bypass": "Bỏ qua tùy chỉnh",
+              "armed_home": "Bảo vệ ở nhà",
+              "armed_night": "Bảo vệ ban đêm",
+              "armed_vacation": "Bật báo động vắng nhà lâu ngày"
+            }
+          }
+        }
+      },
       "chips": {
-        "alignment": "Căn chỉnh"
+        "data": {
+          "alignment": "Căn chỉnh"
+        }
       },
       "climate": {
-        "hvac_modes": "Chế độ điều hòa",
-        "show_temperature_control": "Điều khiển nhiệt độ?"
+        "data": {
+          "hvac_modes": "Chế độ điều hòa",
+          "show_temperature_control": "Điều khiển nhiệt độ?"
+        },
+        "selector": {
+          "hvac_modes": {
+            "options": {
+              "auto": "Tự động",
+              "cool": "Mát",
+              "dry": "Khô",
+              "fan_only": "Chỉ quạt",
+              "heat": "Ấm",
+              "heat_cool": "Ấm/Mát",
+              "off": "Tắt"
+            }
+          }
+        }
       },
       "cover": {
-        "show_buttons_control": "Điều khiển nút bấm?",
-        "show_position_control": "Điều khiển vị trí?",
-        "show_tilt_position_control": "Điều khiển độ nghiêng?"
+        "data": {
+          "show_buttons_control": "Điều khiển nút bấm?",
+          "show_position_control": "Điều khiển vị trí?",
+          "show_tilt_position_control": "Điều khiển độ nghiêng?"
+        }
       },
       "empty": {
         "no_config_options": "Thẻ này không có tùy chọn cấu hình."
       },
       "fan": {
-        "show_direction_control": "Điều khiển hướng?",
-        "show_oscillate_control": "Điều khiển xoay?",
-        "show_percentage_control": "Điều khiển phần trăm?"
+        "data": {
+          "show_direction_control": "Điều khiển hướng?",
+          "show_oscillate_control": "Điều khiển xoay?",
+          "show_percentage_control": "Điều khiển phần trăm?"
+        }
       },
       "generic": {
-        "entity": "Thực thể",
-        "area": "Khu vực",
-        "color": "Màu",
-        "content_info": "Nội dung",
-        "fill_container": "Làm đầy ô chứa",
-        "icon_animation": "Biểu tượng chuyển động khi kích hoạt?",
-        "icon_color": "Màu biểu tượng",
-        "icon_type": "Kiểu biểu tượng",
-        "layout": "Bố cục",
-        "primary_info": "Thông tin chính",
-        "secondary_info": "Thông tin phụ",
-        "use_entity_picture": "Dùng ảnh của thực thể?",
-        "collapsible_controls": "Thu nhỏ điều kiển khi tắt",
-        "picture": "Hình ảnh",
-        "picture_helper": "Nếu đặt, nó sẽ thay cho biểu tượng."
+        "data": {
+          "area": "Khu vực",
+          "collapsible_controls": "Thu nhỏ điều kiển khi tắt",
+          "color": "Màu",
+          "content_info": "Nội dung",
+          "fill_container": "Làm đầy ô chứa",
+          "icon_animation": "Biểu tượng chuyển động khi kích hoạt?",
+          "icon_color": "Màu biểu tượng",
+          "icon_type": "Kiểu biểu tượng",
+          "layout": "Bố cục",
+          "picture": "Hình ảnh",
+          "primary_info": "Thông tin chính",
+          "secondary_info": "Thông tin phụ",
+          "use_entity_picture": "Dùng ảnh của thực thể?"
+        },
+        "data_description": {
+          "picture": "Nếu đặt, nó sẽ thay cho biểu tượng."
+        },
+        "sections": {
+          "badge": {
+            "name": "Huy hiệu"
+          },
+          "content": {
+            "name": "Nội dung"
+          },
+          "context": {
+            "name": "Ngữ cảnh"
+          },
+          "features": {
+            "name": "Tính năng"
+          },
+          "interactions": {
+            "name": "Tương tác"
+          },
+          "layout": {
+            "name": "Bố cục"
+          }
+        },
+        "selector": {
+          "alignment": {
+            "options": {
+              "center": "Căn giữa",
+              "default": "Căn chỉnh mặc định",
+              "end": "Căn cuối",
+              "justify": "Căn hai bên",
+              "start": "Căn đầu"
+            }
+          },
+          "icon_type": {
+            "options": {
+              "default": "Kiểu mặc định",
+              "entity-picture": "Ảnh thực thể",
+              "icon": "Biểu tượng",
+              "none": "Không có"
+            }
+          },
+          "info": {
+            "options": {
+              "default": "Thông tin mặc định",
+              "last-changed": "Lần thay đổi cuối",
+              "last-updated": "Lần cập nhật cuối",
+              "name": "Tên",
+              "none": "Không có",
+              "state": "Trạng thái"
+            }
+          },
+          "layout": {
+            "options": {
+              "default": "Bố cục mặc định",
+              "horizontal": "Bố cục ngang",
+              "vertical": "Bố cục dọc"
+            }
+          }
+        }
       },
       "humidifier": {
-        "show_target_humidity_control": "Điều khiển độ ẩm?"
+        "data": {
+          "show_target_humidity_control": "Điều khiển độ ẩm?"
+        }
+      },
+      "legacy-template": {
+        "data": {
+          "badge_color": "Màu huy hiệu",
+          "badge_icon": "Biểu tượng huy hiệu",
+          "multiline_secondary": "Cho phép nhiều dòng thông tin phụ",
+          "primary": "Thông tin chính",
+          "secondary": "Thông tin phụ"
+        },
+        "data_description": {
+          "entity": "Dùng trong bản mẫu và tương tác"
+        }
       },
       "light": {
-        "incompatible_controls": "Một số điều khiển sẽ không được hiển thị nếu đèn của bạn không hỗ trợ tính năng đó.",
-        "show_brightness_control": "Điều khiển độ sáng?",
-        "show_color_control": "Điều khiển màu sắc?",
-        "show_color_temp_control": "Điều khiển nhiệt độ màu?",
-        "use_light_color": "Dùng màu đèn"
+        "data": {
+          "show_brightness_control": "Điều khiển độ sáng?",
+          "show_color_control": "Điều khiển màu sắc?",
+          "show_color_temp_control": "Điều khiển nhiệt độ màu?",
+          "use_light_color": "Dùng màu đèn"
+        }
       },
       "lock": {
         "lock": "Khóa",
@@ -65,77 +180,123 @@
         "unlock": "Mở khóa"
       },
       "media-player": {
-        "media_controls": "Điều khiển đa phương tiện",
-        "media_controls_list": {
-          "next": "Bài tiếp theo",
-          "on_off": "Bật/tắt",
-          "play_pause_stop": "Phát/tạm dừng/dừng",
-          "previous": "Bài trước",
-          "repeat": "Chế độ lặp lại",
-          "shuffle": "Xáo trộn"
+        "data": {
+          "media_controls": "Điều khiển đa phương tiện",
+          "show_volume_level": "Hiện mức âm lượng",
+          "use_media_artwork": "Dùng ảnh đa phương tiện",
+          "use_media_info": "Dùng thông tin đa phương tiện",
+          "volume_controls": "Điều khiển âm lượng"
         },
-        "show_volume_level": "Hiện mức âm lượng",
-        "use_media_artwork": "Dùng ảnh đa phương tiện",
-        "use_media_info": "Dùng thông tin đa phương tiện",
-        "volume_controls": "Điều khiển âm lượng",
-        "volume_controls_list": {
-          "volume_buttons": "Nút âm lượng",
-          "volume_mute": "Im lặng",
-          "volume_set": "Mức âm lượng"
+        "selector": {
+          "media_controls": {
+            "options": {
+              "next": "Bài tiếp theo",
+              "on_off": "Bật/tắt",
+              "play_pause_stop": "Phát/tạm dừng/dừng",
+              "previous": "Bài trước",
+              "repeat": "Chế độ lặp lại",
+              "shuffle": "Xáo trộn"
+            }
+          },
+          "volume_controls": {
+            "options": {
+              "volume_buttons": "Nút âm lượng",
+              "volume_mute": "Im lặng",
+              "volume_set": "Mức âm lượng"
+            }
+          }
         }
       },
       "number": {
-        "display_mode": "Chế độ hiển thị",
-        "display_mode_list": {
-          "buttons": "Nút",
-          "default": "Mặc định (thanh trượt)",
-          "slider": "Thanh trượt"
+        "data": {
+          "display_mode": "Chế độ hiển thị"
+        },
+        "selector": {
+          "display_mode": {
+            "options": {
+              "buttons": "Nút",
+              "default": "Mặc định (thanh trượt)",
+              "slider": "Thanh trượt"
+            }
+          }
         }
       },
       "template": {
-        "area_helper": "Dùng trong bản mẫu và tính năng",
-        "area": "Khu vực",
-        "badge_color": "Màu huy hiệu",
-        "badge_icon": "Biểu tượng huy hiệu",
-        "badge_text_helper": "Nếu đặt, nó sẽ thay thế biểu tượng.",
-        "badge_text": "Chữ trong huy hiệu",
-        "badge": "Huy hiệu",
-        "content": "Nội dung",
-        "entity_helper": "Dùng trong bản mẫu, tương tác và tính năng",
-        "entity_helper_legacy": "Dùng trong bản mẫu và tương tác",
-        "label": "Nhãn",
-        "layout": "Bố cục",
-        "multiline_secondary_helper": "Thẻ có thể được kéo cao lên để vừa với văn bản và không phải lúc nào cũng vừa vặn với hệ thống lưới.",
-        "multiline_secondary": "Cho phép nhiều dòng thông tin phụ",
-        "primary": "Thông tin chính",
-        "secondary": "Thông tin phụ"
+        "data": {
+          "area": "Khu vực",
+          "badge_color": "Màu huy hiệu",
+          "badge_icon": "Biểu tượng huy hiệu",
+          "badge_text": "Chữ trong huy hiệu",
+          "content": "Nội dung",
+          "content_layout": "Bố cục nội dung",
+          "features_position": "Vị trí tính năng",
+          "icon_double_tap_action": "Hành vi nhấn đúp biểu tượng",
+          "icon_hold_action": "Hành vi giữ biểu tượng",
+          "icon_tap_action": "Hành vi nhấn vào biểu tượng",
+          "multiline_secondary": "Cho phép nhiều dòng thông tin phụ",
+          "primary": "Thông tin chính",
+          "secondary": "Thông tin phụ"
+        },
+        "data_description": {
+          "area": "Dùng trong bản mẫu và tính năng",
+          "badge_text": "Nếu đặt, nó sẽ thay thế biểu tượng.",
+          "entity": "Dùng trong bản mẫu, tương tác và tính năng",
+          "multiline_secondary": "Thẻ có thể được kéo cao lên để vừa với văn bản và không phải lúc nào cũng vừa vặn với hệ thống lưới."
+        },
+        "selector": {
+          "content_layout": {
+            "options": {
+              "horizontal": "Ngang",
+              "vertical": "Dọc"
+            }
+          },
+          "features_position": {
+            "options": {
+              "bottom": "Đáy",
+              "inline": "Xen dòng"
+            },
+            "options_description": {
+              "bottom": "Hiển thị tất cả các tính năng được xếp chồng",
+              "inline": "Hiển thị các tính năng theo hai cột, bắt đầu bên cạnh tên"
+            }
+          }
+        }
       },
       "title": {
-        "subtitle": "Phụ đề",
-        "subtitle_tap_action": "Hành động khi nhấp phụ đề",
-        "title": "Tiêu đề",
-        "title_tap_action": "Hành động khi nhấp tiêu đề"
+        "data": {
+          "subtitle": "Phụ đề",
+          "subtitle_tap_action": "Hành động khi nhấp phụ đề",
+          "title": "Tiêu đề",
+          "title_tap_action": "Hành động khi nhấp tiêu đề"
+        }
       },
       "update": {
-        "show_buttons_control": "Điều khiển nút bấm?"
+        "data": {
+          "show_buttons_control": "Điều khiển nút bấm?"
+        }
       },
       "vacuum": {
-        "commands": "Mệnh lệnh",
-        "commands_list": {
-          "on_off": "Bật/tắt"
+        "data": {
+          "commands": "Mệnh lệnh"
+        },
+        "selector": {
+          "commands": {
+            "options": {
+              "clean_spot": "Làm sạch một vùng nhỏ",
+              "locate": "Định vị",
+              "on_off": "Bật/tắt",
+              "return_home": "Trở về nhà",
+              "start_pause": "Bắt đầu/tạm dừng",
+              "stop": "Dừng"
+            }
+          }
         }
       },
       "weather": {
-        "show_conditions": "Điều kiện?",
-        "show_temperature": "Nhiệt độ?"
-      }
-    },
-    "badge": {
-      "template": {
-        "label": "Nhãn",
-        "content": "Nội dung",
-        "entity_helper": "Dùng trong bản mẫu và tương tác",
-        "area_helper": "Dùng trong bản mẫu"
+        "data": {
+          "show_conditions": "Điều kiện?",
+          "show_temperature": "Nhiệt độ?"
+        }
       }
     },
     "chip": {
@@ -165,54 +326,13 @@
       "sub_element_editor": {
         "title": "Trình soạn phỉnh"
       }
-    },
-    "form": {
-      "alignment_picker": {
-        "values": {
-          "center": "Căn giữa",
-          "default": "Căn chỉnh mặc định",
-          "end": "Căn cuối",
-          "justify": "Căn hai bên",
-          "start": "Căn đầu"
-        }
-      },
-      "color_picker": {
-        "values": {
-          "default": "Màu mặc định"
-        }
-      },
-      "icon_type_picker": {
-        "values": {
-          "default": "Kiểu mặc định",
-          "entity-picture": "Ảnh thực thể",
-          "icon": "Biểu tượng",
-          "none": "Không có"
-        }
-      },
-      "info_picker": {
-        "values": {
-          "default": "Thông tin mặc định",
-          "last-changed": "Lần thay đổi cuối",
-          "last-updated": "Lần cập nhật cuối",
-          "name": "Tên",
-          "none": "Không có",
-          "state": "Trạng thái"
-        }
-      },
-      "layout_picker": {
-        "values": {
-          "default": "Bố cục mặc định",
-          "horizontal": "Bố cục ngang",
-          "vertical": "Bố cục dọc"
-        }
-      }
     }
   },
   "migration": {
-    "title": "Thẻ đã cập nhật",
     "description": "Cấu hình thẻ của bạn đã được nhập thành phiên bản mới. Bạn có thể tìm thêm thông tin về thay đổi tại {link}.",
+    "ok": "Ok",
     "post": "bài trên GitHub",
     "revert": "Đảo ngược",
-    "ok": "Ok"
+    "title": "Thẻ đã cập nhật"
   }
 }

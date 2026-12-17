@@ -3,49 +3,144 @@
     "not_found": "Varlık bulunamadı"
   },
   "editor": {
+    "badge": {
+      "template": {
+        "data": {
+          "content": "İçerik",
+          "label": "Etiket"
+        }
+      }
+    },
     "card": {
+      "alarm-control-panel": {
+        "data": {
+          "states": "Mevcut durumlar"
+        },
+        "selector": {
+          "states": {
+            "options": {
+              "armed_away": "Dışarıda",
+              "armed_custom_bypass": "Özel atlatma",
+              "armed_home": "Evde",
+              "armed_night": "Geceyi etkinleştir",
+              "armed_vacation": "Dışarıda"
+            }
+          }
+        }
+      },
       "chips": {
-        "alignment": "Hizalama"
+        "data": {
+          "alignment": "Hizalama"
+        }
       },
       "climate": {
-        "hvac_modes": "HVAC Modları",
-        "show_temperature_control": "Sıcaklık kontrolü?"
+        "data": {
+          "hvac_modes": "HVAC Modları",
+          "show_temperature_control": "Sıcaklık kontrolü?"
+        },
+        "selector": {
+          "hvac_modes": {
+            "options": {
+              "auto": "Otomatik",
+              "cool": "Soğutma",
+              "dry": "Kuru",
+              "fan_only": "Sadece fan",
+              "heat": "Isıtma",
+              "heat_cool": "Isıtma / Soğutma",
+              "off": "Kapalı"
+            }
+          }
+        }
       },
       "cover": {
-        "show_buttons_control": "Düğme kontrolleri?",
-        "show_position_control": "Pozisyon kontrolü?",
-        "show_tilt_position_control": "Eğim kontrolü?"
+        "data": {
+          "show_buttons_control": "Düğme kontrolleri?",
+          "show_position_control": "Pozisyon kontrolü?",
+          "show_tilt_position_control": "Eğim kontrolü?"
+        }
       },
       "empty": {
         "no_config_options": "Bu kartın yapılandırma seçeneği yok."
       },
       "fan": {
-        "show_direction_control": "Yön kontrolü?",
-        "show_oscillate_control": "Salınım kontrolü?",
-        "show_percentage_control": "Yüzde kontrolü?"
+        "data": {
+          "show_direction_control": "Yön kontrolü?",
+          "show_oscillate_control": "Salınım kontrolü?",
+          "show_percentage_control": "Yüzde kontrolü?"
+        }
       },
       "generic": {
-        "collapsible_controls": "Kapalıyken kontrolleri daralt",
-        "color": "Renk",
-        "content_info": "İçerik",
-        "fill_container": "Alanı doldur",
-        "icon_animation": "Aktif olduğunda simgeyi hareket ettir?",
-        "icon_color": "Simge renki",
-        "icon_type": "İkon tipi",
-        "layout": "Düzen",
-        "primary_info": "Birinci bilgi",
-        "secondary_info": "İkinci bilgi",
-        "use_entity_picture": "Varlık resmi kullanılsın?"
+        "data": {
+          "collapsible_controls": "Kapalıyken kontrolleri daralt",
+          "color": "Renk",
+          "content_info": "İçerik",
+          "fill_container": "Alanı doldur",
+          "icon_animation": "Aktif olduğunda simgeyi hareket ettir?",
+          "icon_color": "Simge renki",
+          "icon_type": "İkon tipi",
+          "layout": "Düzen",
+          "primary_info": "Birinci bilgi",
+          "secondary_info": "İkinci bilgi",
+          "use_entity_picture": "Varlık resmi kullanılsın?"
+        },
+        "selector": {
+          "alignment": {
+            "options": {
+              "center": "Ortala",
+              "default": "Varsayılan hizalama",
+              "end": "Sağa yasla",
+              "justify": "İki yana yasla",
+              "start": "Sola yasla"
+            }
+          },
+          "icon_type": {
+            "options": {
+              "default": "Varsayılan tip",
+              "entity-picture": "Varlık resmi",
+              "icon": "Simge",
+              "none": "Hiçbiri"
+            }
+          },
+          "info": {
+            "options": {
+              "default": "Varsayılan bilgi",
+              "last-changed": "Son Değişim",
+              "last-updated": "Son Güncelleme",
+              "name": "İsim",
+              "none": "None",
+              "state": "Durum"
+            }
+          },
+          "layout": {
+            "options": {
+              "default": "Varsayılan düzen",
+              "horizontal": "Yatay düzen",
+              "vertical": "Dikey düzen"
+            }
+          }
+        }
       },
       "humidifier": {
-        "show_target_humidity_control": "Nem kontrolü?"
+        "data": {
+          "show_target_humidity_control": "Nem kontrolü?"
+        }
+      },
+      "legacy-template": {
+        "data": {
+          "badge_color": "Rozet rengi",
+          "badge_icon": "Rozet simgesi",
+          "multiline_secondary": "İkinci bilgi çok satır olsun?",
+          "primary": "Birinci bilgi",
+          "secondary": "İkinci bilgi"
+        }
       },
       "light": {
-        "incompatible_controls": "Kullandığınız lamba bu özellikleri desteklemiyorsa bazı kontroller görüntülenemeyebilir.",
-        "show_brightness_control": "Parlaklık kontrolü?",
-        "show_color_control": "Renk kontrolü?",
-        "show_color_temp_control": "Renk ısısı kontrolü?",
-        "use_light_color": "Işık rengini kullan"
+        "data": {
+          "show_brightness_control": "Parlaklık kontrolü?",
+          "show_color_control": "Renk kontrolü?",
+          "show_color_temp_control": "Renk ısısı kontrolü?",
+          "use_light_color": "Işık rengini kullan"
+        }
       },
       "lock": {
         "lock": "Kilitle",
@@ -53,62 +148,115 @@
         "unlock": "Kilidi aç"
       },
       "media-player": {
-        "media_controls": "Medya kontrolleri",
-        "media_controls_list": {
-          "next": "Sonraki parça",
-          "on_off": "Aç/Kapat",
-          "play_pause_stop": "Oynat/duraklat/durdur",
-          "previous": "Önceki parça",
-          "repeat": "Tekrarlama modu",
-          "shuffle": "Karışık çal"
+        "data": {
+          "media_controls": "Medya kontrolleri",
+          "show_volume_level": "Ses seviyesini göster",
+          "use_media_artwork": "Medya resimlerini kullan",
+          "use_media_info": "Medya bilgilerini kullan",
+          "volume_controls": "Ses seviyesi kontrolleri"
         },
-        "show_volume_level": "Ses seviyesini göster",
-        "use_media_artwork": "Medya resimlerini kullan",
-        "use_media_info": "Medya bilgilerini kullan",
-        "volume_controls": "Ses seviyesi kontrolleri",
-        "volume_controls_list": {
-          "volume_buttons": "Ses butonları",
-          "volume_mute": "Sessize al",
-          "volume_set": "Ses seviyesi"
+        "selector": {
+          "media_controls": {
+            "options": {
+              "next": "Sonraki parça",
+              "on_off": "Aç/Kapat",
+              "play_pause_stop": "Oynat/duraklat/durdur",
+              "previous": "Önceki parça",
+              "repeat": "Tekrarlama modu",
+              "shuffle": "Karışık çal"
+            }
+          },
+          "volume_controls": {
+            "options": {
+              "volume_buttons": "Ses butonları",
+              "volume_mute": "Sessize al",
+              "volume_set": "Ses seviyesi"
+            }
+          }
         }
       },
       "number": {
-        "display_mode": "Görüntüleme Modu",
-        "display_mode_list": {
-          "buttons": "Butonlar",
-          "default": "Varsayılan (kayan)",
-          "slider": "Kayan"
+        "data": {
+          "display_mode": "Görüntüleme Modu"
+        },
+        "selector": {
+          "display_mode": {
+            "options": {
+              "buttons": "Butonlar",
+              "default": "Varsayılan (kayan)",
+              "slider": "Kayan"
+            }
+          }
         }
       },
       "template": {
-        "badge_color": "Rozet rengi",
-        "badge_icon": "Rozet simgesi",
-        "content": "İçerik",
-        "entity_extra": "Şablonlarda ve eylemlerde kullanılsın",
-        "label": "Etiket",
-        "multiline_secondary": "İkinci bilgi çok satır olsun?",
-        "picture": "Resim (ikonun yerine geçecek)",
-        "primary": "Birinci bilgi",
-        "secondary": "İkinci bilgi"
+        "data": {
+          "badge_color": "Rozet rengi",
+          "badge_icon": "Rozet simgesi",
+          "content": "İçerik",
+          "content_layout": "İçerik düzeni",
+          "features_position": "Özellikler pozisyonu",
+          "icon_double_tap_action": "Simge çift dokunma davranışı",
+          "icon_hold_action": "Simge tutma davranışı",
+          "icon_tap_action": "Simgeye dokunma davranışı",
+          "multiline_secondary": "İkinci bilgi çok satır olsun?",
+          "primary": "Birinci bilgi",
+          "secondary": "İkinci bilgi"
+        },
+        "selector": {
+          "content_layout": {
+            "options": {
+              "horizontal": "Yatay",
+              "vertical": "Dikey"
+            }
+          },
+          "features_position": {
+            "options": {
+              "bottom": "Alt",
+              "inline": "Satır içi"
+            },
+            "options_description": {
+              "bottom": "Tüm özellikleri yığılmış olarak görüntüler",
+              "inline": "Özellikleri, adın yanından başlayarak iki sütun halinde gösterir"
+            }
+          }
+        }
       },
       "title": {
-        "subtitle": "Altbaşlık",
-        "subtitle_tap_action": "Dokunma eylemi alt başlığı",
-        "title": "Başlık",
-        "title_tap_action": "Dokunma eylemi başlığı"
+        "data": {
+          "subtitle": "Altbaşlık",
+          "subtitle_tap_action": "Dokunma eylemi alt başlığı",
+          "title": "Başlık",
+          "title_tap_action": "Dokunma eylemi başlığı"
+        }
       },
       "update": {
-        "show_buttons_control": "Düğme kontrolü?"
+        "data": {
+          "show_buttons_control": "Düğme kontrolü?"
+        }
       },
       "vacuum": {
-        "commands": "Komutlar",
-        "commands_list": {
-          "on_off": "Aç/Kapat"
+        "data": {
+          "commands": "Komutlar"
+        },
+        "selector": {
+          "commands": {
+            "options": {
+              "clean_spot": "Noktayı temizle",
+              "locate": "Yeri tespit et",
+              "on_off": "Aç/Kapat",
+              "return_home": "Eve dön",
+              "start_pause": "Başlat/duraklat",
+              "stop": "Durdur"
+            }
+          }
         }
       },
       "weather": {
-        "show_conditions": "Hava koşulu?",
-        "show_temperature": "Sıcaklık?"
+        "data": {
+          "show_conditions": "Hava koşulu?",
+          "show_temperature": "Sıcaklık?"
+        }
       }
     },
     "chip": {
@@ -136,47 +284,6 @@
       },
       "sub_element_editor": {
         "title": "Chip düzenleyici"
-      }
-    },
-    "form": {
-      "alignment_picker": {
-        "values": {
-          "center": "Ortala",
-          "default": "Varsayılan hizalama",
-          "end": "Sağa yasla",
-          "justify": "İki yana yasla",
-          "start": "Sola yasla"
-        }
-      },
-      "color_picker": {
-        "values": {
-          "default": "Varsayılan renk"
-        }
-      },
-      "icon_type_picker": {
-        "values": {
-          "default": "Varsayılan tip",
-          "entity-picture": "Varlık resmi",
-          "icon": "Simge",
-          "none": "Hiçbiri"
-        }
-      },
-      "info_picker": {
-        "values": {
-          "default": "Varsayılan bilgi",
-          "last-changed": "Son Değişim",
-          "last-updated": "Son Güncelleme",
-          "name": "İsim",
-          "none": "None",
-          "state": "Durum"
-        }
-      },
-      "layout_picker": {
-        "values": {
-          "default": "Varsayılan düzen",
-          "horizontal": "Yatay düzen",
-          "vertical": "Dikey düzen"
-        }
       }
     }
   }

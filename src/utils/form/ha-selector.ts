@@ -51,7 +51,9 @@ export type Selector =
   | TTSSelector
   | TTSVoiceSelector
   | UiActionSelector
+  | UiCardFeaturesSelector
   | UiColorSelector
+  | UiConditionSelector
   | UiStateContentSelector
   | BackupLocationSelector;
 
@@ -341,7 +343,7 @@ interface SelectBoxOptionImage {
 
 export interface SelectOption {
   value: any;
-  label: string;
+  label?: string;
   description?: string;
   image?: string | SelectBoxOptionImage;
   disabled?: boolean;
@@ -452,12 +454,22 @@ export interface UiActionSelector {
   } | null;
 }
 
+export interface UiCardFeaturesSelector {
+  ui_card_features: {
+    types?: string[];
+  } | null;
+}
+
 export interface UiColorSelector {
   ui_color: {
     default_color?: string;
     include_none?: boolean;
     include_state?: boolean;
   } | null;
+}
+
+export interface UiConditionSelector {
+  ui_condition: {} | null;
 }
 
 export interface UiStateContentSelector {

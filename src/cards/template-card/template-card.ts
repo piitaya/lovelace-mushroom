@@ -9,7 +9,6 @@ import hash from "object-hash/dist/object_hash";
 import {
   actionHandler,
   ActionHandlerEvent,
-  atLeastHaVersion,
   computeDomain,
   DOMAINS_TOGGLE,
   handleAction,
@@ -27,6 +26,7 @@ import { isTemplate } from "../../ha/common/string/has-template";
 import { CacheManager } from "../../utils/cache-manager";
 import { registerCustomCard } from "../../utils/custom-cards";
 import { LovelaceCardFeatureConfig } from "../../ha/panels/lovelace/card-features/types";
+import { loadTranslations } from "../../localize";
 import {
   migrateTemplateCardConfig,
   TemplateCardConfig,
@@ -76,7 +76,7 @@ export interface LovelaceCardFeatureContext {
 @customElement("mushroom-template-card")
 export class MushroomTemplateCard extends LitElement implements LovelaceCard {
   public static async getConfigElement(): Promise<LovelaceCardEditor> {
-    await import("./template-card-editor");
+    await Promise.all([import("./template-card-editor"), loadTranslations()]);
     return document.createElement(
       "mushroom-template-card-editor"
     ) as LovelaceCardEditor;
@@ -372,15 +372,9 @@ export class MushroomTemplateCard extends LitElement implements LovelaceCard {
     return config.features_position || "bottom";
   });
 
-  private get _supportsInlineFeaturesBelow(): boolean {
-    const haVersion = this.hass?.connection?.haVersion;
-    return Boolean(haVersion && atLeastHaVersion(haVersion, 2026, 9));
-  }
-
   private _featureLayout = memoizeOne(
     (
-      config: TemplateCardConfig,
-      inlineFeaturesBelow: boolean
+      config: TemplateCardConfig
     ): {
       inline: LovelaceCardFeatureConfig[];
       below: LovelaceCardFeatureConfig[];
@@ -393,16 +387,13 @@ export class MushroomTemplateCard extends LitElement implements LovelaceCard {
         return { inline: [], below: features, columns: 1 };
       }
       const inline = features.slice(0, 1);
-      const below = inlineFeaturesBelow ? features.slice(1) : [];
+      const below = features.slice(1);
       return { inline, below, columns: Math.min(below.length, 2) };
     }
   );
 
   private _featureRows(config: TemplateCardConfig): number {
-    const { below, columns } = this._featureLayout(
-      config,
-      this._supportsInlineFeaturesBelow
-    );
+    const { below, columns } = this._featureLayout(config);
     return Math.ceil(below.length / Math.max(columns, 1));
   }
 
@@ -429,10 +420,7 @@ export class MushroomTemplateCard extends LitElement implements LovelaceCard {
     };
 
     const featurePosition = this._featurePosition(this._config);
-    const features = this._featureLayout(
-      this._config,
-      this._supportsInlineFeaturesBelow
-    );
+    const features = this._featureLayout(this._config);
 
     const multilineSecondary = this._config.multiline_secondary;
 
@@ -445,14 +433,8 @@ export class MushroomTemplateCard extends LitElement implements LovelaceCard {
       !primary &&
       !secondary;
 
-    const { haVersion } = this.hass.connection;
-    const supportTileIconHandlerOptions = atLeastHaVersion(haVersion, 2026, 2);
-    const supportFixedInfoHeight = atLeastHaVersion(haVersion, 2026, 8);
-
     const fixedInfoHeight =
-      supportFixedInfoHeight &&
-      this.layout === "grid" &&
-      this._config.grid_options?.rows !== "auto";
+      this.layout === "grid" && this._config.grid_options?.rows !== "auto";
 
     const containerClasses = classMap({
       horizontal: featurePosition === "inline",
@@ -501,25 +483,8 @@ export class MushroomTemplateCard extends LitElement implements LovelaceCard {
                       ${icon || picture
                         ? html`
                             <ha-tile-icon
-                              role=${ifDefined(
-                                !supportTileIconHandlerOptions &&
-                                  this._hasIconAction
-                                  ? "button"
-                                  : undefined
-                              )}
-                              tabindex=${ifDefined(
-                                !supportTileIconHandlerOptions &&
-                                  this._hasIconAction
-                                  ? "0"
-                                  : undefined
-                              )}
                               @action=${this._handleIconAction}
-                              .actionHandlerOptions=${supportTileIconHandlerOptions
-                                ? iconActionHandlerOptions
-                                : undefined}
-                              .actionHandler=${!supportTileIconHandlerOptions
-                                ? actionHandler(iconActionHandlerOptions)
-                                : undefined}
+                              .actionHandlerOptions=${iconActionHandlerOptions}
                               .interactive=${this._hasIconAction}
                               .imageUrl=${picture
                                 ? this.hass.hassUrl(picture)

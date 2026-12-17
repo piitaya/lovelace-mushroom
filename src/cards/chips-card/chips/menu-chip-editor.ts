@@ -1,6 +1,7 @@
 import { html, LitElement, nothing } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import { fireEvent, HomeAssistant } from "../../../ha";
+import { EditorTranslationsController } from "../../../utils/form/editor-translations";
 import { HaFormSchema } from "../../../utils/form/ha-form";
 import { computeChipEditorComponentName } from "../../../utils/lovelace/chip/chip-element";
 import { EntityChipConfig } from "../../../utils/lovelace/chip/types";
@@ -21,11 +22,7 @@ export class MenuChipEditor extends LitElement implements LovelaceChipEditor {
     this._config = config;
   }
 
-  private _computeLabel = (schema: HaFormSchema) => {
-    return this.hass!.localize(
-      `ui.panel.lovelace.editor.card.generic.${schema.name}`
-    );
-  };
+  private _translations = new EditorTranslationsController(this);
 
   protected render() {
     if (!this.hass || !this._config) {
@@ -37,7 +34,7 @@ export class MenuChipEditor extends LitElement implements LovelaceChipEditor {
         .hass=${this.hass}
         .data=${this._config}
         .schema=${SCHEMA}
-        .computeLabel=${this._computeLabel}
+        .computeLabel=${this._translations.computeLabel}
         @value-changed=${this._valueChanged}
       ></ha-form>
     `;
