@@ -17,6 +17,8 @@ jobs:
               run: |
                   npm run build:split
                   cd dist/split
+                  # Marketplace extracts the ZIP without generating gzip copies.
+                  find . -type f -name '*.js' -exec gzip -kn {} +
                   zip -r ../mushroom.zip .
             - name: Release
               uses: softprops/action-gh-release@v1
