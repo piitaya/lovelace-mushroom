@@ -8,6 +8,10 @@
         "data": {
           "content": "Inhoud",
           "label": "Label"
+        },
+        "data_description": {
+          "area": "Gebruikt in templates",
+          "entity": "Gebruikt in templates en interacties"
         }
       }
     },
@@ -71,6 +75,7 @@
       },
       "generic": {
         "data": {
+          "area": "Ruimte",
           "collapsible_controls": "Bedieningselementen verbergen wanneer uitgeschakeld",
           "color": "Kleur",
           "content_info": "Inhoud",
@@ -79,9 +84,33 @@
           "icon_color": "Icoon kleur",
           "icon_type": "Icoon type",
           "layout": "Lay-out",
+          "picture": "Afbeelding",
           "primary_info": "Primaire informatie",
           "secondary_info": "Secundaire informatie",
           "use_entity_picture": "Gebruik afbeelding van entiteit?"
+        },
+        "data_description": {
+          "picture": "Als dit is ingesteld, vervangt het het pictogram."
+        },
+        "sections": {
+          "badge": {
+            "name": "Badge"
+          },
+          "content": {
+            "name": "Inhoud"
+          },
+          "context": {
+            "name": "Context"
+          },
+          "features": {
+            "name": "Functies"
+          },
+          "interactions": {
+            "name": "Interacties"
+          },
+          "layout": {
+            "name": "Indeling"
+          }
         },
         "selector": {
           "alignment": {
@@ -132,6 +161,9 @@
           "multiline_secondary": "Secundaire informatie op meerdere regels tonen?",
           "primary": "Primaire informatie",
           "secondary": "Secundaire informatie"
+        },
+        "data_description": {
+          "entity": "Gebruikt in templates en interacties"
         }
       },
       "light": {
@@ -191,8 +223,10 @@
       },
       "template": {
         "data": {
+          "area": "Ruimte",
           "badge_color": "Badge kleur",
           "badge_icon": "Badge icoon",
+          "badge_text": "Badgetekst",
           "content": "Inhoud",
           "content_layout": "Inhoudsindeling",
           "features_position": "Positie van functies",
@@ -202,6 +236,12 @@
           "multiline_secondary": "Secundaire informatie op meerdere regels tonen?",
           "primary": "Primaire informatie",
           "secondary": "Secundaire informatie"
+        },
+        "data_description": {
+          "area": "Gebruikt in templates en functies",
+          "badge_text": "Als dit is ingesteld, vervangt het het pictogram.",
+          "entity": "Gebruikt in templates, interacties en functies",
+          "multiline_secondary": "De kaart kan hoger worden om de tekst te laten passen en sluit dan niet altijd aan op het raster."
         },
         "selector": {
           "content_layout": {
@@ -224,6 +264,7 @@
       },
       "title": {
         "data": {
+          "alignment": "Uitlijning",
           "subtitle": "Ondertitel",
           "subtitle_tap_action": "Ondertitel tik actie",
           "title": "Titel",
@@ -274,6 +315,7 @@
           "entity": "Entiteit",
           "light": "Licht",
           "menu": "Menu",
+          "quickbar": "Quickbar",
           "spacer": "Afstandhouder",
           "template": "Sjabloon",
           "weather": "Weer"
@@ -286,5 +328,12 @@
         "title": "Chip-editor"
       }
     }
+  },
+  "migration": {
+    "description": "De configuratie van je kaart is omgezet naar de nieuwe versie. Meer informatie over de wijzigingen vind je in {link}.",
+    "ok": "Oké",
+    "post": "het bericht op GitHub",
+    "revert": "Terugdraaien",
+    "title": "Kaart bijgewerkt"
   }
 }
