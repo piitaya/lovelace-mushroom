@@ -1,6 +1,14 @@
 import { HassEntity } from "home-assistant-js-websocket";
-import { css, CSSResultGroup, html, LitElement, TemplateResult } from "lit";
-import { customElement, property } from "lit/decorators.js";
+import {
+  css,
+  CSSResultGroup,
+  html,
+  LitElement,
+  noChange,
+  PropertyValues,
+  TemplateResult,
+} from "lit";
+import { customElement, property, state } from "lit/decorators.js";
 import { HomeAssistant, isActive, isAvailable } from "../../../ha";
 import "../../../shared/slider";
 import { computePercentageStep, getPercentage } from "../utils";
@@ -11,27 +19,63 @@ export class FanPercentageControl extends LitElement {
 
   @property({ attribute: false }) public entity!: HassEntity;
 
+  @state() private _preview?: number;
+
+  private _pending?: { state: string; percentage?: number };
+
   onChange(e: CustomEvent<{ value: number }>): void {
     const value = e.detail.value;
-    this.hass.callService("fan", "set_percentage", {
-      entity_id: this.entity.entity_id,
-      percentage: value,
-    });
+    const percentage = getPercentage(this.entity);
+    const pending =
+      value === percentage
+        ? undefined
+        : { state: this.entity.state, percentage };
+    this._setPreview(pending ? value : undefined, pending);
+    this.hass
+      .callService("fan", "set_percentage", {
+        entity_id: this.entity.entity_id,
+        percentage: value,
+      })
+      .catch(() => {
+        if (pending && this._pending === pending) this._setPreview();
+      });
   }
 
   onCurrentChange(e: CustomEvent<{ value?: number }>): void {
-    const value = e.detail.value;
+    this._setPreview(e.detail.value);
+  }
+
+  protected willUpdate(changedProperties: PropertyValues<this>): void {
+    const previous = changedProperties.get("entity");
+    if (
+      previous &&
+      (previous.entity_id !== this.entity.entity_id ||
+        !isAvailable(this.entity) ||
+        (this._pending &&
+          (this.entity.state !== this._pending.state ||
+            getPercentage(this.entity) !== this._pending.percentage)))
+    ) {
+      this._setPreview();
+    }
+  }
+
+  private _setPreview(
+    value?: number,
+    pending?: { state: string; percentage?: number }
+  ): void {
+    this._pending = pending;
+    this._preview = value;
     this.dispatchEvent(
-      new CustomEvent("current-change", {
-        detail: {
-          value,
-        },
-      })
+      new CustomEvent("current-change", { detail: { value } })
     );
   }
 
   protected render(): TemplateResult {
-    const percentage = getPercentage(this.entity);
+    // The slider owns the pointer position until the drag ends.
+    const percentage =
+      this._preview !== undefined && !this._pending
+        ? noChange
+        : (this._preview ?? getPercentage(this.entity));
 
     return html`
       <mushroom-slider
