@@ -1,12 +1,5 @@
 import { HassEntity } from "home-assistant-js-websocket";
-import {
-  css,
-  CSSResultGroup,
-  html,
-  nothing,
-  PropertyValues,
-  TemplateResult,
-} from "lit";
+import { css, CSSResultGroup, html, nothing, TemplateResult } from "lit";
 import { customElement, state } from "lit/decorators.js";
 import { classMap } from "lit/directives/class-map.js";
 import { styleMap } from "lit/directives/style-map.js";
@@ -99,30 +92,15 @@ export class FanCard
       },
       ...config,
     });
-    this.updatePercentage();
+    this.previewPercentage = undefined;
   }
 
-  protected updated(changedProperties: PropertyValues) {
-    super.updated(changedProperties);
-    if (this.hass && changedProperties.has("hass")) {
-      this.updatePercentage();
-    }
-  }
-
-  @state()
-  private percentage?: number;
-
-  updatePercentage() {
-    this.percentage = undefined;
-    const stateObj = this._stateObj;
-    if (!this._config || !this.hass || !stateObj) return;
-    this.percentage = getPercentage(stateObj);
-  }
+  @state() private previewPercentage?: number;
 
   private onCurrentPercentageChange(e: CustomEvent<{ value?: number }>): void {
-    if (e.detail.value != null) {
-      this.percentage = Math.round(e.detail.value);
-    }
+    const value = e.detail.value;
+    this.previewPercentage =
+      value === undefined ? undefined : Math.round(value);
   }
 
   private _handleAction(ev: ActionHandlerEvent) {
@@ -145,15 +123,15 @@ export class FanCard
     const appearance = computeAppearance(this._config);
     const picture = computeEntityPicture(stateObj, appearance.icon_type);
 
-    let stateDisplay = this.hass.formatEntityState(stateObj);
-    if (this.percentage != null && stateObj.state === "on") {
-      const percentage = this.hass.formatEntityAttributeValue(
-        stateObj,
-        "percentage",
-        this.percentage
-      );
-      stateDisplay = percentage;
-    }
+    const percentage = this.previewPercentage ?? getPercentage(stateObj);
+    const stateDisplay =
+      percentage != null && stateObj.state === "on"
+        ? this.hass.formatEntityAttributeValue(
+            stateObj,
+            "percentage",
+            percentage
+          )
+        : this.hass.formatEntityState(stateObj);
 
     const rtl = computeRTL(this.hass);
 
