@@ -8,6 +8,10 @@
         "data": {
           "content": "Inhalt",
           "label": "Beschriftung"
+        },
+        "data_description": {
+          "area": "Wird in Vorlagen verwendet",
+          "entity": "Wird in Vorlagen und Interaktionen verwendet"
         }
       }
     },
@@ -71,6 +75,7 @@
       },
       "generic": {
         "data": {
+          "area": "Bereich",
           "collapsible_controls": "Schieberegler einklappen, wenn aus",
           "color": "Farbe",
           "content_info": "Inhalt",
@@ -79,9 +84,33 @@
           "icon_color": "Icon-Farbe",
           "icon_type": "Icon-Typ",
           "layout": "Layout",
+          "picture": "Bild",
           "primary_info": "Primäre Information",
           "secondary_info": "Sekundäre Information",
           "use_entity_picture": "Entitätsbild verwenden?"
+        },
+        "data_description": {
+          "picture": "Ersetzt das Icon, wenn angegeben."
+        },
+        "sections": {
+          "badge": {
+            "name": "Badge"
+          },
+          "content": {
+            "name": "Inhalt"
+          },
+          "context": {
+            "name": "Kontext"
+          },
+          "features": {
+            "name": "Funktionen"
+          },
+          "interactions": {
+            "name": "Interaktionen"
+          },
+          "layout": {
+            "name": "Layout"
+          }
         },
         "selector": {
           "alignment": {
@@ -132,6 +161,9 @@
           "multiline_secondary": "Mehrzeilig sekundär?",
           "primary": "Primäre Information",
           "secondary": "Sekundäre Information"
+        },
+        "data_description": {
+          "entity": "Wird in Vorlagen und Interaktionen verwendet"
         }
       },
       "light": {
@@ -191,8 +223,10 @@
       },
       "template": {
         "data": {
+          "area": "Bereich",
           "badge_color": "Badge-Farbe",
           "badge_icon": "Badge-Icon",
+          "badge_text": "Badge-Text",
           "content": "Inhalt",
           "content_layout": "Anordnung des Inhalts",
           "features_position": "Position der Funktionen",
@@ -202,6 +236,12 @@
           "multiline_secondary": "Mehrzeilig sekundär?",
           "primary": "Primäre Information",
           "secondary": "Sekundäre Information"
+        },
+        "data_description": {
+          "area": "Wird in Vorlagen und Funktionen verwendet",
+          "badge_text": "Ersetzt das Icon, wenn angegeben.",
+          "entity": "Wird in Vorlagen, Interaktionen und Funktionen verwendet",
+          "multiline_secondary": "Die Karte kann höher werden, damit der Text hineinpasst, und passt dann nicht immer genau ins Raster."
         },
         "selector": {
           "content_layout": {
@@ -224,6 +264,7 @@
       },
       "title": {
         "data": {
+          "alignment": "Ausrichtung",
           "subtitle": "Untertitel",
           "subtitle_tap_action": "Untertitel Tipp-Aktion",
           "title": "Titel",
@@ -287,5 +328,12 @@
         "title": "Chip Editor"
       }
     }
+  },
+  "migration": {
+    "description": "Die Konfiguration deiner Karte wurde auf die neue Version umgestellt. Mehr über die Änderungen erfährst du in {link}.",
+    "ok": "OK",
+    "post": "diesem GitHub-Beitrag",
+    "revert": "Rückgängig machen",
+    "title": "Karte aktualisiert"
   }
 }
