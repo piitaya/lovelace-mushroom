@@ -5,6 +5,7 @@ import {
   CSSResultGroup,
   html,
   LitElement,
+  PropertyValues,
   TemplateResult,
   unsafeCSS,
 } from "lit";
@@ -28,7 +29,8 @@ export class LightColorControl extends LitElement {
 
   @property({ attribute: false }) public entity!: HassEntity;
 
-  _percent = 0;
+  // Position picked on the slider, shown until the light reports another color.
+  private _percent?: number;
 
   _percentToRGB(percent: number): number[] {
     const rgbColor = rgb({
@@ -57,6 +59,30 @@ export class LightColorControl extends LitElement {
     return (hsvColor?.h || 0) / 360;
   }
 
+  // Undefined when the light is off or unavailable.
+  private get _entityPercent(): number | undefined {
+    const color = this.entity.attributes.rgb_color;
+    return color ? this._rgbToPercent(color) * 100 : undefined;
+  }
+
+  protected willUpdate(changedProperties: PropertyValues): void {
+    super.willUpdate(changedProperties);
+    const oldEntity: HassEntity | undefined = changedProperties.get("entity");
+    if (this._percent === undefined || !oldEntity) return;
+
+    const oldColor = oldEntity.attributes.rgb_color;
+    const color = this.entity.attributes.rgb_color;
+    if (String(color) === String(oldColor)) return;
+
+    const percent = this._entityPercent;
+    if (percent !== undefined) {
+      const gap = Math.abs(percent - this._percent);
+      // Red is at both ends of the slider.
+      if (Math.min(gap, 100 - gap) < 1) return;
+    }
+    this._percent = undefined;
+  }
+
   onChange(e: CustomEvent<{ value: number }>): void {
     const value = e.detail.value;
     this._percent = value;
@@ -72,13 +98,9 @@ export class LightColorControl extends LitElement {
   }
 
   protected render(): TemplateResult {
-    const colorPercent =
-      this._percent ||
-      this._rgbToPercent(this.entity.attributes.rgb_color) * 100;
-
     return html`
       <mushroom-slider
-        .value=${colorPercent}
+        .value=${this._percent ?? this._entityPercent}
         .disabled=${!isAvailable(this.entity)}
         .inactive=${!isActive(this.entity)}
         .min=${0}
