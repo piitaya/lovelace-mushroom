@@ -23,7 +23,7 @@
         "selector": {
           "states": {
             "options": {
-              "armed_away": "Režim van kuće",
+              "armed_away": "Režim odsustva",
               "armed_custom_bypass": "Prilagođeni režim",
               "armed_home": "Kućni režim",
               "armed_night": "Noćni režim",
@@ -46,11 +46,11 @@
           "hvac_modes": {
             "options": {
               "auto": "Automatski",
-              "cool": "Hlađanje",
+              "cool": "Hlađenje",
               "dry": "Odvlaživanje",
               "fan_only": "Samo ventilator",
               "heat": "Grejanje",
-              "heat_cool": "Grejanje/Hlađenje",
+              "heat_cool": "Grejanje/hlađenje",
               "off": "Isključeno"
             }
           }
@@ -59,24 +59,24 @@
       "cover": {
         "data": {
           "show_buttons_control": "Kontrolna dugmad?",
-          "show_position_control": "Kontrola pozicije?",
+          "show_position_control": "Kontrola položaja?",
           "show_tilt_position_control": "Kontrola nagiba?"
         }
       },
       "empty": {
-        "no_config_options": "Ova kartica nema opcije za konfiguraciju."
+        "no_config_options": "Ova kartica nema opcije za podešavanje."
       },
       "fan": {
         "data": {
           "show_direction_control": "Kontrola smera?",
           "show_oscillate_control": "Kontrola oscilacije?",
-          "show_percentage_control": "Kontrola procenta?"
+          "show_percentage_control": "Kontrola brzine?"
         }
       },
       "generic": {
         "data": {
           "area": "Prostorija",
-          "collapsible_controls": "Skupi kontrole pri isključenju",
+          "collapsible_controls": "Skupi kontrole kada je isključeno",
           "color": "Boja",
           "content_info": "Sadržaj",
           "fill_container": "Popuni prostor",
@@ -85,8 +85,8 @@
           "icon_type": "Tip ikone",
           "layout": "Raspored",
           "picture": "Slika",
-          "primary_info": "Osnovne informacije",
-          "secondary_info": "Dodatne informacije",
+          "primary_info": "Primarne informacije",
+          "secondary_info": "Sekundarne informacije",
           "use_entity_picture": "Koristi sliku entiteta?"
         },
         "data_description": {
@@ -183,9 +183,9 @@
         "data": {
           "media_controls": "Kontrole medija",
           "show_volume_level": "Prikaži nivo jačine zvuka",
-          "use_media_artwork": "Koristi omot albuma",
+          "use_media_artwork": "Koristi sliku medija",
           "use_media_info": "Koristi informacije o mediju",
-          "volume_controls": "Kontrola jačine zvuka"
+          "volume_controls": "Kontrole jačine zvuka"
         },
         "selector": {
           "media_controls": {
@@ -201,7 +201,7 @@
           "volume_controls": {
             "options": {
               "volume_buttons": "Dugmad za jačinu zvuka",
-              "volume_mute": "Priguši zvuk",
+              "volume_mute": "Isključi zvuk",
               "volume_set": "Nivo jačine zvuka"
             }
           }
@@ -229,10 +229,10 @@
           "badge_text": "Tekst bedža",
           "content": "Sadržaj",
           "content_layout": "Raspored sadržaja",
-          "features_position": "Pozicija dodataka",
-          "icon_double_tap_action": "Dvostruki dodir ikone",
-          "icon_hold_action": "Dugi dodir ikone",
-          "icon_tap_action": "Jednostruki dodir ikone",
+          "features_position": "Položaj funkcija",
+          "icon_double_tap_action": "Ponašanje pri dvostrukom dodiru ikone",
+          "icon_hold_action": "Ponašanje pri dugom dodiru ikone",
+          "icon_tap_action": "Ponašanje pri dodiru ikone",
           "multiline_secondary": "Dozvoli sekundarne informacije u više redova",
           "primary": "Primarne informacije",
           "secondary": "Sekundarne informacije"
@@ -241,7 +241,7 @@
           "area": "Koristi se u šablonima i funkcijama",
           "badge_text": "Ako je podešeno, zameniće ikonu.",
           "entity": "Koristi se u šablonima, interakcijama i funkcijama",
-          "multiline_secondary": "Kartica može biti viša kako bi tekst stao i neće uvek biti poravnata sa mrežom."
+          "multiline_secondary": "Kartica može biti viša da bi tekst stao, pa neće uvek biti poravnata sa mrežom."
         },
         "selector": {
           "content_layout": {
@@ -253,11 +253,11 @@
           "features_position": {
             "options": {
               "bottom": "Dole",
-              "inline": "U liniji"
+              "inline": "U istom redu"
             },
             "options_description": {
-              "bottom": "Prikaz svih funkcija poređanih jedna ispod druge",
-              "inline": "Prikaz funkcija u dve kolone, počevši od naziva"
+              "bottom": "Prikazuje sve funkcije jednu ispod druge",
+              "inline": "Prikazuje funkcije u dve kolone, počevši pored naziva"
             }
           }
         }
@@ -266,9 +266,9 @@
         "data": {
           "alignment": "Poravnanje",
           "subtitle": "Podnaslov",
-          "subtitle_tap_action": "Akcija na dodir podnaslova",
+          "subtitle_tap_action": "Akcija pri dodiru podnaslova",
           "title": "Naslov",
-          "title_tap_action": "Akcija na dodir naslova"
+          "title_tap_action": "Akcija pri dodiru naslova"
         }
       },
       "update": {
@@ -283,11 +283,11 @@
         "selector": {
           "commands": {
             "options": {
-              "clean_spot": "Lokalno usisavanje",
+              "clean_spot": "Lokalno čišćenje",
               "locate": "Lociraj usisivač",
               "on_off": "Uključi/isključi",
-              "return_home": "Povratak na bazu",
-              "start_pause": "Pokreni/Pauziraj",
+              "return_home": "Vrati na bazu",
+              "start_pause": "Pokreni/pauziraj",
               "stop": "Zaustavi"
             }
           }
@@ -304,18 +304,18 @@
       "chip-picker": {
         "add": "Dodaj čip",
         "chips": "Čipovi",
-        "clear": "Poništi",
+        "clear": "Ukloni",
         "edit": "Izmeni",
         "select": "Izaberi čip",
         "types": {
           "action": "Akcija",
           "alarm-control-panel": "Alarm",
           "back": "Nazad",
-          "conditional": "Uslovni element",
+          "conditional": "Uslovni čip",
           "entity": "Entitet",
           "light": "Svetlo",
           "menu": "Meni",
-          "quickbar": "Brza traka",
+          "quickbar": "Brza pretraga",
           "spacer": "Razmak",
           "template": "Šablon",
           "weather": "Vremenske prilike"
@@ -325,12 +325,12 @@
         "chip": "Čip"
       },
       "sub_element_editor": {
-        "title": "Editor čipova"
+        "title": "Uređivač čipova"
       }
     }
   },
   "migration": {
-    "description": "Konfiguracija vaše kartice je migrirana na novu verziju. Više informacija o izmenama možete pronaći na {link}.",
+    "description": "Konfiguracija vaše kartice je prebačena na novu verziju. Više informacija o izmenama možete pronaći u {link}.",
     "ok": "U redu",
     "post": "GitHub objavi",
     "revert": "Vrati prethodno",
