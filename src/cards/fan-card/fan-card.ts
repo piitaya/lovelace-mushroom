@@ -202,7 +202,11 @@ export class FanCard
           </mushroom-state-item>
           ${displayControls
             ? html`
-                <div class="actions" ?rtl=${rtl}>
+                <div
+                  class="actions"
+                  ?rtl=${rtl}
+                  ?horizontal=${appearance.layout === "horizontal"}
+                >
                   ${showPercentageControl
                     ? html`
                         <mushroom-fan-percentage-control
@@ -296,6 +300,9 @@ export class FanCard
         }
         mushroom-fan-percentage-control {
           flex: 1;
+        }
+        .actions[horizontal] > :first-child {
+          margin-inline-start: auto;
         }
       `,
     ];
