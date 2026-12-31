@@ -1,3 +1,4 @@
+import { fireEvent } from "../../../ha";
 import { loadCustomElement } from "../../../utils/loader";
 import {
   computeChipComponentName,
@@ -9,6 +10,12 @@ import {
   LovelaceChip,
 } from "../../../utils/lovelace/chip/types";
 import { LovelaceChipEditor } from "../../../utils/lovelace/types";
+
+declare global {
+  interface HASSDomEvents {
+    "chip-visibility-changed": { value: boolean };
+  }
+}
 
 const componentName = computeChipComponentName("conditional");
 
@@ -53,6 +60,16 @@ export const setupConditionChipComponent = async () => {
       }
 
       this._element = createChipElement(config.chip) as LovelaceChip;
+    }
+
+    protected setVisibility(conditionMet: boolean): void {
+      const previouslyHidden = this.hidden;
+      super.setVisibility(conditionMet);
+      if (previouslyHidden !== this.hidden) {
+        fireEvent(this as unknown as HTMLElement, "chip-visibility-changed", {
+          value: !this.hidden,
+        });
+      }
     }
   }
 

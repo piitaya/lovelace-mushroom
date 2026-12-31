@@ -1,7 +1,15 @@
-import { css, CSSResultGroup, html, LitElement, nothing } from "lit";
+import {
+  css,
+  CSSResultGroup,
+  html,
+  LitElement,
+  nothing,
+  PropertyValues,
+} from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import {
   computeRTL,
+  fireEvent,
   HomeAssistant,
   LovelaceCard,
   LovelaceCardConfig,
@@ -69,12 +77,33 @@ export class ChipsCard extends LitElement implements LovelaceCard {
     });
   }
 
+  // Conditional chips need to stay mounted while hidden to show up again
+  get connectedWhileHidden(): boolean {
+    return !!this._config?.chips?.some((chip) => chip.type === "conditional");
+  }
+
   getCardSize(): number | Promise<number> {
     return 1;
   }
 
   setConfig(config: ChipsCardConfig): void {
     this._config = config;
+  }
+
+  protected updated(changedProps: PropertyValues): void {
+    super.updated(changedProps);
+    this._updateVisibility();
+  }
+
+  private _updateVisibility() {
+    const chips = Array.from(
+      this.shadowRoot!.querySelectorAll<LovelaceChip>(".chip-container > *")
+    );
+    const hidden = chips.length > 0 && chips.every((chip) => chip.hidden);
+    if (this.hidden !== hidden) {
+      this.toggleAttribute("hidden", hidden);
+      fireEvent(this, "card-visibility-changed", { value: !hidden });
+    }
   }
 
   protected render() {
@@ -91,7 +120,11 @@ export class ChipsCard extends LitElement implements LovelaceCard {
 
     return html`
       <ha-card>
-        <div class="chip-container ${alignment}" ?rtl=${rtl}>
+        <div
+          class="chip-container ${alignment}"
+          ?rtl=${rtl}
+          @chip-visibility-changed=${this._updateVisibility}
+        >
           ${this._config.chips.map((chip) => this.renderChip(chip))}
         </div>
       </ha-card>

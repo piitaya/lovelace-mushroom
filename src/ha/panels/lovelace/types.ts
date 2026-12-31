@@ -11,6 +11,7 @@ declare global {
   interface HASSDomEvents {
     "ll-rebuild": Record<string, unknown>;
     "ll-badge-rebuild": Record<string, unknown>;
+    "card-visibility-changed": { value: boolean };
   }
 }
 
